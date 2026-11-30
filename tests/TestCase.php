@@ -19,6 +19,7 @@ use Tests\TestUtils\TestsOauthDtos;
 use Tests\TestUtils\TestsProductDtos;
 use Tests\TestUtils\TestsRestClient;
 use Tests\TestUtils\TestsSellerDtos;
+use Tests\TestUtils\TestsSendCloudDtos;
 use Tests\TestUtils\TestsServiceDtos;
 use Tests\TestUtils\TestsServiceResourcesDtos;
 use Tests\TestUtils\TestsTaxDtos;
@@ -44,6 +45,7 @@ abstract class TestCase extends BaseTestCase
         TestsProductDtos,
         TestsRestClient,
         TestsSellerDtos,
+        TestsSendCloudDtos,
         TestsServiceDtos,
         TestsServiceResourcesDtos,
         TestsTaxDtos,
