@@ -50,6 +50,8 @@ Maps each API key to its property: the property name when the value is used as i
 
 A closure whose conversion is permissive accepts what it should reject (`Carbon::parse(null)` gives the current date): its parameter is typed with what the API sends (`fn (string $createdAt) => …`, `HasTimestamps`), or `null` is handled explicitly when the value can be null (`UserGroupInvitationDto::$sentAt`). A closure passing the value to a strict conversion (`::from()`, a typed `init<Property>()`) does not need to type it.
 
+An amount the API sends as a JSON number is converted to a string with its 2 decimals by a `protected` helper of the DTO, `number_format($amount, 2, '.', '')`, so that it is a string like every amount (see `SKILL.md`, « General rules »): `AccountSourceEngagementDto::formatAmount()` (`1234.5` gives `'1234.50'`). Its closure parameter is typed `int|float`.
+
 A nested key is written as a nested array or a dotted key (`'file.max_size_kb' => 'fileMaxSizeKb'`, `FormTypesDto`).
 
 ## Missing keys (`getOptionalKeys()`)
