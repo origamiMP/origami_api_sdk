@@ -100,6 +100,11 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteEventListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteOpeningHourDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSitePlanningDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceSummaryDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesPointDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxTranslationDto;
@@ -215,6 +220,11 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteEventLis
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteOpeningHourDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSitePlanningDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceSummaryDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesPointDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxTranslationDtoNotConstructableException;
@@ -435,6 +445,11 @@ class ApiResponseDtoTest extends TestCase
             'ServicePlanningListDto'                          => [ServicePlanningListDto::class, ServicePlanningListDtoNotConstructableException::class, (object) []],
             'ServiceSlotDto'                                  => [ServiceSlotDto::class, ServiceSlotDtoNotConstructableException::class, (object) []],
             'ServiceSlotListDto'                              => [ServiceSlotListDto::class, ServiceSlotListDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementDto'                      => [AccountSourceEngagementDto::class, AccountSourceEngagementDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementListDto'                  => [AccountSourceEngagementListDto::class, AccountSourceEngagementListDtoNotConstructableException::class, (object) []],
+            'AccountSourceSummaryDto'                         => [AccountSourceSummaryDto::class, AccountSourceSummaryDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesDto'                      => [AccountSourceTimeseriesDto::class, AccountSourceTimeseriesDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesPointDto'                 => [AccountSourceTimeseriesPointDto::class, AccountSourceTimeseriesPointDtoNotConstructableException::class, (object) []],
             'StateDto'                                        => [StateDto::class, StateDtoNotConstructableException::class, (object) []],
             'AddressDto'                                      => [AddressDto::class, AddressDtoNotConstructableException::class, (object) []],
             'ServiceAvailabilityReviewDto'                    => [ServiceAvailabilityReviewDto::class, ServiceAvailabilityReviewDtoNotConstructableException::class, (object) []],
