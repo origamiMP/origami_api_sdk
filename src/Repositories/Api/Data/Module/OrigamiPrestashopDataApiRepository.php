@@ -17,7 +17,7 @@ use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\GetPrestashopTaxesRequestParam
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\OrigamiDataApiRepository;
 
 /**
- * Data read live from a PrestaShop shop connected to the PrestaShop module, identified by its shop id (the `shop_id`
+ * Data of a PrestaShop shop connected to the PrestaShop module, identified by its shop id (the `shop_id`
  * of one of the module configurations). When the shop cannot be reached, or answers an error, the API answers a 422.
  */
 class OrigamiPrestashopDataApiRepository extends OrigamiDataApiRepository

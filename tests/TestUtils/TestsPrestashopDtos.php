@@ -5,7 +5,7 @@ namespace Tests\TestUtils;
 use Tests\TestCase;
 
 /**
- * The PrestaShop data is relayed as the shop sends it: ids and flags are strings (`'3'`, `'1'`).
+ * Ids and flags are strings (`'3'`, `'1'`).
  */
 trait TestsPrestashopDtos
 {
