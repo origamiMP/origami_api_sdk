@@ -5,12 +5,15 @@ namespace OrigamiMp\OrigamiApiSdk\Dtos\Statistic;
 use OrigamiMp\OrigamiApiSdk\Dtos\ApiResponseDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Traits\Dtos\HasAmounts;
 
 /**
  * The users of a source, and the orders of the period of those who bought.
  */
 class AccountSourceEngagementDto extends ApiResponseDto
 {
+    use HasAmounts;
+
     public string $source;
 
     /** The number of user accounts of the source today, whatever the period. */
@@ -44,13 +47,5 @@ class AccountSourceEngagementDto extends ApiResponseDto
         ?\Throwable $previous = null,
     ): ApiResponseDtoNotConstructableException {
         return new AccountSourceEngagementDtoNotConstructableException($msg, previous: $previous);
-    }
-
-    /**
-     * Exposes an amount as a string with its 2 decimals, like every amount (`1234.5` gives `'1234.50'`).
-     */
-    protected function formatAmount(int|float $amount): string
-    {
-        return number_format($amount, 2, '.', '');
     }
 }

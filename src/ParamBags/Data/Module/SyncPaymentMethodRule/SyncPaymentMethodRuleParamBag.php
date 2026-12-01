@@ -3,12 +3,15 @@
 namespace OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\SyncPaymentMethodRule;
 
 use OrigamiMp\OrigamiApiSdk\ParamBags\ParamBag;
+use OrigamiMp\OrigamiApiSdk\Traits\ParamBags\HasAmounts;
 
 /**
  * One eligibility rule of a payment method: the customer groups and / or the cart amount range allowed to use it.
  */
 class SyncPaymentMethodRuleParamBag extends ParamBag
 {
+    use HasAmounts;
+
     public string $paymentMethod;
 
     public ?string $minAmount;
@@ -26,22 +29,5 @@ class SyncPaymentMethodRuleParamBag extends ParamBag
             'maxAmount'        => fn (?string $maxAmount) => ['max_amount' => $this->roundAmount($maxAmount)],
             'customerGroupIds' => 'customer_group_ids',
         ];
-    }
-
-    /**
-     * The API only accepts amounts with at most 2 decimals: an amount with more (`'99.999'`) is rounded half up
-     * (`'100.00'`). A value that is not a number is sent as is, for the API to refuse it.
-     */
-    private function roundAmount(?string $amount): ?string
-    {
-        if (is_null($amount)) {
-            return null;
-        }
-
-        try {
-            return bcround($amount, 2);
-        } catch (\ValueError) {
-            return $amount;
-        }
     }
 }
