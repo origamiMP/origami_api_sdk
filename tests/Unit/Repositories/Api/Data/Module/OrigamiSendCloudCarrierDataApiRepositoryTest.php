@@ -14,8 +14,8 @@ use Tests\TestCase;
 class OrigamiSendCloudCarrierDataApiRepositoryTest extends TestCase
 {
     /**
-     * `GET modules/send_cloud/carriers` answers a map of carriers keyed by their code: each one should be read, installed
-     * or not.
+     * `GET modules/send_cloud/carriers` answers a map of carrier services keyed by an identifier that is not always
+     * their SendCloud code: each one should be read under its identifier, installed or not.
      */
     public function test_list_case_1(): void
     {
@@ -27,7 +27,7 @@ class OrigamiSendCloudCarrierDataApiRepositoryTest extends TestCase
                 'is_installed'     => true,
                 'shipping_type_id' => 42,
             ]),
-            'colissimo' => $this->mockSendCloudCarrierApiData(['id' => 3, 'code' => 'colissimo']),
+            'postnl_pickup' => $this->mockSendCloudCarrierApiData(['id' => 14, 'code' => 'postnl']),
         ]));
 
         $carriers = (new OrigamiSendCloudCarrierDataApiRepository($restClient))->list();
@@ -36,8 +36,9 @@ class OrigamiSendCloudCarrierDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas([]);
         $this->assertInstanceOf(SendCloudCarrierListDto::class, $carriers);
         $this->assertContainsOnlyInstancesOf(SendCloudCarrierDto::class, $carriers->data);
-        $this->assertSame(['bpost', 'colissimo'], $carriers->data->keys()->all());
-        $this->assertSame([1, 3], $carriers->data->pluck('id')->values()->all());
+        $this->assertSame(['bpost', 'postnl_pickup'], $carriers->data->keys()->all());
+        $this->assertSame([1, 14], $carriers->data->pluck('id')->values()->all());
+        $this->assertSame(['bpost', 'postnl'], $carriers->data->pluck('code')->values()->all());
         $this->assertSame(
             [ShippingTypeDtoDestinationTypeEnum::PICKUP_POINT, ShippingTypeDtoDestinationTypeEnum::CUSTOMER_ADDRESS],
             $carriers->data->pluck('destinationType')->values()->all(),

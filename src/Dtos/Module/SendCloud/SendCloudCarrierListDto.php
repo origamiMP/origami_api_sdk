@@ -9,11 +9,16 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierLis
 
 class SendCloudCarrierListDto extends ApiResponseDto
 {
-    /** @var Collection<string, SendCloudCarrierDto> Keyed by the code of the carrier. */
+    /**
+     * Keyed by a unique name of the carrier service (`postnl_pickup`, `mondial_relay_locker`). Find a service by this
+     * key or by its `id`, never by its `code` (the services of a same carrier share the same code).
+     *
+     * @var Collection<string, SendCloudCarrierDto>
+     */
     public Collection $data;
 
     /**
-     * The API answers a map of carriers keyed by their code, without `data` key.
+     * The API answers a map of the carrier services, without `data` key.
      */
     public function __construct(object $apiResponse)
     {
