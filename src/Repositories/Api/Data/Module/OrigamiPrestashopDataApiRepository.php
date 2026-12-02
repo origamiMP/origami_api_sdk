@@ -59,7 +59,8 @@ class OrigamiPrestashopDataApiRepository extends OrigamiDataApiRepository
     }
 
     /**
-     * The taxes of the shop.
+     * The active tax rules groups of the shop (not its taxes):
+     * the `prestashopId` of each returned `PrestashopTaxDto` is an id of a tax rules group.
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
