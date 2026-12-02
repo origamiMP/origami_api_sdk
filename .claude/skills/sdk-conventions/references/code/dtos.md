@@ -50,13 +50,15 @@ Maps each API key to its property: the property name when the value is used as i
 
 A closure whose conversion is permissive accepts what it should reject (`Carbon::parse(null)` gives the current date): its parameter is typed with what the API sends (`fn (string $createdAt) => …`, `HasTimestamps`), or `null` is handled explicitly when the value can be null (`UserGroupInvitationDto::$sentAt`). A closure passing the value to a strict conversion (`::from()`, a typed `init<Property>()`) does not need to type it.
 
-An amount the API sends as a JSON number is converted to a string with its 2 decimals, so that it is a string like every amount (see `SKILL.md`, « General rules »): the DTO uses the `Traits\Dtos\HasAmounts` trait and calls its `formatAmount()` (`1234.5` gives `'1234.50'`), never its own `number_format()`. Its closure parameter is typed `int|float`:
+An amount the API rounds to 2 decimals and sends as a JSON number is converted to a string with its 2 decimals, so that it is a string like every amount (see `SKILL.md`, « General rules »): the DTO uses the `Traits\Dtos\HasAmounts` trait and calls its `formatAmount()` (`1234.5` gives `'1234.50'`), never its own `number_format()`. Its closure parameter is typed `int|float`:
 
 ```php
 'revenue' => fn (int|float $revenue) => $this->revenue = $this->formatAmount($revenue),
 ```
 
 Model: `AccountSourceEngagementDto`. An amount the API already sends as a string is exposed as is (`PaymentMethodRuleDto::$minAmount`).
+
+An amount the API sends as a JSON number with more decimals (`total_shipping_tax_exc` of the fulfillment orders, 6 decimals) does not use `formatAmount()`, which would round it silently: it keeps its decimals. Its shared conversion is added to the `Traits\Dtos\HasAmounts` trait with the first DTO that needs it.
 
 A nested key is written as a nested array or a dotted key (`'file.max_size_kb' => 'fileMaxSizeKb'`, `FormTypesDto`).
 

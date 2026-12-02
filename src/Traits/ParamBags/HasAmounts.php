@@ -5,8 +5,9 @@ namespace OrigamiMp\OrigamiApiSdk\Traits\ParamBags;
 trait HasAmounts
 {
     /**
-     * The API only accepts amounts with at most 2 decimals: an amount with more (`'99.999'`) is rounded half up
-     * (`'100.00'`). A value that is not a number is sent as is, for the API to refuse it.
+     * Rounds half up to 2 decimals an amount sent to a parameter the API accepts with at most 2 decimals (`'99.999'`
+     * gives `'100.00'`). Not for a parameter that accepts more decimals. A value that is not a number is sent as is,
+     * for the API to refuse it.
      */
     protected function roundAmount(?string $amount): ?string
     {
