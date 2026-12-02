@@ -112,6 +112,11 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSitePlanningDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneTranslationDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceSummaryDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesPointDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxTranslationDto;
@@ -241,6 +246,11 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSitePlanning
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneTranslationDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceSummaryDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesPointDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxTranslationDtoNotConstructableException;
@@ -475,6 +485,11 @@ class ApiResponseDtoTest extends TestCase
             'ShippingZoneDto'                                 => [ShippingZoneDto::class, ShippingZoneDtoNotConstructableException::class, (object) []],
             'ShippingZoneListDto'                             => [ShippingZoneListDto::class, ShippingZoneListDtoNotConstructableException::class, (object) []],
             'ShippingZoneTranslationDto'                      => [ShippingZoneTranslationDto::class, ShippingZoneTranslationDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementDto'                      => [AccountSourceEngagementDto::class, AccountSourceEngagementDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementListDto'                  => [AccountSourceEngagementListDto::class, AccountSourceEngagementListDtoNotConstructableException::class, (object) []],
+            'AccountSourceSummaryDto'                         => [AccountSourceSummaryDto::class, AccountSourceSummaryDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesDto'                      => [AccountSourceTimeseriesDto::class, AccountSourceTimeseriesDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesPointDto'                 => [AccountSourceTimeseriesPointDto::class, AccountSourceTimeseriesPointDtoNotConstructableException::class, (object) []],
             'StateDto'                                        => [StateDto::class, StateDtoNotConstructableException::class, (object) []],
             'StateListDto'                                    => [StateListDto::class, StateListDtoNotConstructableException::class, (object) []],
             'StateTranslationDto'                             => [StateTranslationDto::class, StateTranslationDtoNotConstructableException::class, (object) []],

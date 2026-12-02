@@ -83,7 +83,15 @@ A property value is converted by `ParamBag::castPropertyToEncodableType()` (nest
 
 The closure is only called when the property is set. Returning anything else than a single pair with a string key throws a `LogicException`. Model: `CreateSellerRequestParamBag`.
 
-When several properties need the same conversion, the closures call a `private` helper of the param bag, named after what it does and documented with why the API needs it, rather than repeating the conversion: `SyncPaymentMethodRuleParamBag::roundAmount()`, for `minAmount` and `maxAmount`.
+When several properties need the same conversion, the closures call a `private` helper of the param bag, named after what it does and documented with why the API needs it, rather than repeating the conversion. When the conversion is needed by several param bags, the helper goes in a trait instead (see `traits.md`).
+
+An amount the API accepts with at most 2 decimals is rounded by `roundAmount()` of the `Traits\ParamBags\HasAmounts` trait (half up, `null` kept, a value that is not a number sent as is for the API to refuse it), never by a helper of the param bag:
+
+```php
+'minAmount' => fn (?string $minAmount) => ['min_amount' => $this->roundAmount($minAmount)],
+```
+
+Model: `SyncPaymentMethodRuleParamBag`.
 
 ## Includes
 

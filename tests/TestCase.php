@@ -23,6 +23,7 @@ use Tests\TestUtils\TestsSellerDtos;
 use Tests\TestUtils\TestsServiceDtos;
 use Tests\TestUtils\TestsServiceResourcesDtos;
 use Tests\TestUtils\TestsShippingDtos;
+use Tests\TestUtils\TestsStatisticDtos;
 use Tests\TestUtils\TestsTaxDtos;
 use Tests\TestUtils\TestsUserDtos;
 use Tests\TestUtils\TestsUserGroupInvitationDtos;
@@ -50,6 +51,7 @@ abstract class TestCase extends BaseTestCase
         TestsServiceDtos,
         TestsServiceResourcesDtos,
         TestsShippingDtos,
+        TestsStatisticDtos,
         TestsTaxDtos,
         TestsUserDtos,
         TestsUserGroupInvitationDtos,

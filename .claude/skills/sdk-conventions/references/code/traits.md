@@ -20,7 +20,7 @@ class ListSellerRequestParamBag extends RequestParamBag implements HasFiltersCon
     use HasFilters, HasIncludes, HasPagination, HasSearch;
 ```
 
-Users of the SDK type-hint the contract, never the trait (`origami_admin_v2`: `Paginable::addPaginationToParamBag(HasPagination $paramBag)`, the contract). A trait only exposing properties (`HasTimestamps`) has no contract.
+Users of the SDK type-hint the contract, never the trait (`origami_admin_v2`: `Paginable::addPaginationToParamBag(HasPagination $paramBag)`, the contract). A trait only exposing properties (`HasTimestamps`) or `protected` helpers (`HasAmounts`) has no contract.
 
 ## Contents
 
@@ -40,6 +40,8 @@ A trait gives the class its part of the structure, named after its feature, and 
 |---|---|---|
 | DTO | `get<Feature>AsDataStructureToProperties()` | `HasTimestamps`, merged by `CustomFieldDto` |
 | Param bag | `get<Feature>ParamsList()` | `HasIncludes`: `getIncludesParamsList()` |
+
+A trait can also give `protected` helpers, for a conversion needed by many classes of its kind, called by the class in its own structure (`HasAmounts`: `formatAmount()` for DTOs, `roundAmount()` for param bags). A conversion repeated in a second class of the same kind moves to such a trait.
 
 What the class must provide is an abstract method of the trait: `getAvailableIncludes()`, `getRequestMainDto()`, `getAdditionalAvailableFilters()`, `initData()`.
 
