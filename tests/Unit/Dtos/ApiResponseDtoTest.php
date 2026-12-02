@@ -8,6 +8,9 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Configuration\ConfigurationDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Country\CountryDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Country\CountryListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerGroupDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerGroupListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerGroupTranslationDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\CustomField\CustomFieldDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\CustomField\CustomFieldGroupDto;
@@ -42,6 +45,14 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Language\LanguageListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopOrderStateDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopOrderStateListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
@@ -100,6 +111,14 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteEventListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteOpeningHourDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSitePlanningDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Shipping\ShippingZoneTranslationDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceSummaryDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesPointDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxTranslationDto;
@@ -117,12 +136,17 @@ use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationSen
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateTranslationDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Address\AddressDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Configuration\ConfigurationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Country\CountryDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Country\CountryListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerGroupDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerGroupListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerGroupTranslationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\CustomField\CustomFieldDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\CustomField\CustomFieldGroupDtoNotConstructableException;
@@ -157,6 +181,14 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Language\LanguageListDtoNotConstruct
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopOrderStateDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopOrderStateListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableException;
@@ -215,6 +247,14 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteEventLis
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteOpeningHourDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSitePlanningDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Shipping\ShippingZoneTranslationDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceSummaryDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceTimeseriesPointDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxTranslationDtoNotConstructableException;
@@ -232,6 +272,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupIn
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateTranslationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Helpers\Support\Obj;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Fixtures\IncludesDtoFixture;
@@ -387,6 +429,9 @@ class ApiResponseDtoTest extends TestCase
             'CustomFieldValueDto'                             => [CustomFieldValueDto::class, CustomFieldValueDtoNotConstructableException::class, (object) []],
             'CustomFieldValueListDto'                         => [CustomFieldValueListDto::class, CustomFieldValueListDtoNotConstructableException::class, (object) []],
             'CustomerDto'                                     => [CustomerDto::class, CustomerDtoNotConstructableException::class, (object) []],
+            'CustomerGroupDto'                                => [CustomerGroupDto::class, CustomerGroupDtoNotConstructableException::class, (object) []],
+            'CustomerGroupListDto'                            => [CustomerGroupListDto::class, CustomerGroupListDtoNotConstructableException::class, (object) []],
+            'CustomerGroupTranslationDto'                     => [CustomerGroupTranslationDto::class, CustomerGroupTranslationDtoNotConstructableException::class, (object) []],
             'CustomerListDto'                                 => [CustomerListDto::class, CustomerListDtoNotConstructableException::class, (object) []],
             'OrigamiApiErrorDto'                              => [OrigamiApiErrorDto::class, OrigamiApiErrorDtoNotConstructableException::class, (object) []],
             'OrigamiApiErrorsDto'                             => [OrigamiApiErrorsDto::class, OrigamiApiErrorsDtoNotConstructableException::class, (object) []],
@@ -413,6 +458,8 @@ class ApiResponseDtoTest extends TestCase
             'ModuleDto'                                       => [ModuleDto::class, ModuleDtoNotConstructableException::class, (object) []],
             'ModuleListDto'                                   => [ModuleListDto::class, ModuleListDtoNotConstructableException::class, (object) []],
             'ModuleLogDto'                                    => [ModuleLogDto::class, ModuleLogDtoNotConstructableException::class, (object) []],
+            'PaymentMethodRuleDto'                            => [PaymentMethodRuleDto::class, PaymentMethodRuleDtoNotConstructableException::class, (object) []],
+            'PaymentMethodRuleListDto'                        => [PaymentMethodRuleListDto::class, PaymentMethodRuleListDtoNotConstructableException::class, (object) []],
             'OauthTokenDto'                                   => [OauthTokenDto::class, OauthTokenDtoNotConstructableException::class, (object) []],
             'ResetPasswordDto'                                => [ResetPasswordDto::class, ResetPasswordDtoNotConstructableException::class, (object) []],
             'SendResetPasswordEmailDto'                       => [SendResetPasswordEmailDto::class, SendResetPasswordEmailDtoNotConstructableException::class, (object) []],
@@ -433,9 +480,25 @@ class ApiResponseDtoTest extends TestCase
             'ServicePlanningListDto'                          => [ServicePlanningListDto::class, ServicePlanningListDtoNotConstructableException::class, (object) []],
             'ServiceSlotDto'                                  => [ServiceSlotDto::class, ServiceSlotDtoNotConstructableException::class, (object) []],
             'ServiceSlotListDto'                              => [ServiceSlotListDto::class, ServiceSlotListDtoNotConstructableException::class, (object) []],
+            'PrestashopOrderStateDto'                         => [PrestashopOrderStateDto::class, PrestashopOrderStateDtoNotConstructableException::class, (object) []],
+            'PrestashopOrderStateListDto'                     => [PrestashopOrderStateListDto::class, PrestashopOrderStateListDtoNotConstructableException::class, (object) []],
+            'PrestashopShippingZoneDto'                       => [PrestashopShippingZoneDto::class, PrestashopShippingZoneDtoNotConstructableException::class, (object) []],
+            'PrestashopShippingZoneListDto'                   => [PrestashopShippingZoneListDto::class, PrestashopShippingZoneListDtoNotConstructableException::class, (object) []],
+            'PrestashopTaxDto'                                => [PrestashopTaxDto::class, PrestashopTaxDtoNotConstructableException::class, (object) []],
+            'PrestashopTaxListDto'                            => [PrestashopTaxListDto::class, PrestashopTaxListDtoNotConstructableException::class, (object) []],
+            'ShippingZoneDto'                                 => [ShippingZoneDto::class, ShippingZoneDtoNotConstructableException::class, (object) []],
+            'ShippingZoneListDto'                             => [ShippingZoneListDto::class, ShippingZoneListDtoNotConstructableException::class, (object) []],
+            'ShippingZoneTranslationDto'                      => [ShippingZoneTranslationDto::class, ShippingZoneTranslationDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementDto'                      => [AccountSourceEngagementDto::class, AccountSourceEngagementDtoNotConstructableException::class, (object) []],
+            'AccountSourceEngagementListDto'                  => [AccountSourceEngagementListDto::class, AccountSourceEngagementListDtoNotConstructableException::class, (object) []],
+            'AccountSourceSummaryDto'                         => [AccountSourceSummaryDto::class, AccountSourceSummaryDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesDto'                      => [AccountSourceTimeseriesDto::class, AccountSourceTimeseriesDtoNotConstructableException::class, (object) []],
+            'AccountSourceTimeseriesPointDto'                 => [AccountSourceTimeseriesPointDto::class, AccountSourceTimeseriesPointDtoNotConstructableException::class, (object) []],
             'SendCloudCarrierDto'                             => [SendCloudCarrierDto::class, SendCloudCarrierDtoNotConstructableException::class, (object) []],
             'SendCloudCarrierListDto'                         => [SendCloudCarrierListDto::class, SendCloudCarrierListDtoNotConstructableException::class, (object) ['bpost' => 'not a carrier']],
             'StateDto'                                        => [StateDto::class, StateDtoNotConstructableException::class, (object) []],
+            'StateListDto'                                    => [StateListDto::class, StateListDtoNotConstructableException::class, (object) []],
+            'StateTranslationDto'                             => [StateTranslationDto::class, StateTranslationDtoNotConstructableException::class, (object) []],
             'AddressDto'                                      => [AddressDto::class, AddressDtoNotConstructableException::class, (object) []],
             'ServiceAvailabilityReviewDto'                    => [ServiceAvailabilityReviewDto::class, ServiceAvailabilityReviewDtoNotConstructableException::class, (object) []],
             'ServiceAvailabilityReviewApproveSeriesDto'       => [ServiceAvailabilityReviewApproveSeriesDto::class, ServiceAvailabilityReviewApproveSeriesDtoNotConstructableException::class, (object) []],
