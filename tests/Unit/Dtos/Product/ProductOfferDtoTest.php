@@ -7,14 +7,14 @@ use Tests\TestCase;
 class ProductOfferDtoTest extends TestCase
 {
     /**
-     * The prices of an offer should be read as floats.
+     * The prices of an offer should be read as the strings the API sends.
      */
     public function test_prices_case_1(): void
     {
         $offer = $this->mockProductOfferDto();
 
-        $this->assertSame(62.5, $offer->priceTaxExc);
-        $this->assertSame(75.0, $offer->priceTaxInc);
+        $this->assertSame('62.500000', $offer->priceTaxExc);
+        $this->assertSame('75.000000', $offer->priceTaxInc);
     }
 
     /**
