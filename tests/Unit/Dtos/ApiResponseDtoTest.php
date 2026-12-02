@@ -53,6 +53,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\ResetPasswordDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\SendResetPasswordEmailDto;
@@ -187,6 +189,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShipping
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\ResetPasswordDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\SendResetPasswordEmailDtoNotConstructableException;
@@ -490,6 +494,8 @@ class ApiResponseDtoTest extends TestCase
             'AccountSourceSummaryDto'                         => [AccountSourceSummaryDto::class, AccountSourceSummaryDtoNotConstructableException::class, (object) []],
             'AccountSourceTimeseriesDto'                      => [AccountSourceTimeseriesDto::class, AccountSourceTimeseriesDtoNotConstructableException::class, (object) []],
             'AccountSourceTimeseriesPointDto'                 => [AccountSourceTimeseriesPointDto::class, AccountSourceTimeseriesPointDtoNotConstructableException::class, (object) []],
+            'SendCloudCarrierDto'                             => [SendCloudCarrierDto::class, SendCloudCarrierDtoNotConstructableException::class, (object) []],
+            'SendCloudCarrierListDto'                         => [SendCloudCarrierListDto::class, SendCloudCarrierListDtoNotConstructableException::class, (object) ['bpost' => 'not a carrier']],
             'StateDto'                                        => [StateDto::class, StateDtoNotConstructableException::class, (object) []],
             'StateListDto'                                    => [StateListDto::class, StateListDtoNotConstructableException::class, (object) []],
             'StateTranslationDto'                             => [StateTranslationDto::class, StateTranslationDtoNotConstructableException::class, (object) []],
