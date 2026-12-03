@@ -23,12 +23,12 @@ class UserGroupUserDto extends ApiResponseDto
     public int $userGroupId;
 
     /**
-     * Null when the membership was attached without timestamps (memberships created by the SSO modules).
+     * Null when the membership was created without timestamps.
      */
     public ?Carbon $createdAt;
 
     /**
-     * Null when the membership was attached without timestamps (memberships created by the SSO modules).
+     * Null when the membership was created without timestamps.
      */
     public ?Carbon $updatedAt;
 

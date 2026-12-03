@@ -29,8 +29,8 @@ class UserGroupUserDtoTest extends TestCase
     }
 
     /**
-     * A membership attached without timestamps (by the SSO modules) should be constructable, with null timestamps
-     * rather than the current date.
+     * A membership created without timestamps should be constructable, with null timestamps rather than the current
+     * date.
      */
     public function test_timestamps_case_2(): void
     {

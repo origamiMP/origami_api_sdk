@@ -20,7 +20,7 @@ A nested param bag goes:
 ## Class names
 
 - Request param bag: `<Verb><Resource>RequestParamBag`, the verb being the method of the API repository and the resource in the singular: `ListCountryRequestParamBag` for `OrigamiCountryGuestApiRepository::list()`, `CreateSellerBankAccountRequestParamBag` for `OrigamiSellerBankAccountDataApiRepository::create()`.
-- Nested param bag: `<Resource><Part>ParamBag` (`TaxTranslationParamBag`, `FormFieldOptionParamBag`), prefixed by the request when it lives in its subfolder (`CreateSellerLegalInformationParamBag`).
+- Nested param bag: `<Resource><Part>ParamBag` (`TaxTranslationParamBag`, `FormFieldOptionParamBag`), prefixed by the request when it lives in its subfolder (`CreateSellerLegalInformationParamBag`). When the nested param bag is an item of the resource itself, there is no part: the request prefix alone (`SyncPaymentMethodRule/SyncPaymentMethodRuleParamBag`, one rule of the list sent by `SyncPaymentMethodRuleRequestParamBag`).
 
 ## Class contents
 
@@ -31,13 +31,14 @@ In this order:
 3. the constructor, when the param bag sets a fixed value (`GetOauthTokenWithPasswordRequestParamBag`);
 4. `getAdditionalAvailableFilters()`, when the param bag uses `HasFilters`;
 5. the API keys (see « Keys sent to the API »): `getPropertiesToApiKeys()` for a nested param bag, otherwise `getJsonRequestParamsList()`, `getFormRequestParamsList()`, then `getQueryRequestParamsList()`;
-6. `getRequestMainDto()`, when the param bag uses `HasIncludes`.
+6. `getRequestMainDto()`, when the param bag uses `HasIncludes`;
+7. the private helpers of the custom casts (see « Custom cast »).
 
 A param bag calls the parent method of a list or of the rules (`...parent::getJsonRequestParamsList()`) only when its parent declares some itself (`GetOauthTokenRequestParamBag` for its two subclasses), never when the parent is `RequestParamBag` or `ParamBag`.
 
 ## Properties
 
-- `public` and typed, named in camelCase. A property left unset is not sent.
+- `public` and typed, named in camelCase. A property left unset is not sent. An amount is a `string` (see `SKILL.md`, « General rules »).
 - A backed enum, a `Carbon`, a nested param bag or an array of them is converted automatically (see « Custom cast »).
 - An array of nested param bags is documented by `/** @var array<int, TaxTranslationParamBag> */`.
 
@@ -53,6 +54,10 @@ A request param bag offering a common feature of the API uses its trait from `Tr
 | `HasSearch` | `search` | – |
 
 The param bag merges the API keys of each trait with its own: `...$this->getIncludesParamsList()` (`ListSellerRequestParamBag`).
+
+## Sort
+
+A list the API sorts declares a public `array $order` property, typed `array{name: string, way?: string}`, with the API key `'order' => 'order'` in `getQueryRequestParamsList()`: the API reads `order[name]` (a column, or an `orderBy<Name>` scope of the model) and `order[way]` (`asc` by default, or `desc`). Only `ListServiceBookingRequestParamBag` sorts today, so there is no trait: a second param bag that sorts turns it into a `HasOrder` trait in this table.
 
 ## No validation rules
 
@@ -78,11 +83,23 @@ A property value is converted by `ParamBag::castPropertyToEncodableType()` (nest
 
 The closure is only called when the property is set. Returning anything else than a single pair with a string key throws a `LogicException`. Model: `CreateSellerRequestParamBag`.
 
+When several properties need the same conversion, the closures call a `private` helper of the param bag, named after what it does and documented with why the API needs it, rather than repeating the conversion. When the conversion is needed by several param bags, the helper goes in a trait instead (see `traits.md`).
+
+An amount the API accepts with at most 2 decimals is rounded by `roundAmount()` of the `Traits\ParamBags\HasAmounts` trait (half up, `null` kept, a value that is not a number sent as is for the API to refuse it), never by a helper of the param bag:
+
+```php
+'minAmount' => fn (?string $minAmount) => ['min_amount' => $this->roundAmount($minAmount)],
+```
+
+Model: `SyncPaymentMethodRuleParamBag`.
+
 ## Includes
 
 ### The rule
 
 **If an API request offers an include, whether by default or on demand, the param bag of the SDK method calling it must allow providing it.**
+
+A deprecated include is the only exception: see `dtos.md`, « Deprecated API data ».
 
 The SDK must not restrict what the API can do: an include it cannot request forces the application to make several calls, or to bypass the SDK. Default includes are concerned too: requesting them explicitly makes the call independent from a change of the API defaults, and allows requesting their nested includes (e.g. `pages.sections`).
 
