@@ -13,4 +13,6 @@ enum UserGroupDtoTypeEnum: string
     case CONNECTOR = 'connector';
 
     case WITHDRAWAL_POINT_MANAGER = 'withdrawal_point_manager';
+
+    case FULFILLMENT_MANAGER = 'fulfillment_manager';
 }
