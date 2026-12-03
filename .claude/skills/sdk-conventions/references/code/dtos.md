@@ -17,6 +17,8 @@ A DTO reads an API response, and exposes its values as typed properties. It exte
 
 Its exception is named `<Dto>NotConstructableException` (`SellerDtoNotConstructableException`).
 
+An endpoint returning the same resource in a shape its DTO cannot read (a required key sent `null`, such as the `id` of a module not installed in `GET modules/available`) gets its own DTO, named after what the endpoint returns (`AvailableModuleDto`), rather than making the properties of the main DTO nullable for every other endpoint. It declares the same includes as the main DTO, by returning them (`AvailableModuleDto::getAvailableIncludes()`).
+
 ## Class contents
 
 In this order:

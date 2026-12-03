@@ -42,6 +42,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Form\FormTypeDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Form\FormTypesDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Language\LanguageDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Language\LanguageListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
@@ -179,6 +181,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Form\FormTypeDtoNotConstructableExce
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Form\FormTypesDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Language\LanguageDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Language\LanguageListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailableModuleDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailableModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogDtoNotConstructableException;
@@ -457,6 +461,8 @@ class ApiResponseDtoTest extends TestCase
             'FormTypesDto'                                    => [FormTypesDto::class, FormTypesDtoNotConstructableException::class, (object) []],
             'LanguageDto'                                     => [LanguageDto::class, LanguageDtoNotConstructableException::class, (object) []],
             'LanguageListDto'                                 => [LanguageListDto::class, LanguageListDtoNotConstructableException::class, (object) []],
+            'AvailableModuleDto'                              => [AvailableModuleDto::class, AvailableModuleDtoNotConstructableException::class, (object) []],
+            'AvailableModuleListDto'                          => [AvailableModuleListDto::class, AvailableModuleListDtoNotConstructableException::class, (object) []],
             'ModuleDto'                                       => [ModuleDto::class, ModuleDtoNotConstructableException::class, (object) []],
             'ModuleListDto'                                   => [ModuleListDto::class, ModuleListDtoNotConstructableException::class, (object) []],
             'ModuleLogDto'                                    => [ModuleLogDto::class, ModuleLogDtoNotConstructableException::class, (object) []],

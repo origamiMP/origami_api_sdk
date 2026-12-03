@@ -2,9 +2,12 @@
 
 namespace Tests\Unit\Repositories\Api\Data\Module;
 
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\CreateModuleRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\GetAvailableModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\GetModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\ListModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\UpdateModuleRequestParamBag;
@@ -133,6 +136,70 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * `POST modules` should send the name and the configurations as JSON, and read the installed module from the
+     * `data` key of the response.
+     */
+    public function test_create_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockModuleApiData([
+            'id'   => 42,
+            'name' => 'send_cloud',
+        ])], 201));
+        $paramBag = new CreateModuleRequestParamBag;
+        $paramBag->name = 'send_cloud';
+        $paramBag->configurations = ['user' => 'john@doe.com', 'eligible_states' => [12, 13]];
+
+        $module = (new OrigamiModuleDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestWas('POST', 'modules');
+        $this->assertLastApiRequestJsonWas([
+            'name'           => 'send_cloud',
+            'configurations' => ['user' => 'john@doe.com', 'eligible_states' => [12, 13]],
+        ]);
+        $this->assertInstanceOf(ModuleDto::class, $module);
+        $this->assertSame(42, $module->id);
+        $this->assertSame('send_cloud', $module->name);
+    }
+
+    /**
+     * `POST modules` should not send configurations left unset, for a module without configuration.
+     */
+    public function test_create_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockModuleApiData(['id' => 42])], 201));
+        $paramBag = new CreateModuleRequestParamBag;
+        $paramBag->name = 'accounting_export';
+
+        $module = (new OrigamiModuleDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestWas('POST', 'modules');
+        $this->assertLastApiRequestJsonWas(['name' => 'accounting_export']);
+        $this->assertSame(42, $module->id);
+    }
+
+    /**
+     * `POST modules` should only send the available includes as query, along with the module as JSON, and read the
+     * logs.
+     */
+    public function test_create_case_3(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockModuleApiData([
+            'logs' => ['data' => [$this->mockModuleLogApiData(['id' => 42])]],
+        ])], 201));
+        $paramBag = new CreateModuleRequestParamBag;
+        $paramBag->name = 'send_cloud';
+        $paramBag->setIncludes(['logs', 'webhooks']);
+
+        $module = (new OrigamiModuleDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestWas('POST', 'modules');
+        $this->assertLastApiRequestQueryWas(['include' => ['logs']]);
+        $this->assertLastApiRequestJsonWas(['name' => 'send_cloud']);
+        $this->assertContainsOnlyInstancesOf(ModuleLogDto::class, $module->logs);
+        $this->assertSame([42], $module->logs->pluck('id')->all());
+    }
+
+    /**
      * `PATCH modules/{id}` should send the configurations as JSON, nested ones included.
      */
     public function test_update_case_1(): void
@@ -168,5 +235,89 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestWas('PATCH', 'modules/42');
         $this->assertLastApiRequestJsonWas(['configurations' => ['payment_methods' => []]]);
+    }
+
+    public function test_delete_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+
+        (new OrigamiModuleDataApiRepository($restClient))->delete(42);
+
+        $this->assertLastApiRequestWas('DELETE', 'modules/42');
+        $this->assertLastApiRequestHadNoBody();
+    }
+
+    /**
+     * `GET modules/available` answers a non-paginated list of the modules, installed or not: each item should be
+     * read as an available module, with or without id.
+     */
+    public function test_get_available_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
+            $this->mockAvailableModuleApiData(['name' => 'accounting_export']),
+            $this->mockAvailableModuleApiData(['id' => 42, 'name' => 'send_cloud', 'current_version' => '1.0', 'is_active' => true]),
+        ]]));
+
+        $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable(new GetAvailableModuleRequestParamBag);
+
+        $this->assertLastApiRequestWas('GET', 'modules/available');
+        $this->assertLastApiRequestQueryWas([]);
+        $this->assertInstanceOf(AvailableModuleListDto::class, $modules);
+        $this->assertSame([null, 42], $modules->data->pluck('id')->all());
+        $this->assertSame(['accounting_export', 'send_cloud'], $modules->data->pluck('name')->all());
+        $this->assertSame([false, true], $modules->data->pluck('isActive')->all());
+    }
+
+    /**
+     * `GET modules/available` should send the type and the search as query.
+     */
+    public function test_get_available_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
+            $this->mockAvailableModuleApiData(['name' => 'send_cloud', 'type' => 'shipping']),
+        ]]));
+        $paramBag = new GetAvailableModuleRequestParamBag;
+        $paramBag->type = 'shipping';
+        $paramBag->searchQuery = 'cloud';
+
+        $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable($paramBag);
+
+        $this->assertLastApiRequestWas('GET', 'modules/available');
+        $this->assertLastApiRequestQueryWas(['type' => 'shipping', 'searchQuery' => 'cloud']);
+        $this->assertSame(['send_cloud'], $modules->data->pluck('name')->all());
+    }
+
+    /**
+     * `GET modules/available` should be callable without param bag, then sending no query, and read empty available
+     * configurations as an empty object.
+     */
+    public function test_get_available_case_3(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [$this->mockAvailableModuleApiData()]]));
+
+        $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable();
+
+        $this->assertLastApiRequestWas('GET', 'modules/available');
+        $this->assertLastApiRequestQueryWas([]);
+        $this->assertEquals((object) [], $modules->data->first()->availableConfigurations);
+    }
+
+    /**
+     * `GET modules/available` should only send the available includes, and read the logs of each module.
+     */
+    public function test_get_available_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
+            $this->mockAvailableModuleApiData(['id' => 42, 'logs' => ['data' => [$this->mockModuleLogApiData(['id' => 43])]]]),
+        ]]));
+        $paramBag = new GetAvailableModuleRequestParamBag;
+        $paramBag->setIncludes(['logs', 'webhooks']);
+
+        $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable($paramBag);
+
+        $this->assertLastApiRequestWas('GET', 'modules/available');
+        $this->assertLastApiRequestQueryWas(['include' => ['logs']]);
+        $this->assertContainsOnlyInstancesOf(ModuleLogDto::class, $modules->data->first()->logs);
+        $this->assertSame([43], $modules->data->first()->logs->pluck('id')->all());
     }
 }
