@@ -55,6 +55,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\ResetPasswordDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\SendResetPasswordEmailDto;
@@ -135,6 +137,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationRes
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationSendDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupUserDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateTranslationDto;
@@ -191,6 +194,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShipping
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopTaxListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\ResetPasswordDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\SendResetPasswordEmailDtoNotConstructableException;
@@ -271,6 +276,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupIn
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationSendDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupUserDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateTranslationDtoNotConstructableException;
@@ -496,6 +502,8 @@ class ApiResponseDtoTest extends TestCase
             'AccountSourceSummaryDto'                         => [AccountSourceSummaryDto::class, AccountSourceSummaryDtoNotConstructableException::class, (object) []],
             'AccountSourceTimeseriesDto'                      => [AccountSourceTimeseriesDto::class, AccountSourceTimeseriesDtoNotConstructableException::class, (object) []],
             'AccountSourceTimeseriesPointDto'                 => [AccountSourceTimeseriesPointDto::class, AccountSourceTimeseriesPointDtoNotConstructableException::class, (object) []],
+            'SendCloudCarrierDto'                             => [SendCloudCarrierDto::class, SendCloudCarrierDtoNotConstructableException::class, (object) []],
+            'SendCloudCarrierListDto'                         => [SendCloudCarrierListDto::class, SendCloudCarrierListDtoNotConstructableException::class, (object) ['bpost' => 'not a carrier']],
             'StateDto'                                        => [StateDto::class, StateDtoNotConstructableException::class, (object) []],
             'StateListDto'                                    => [StateListDto::class, StateListDtoNotConstructableException::class, (object) []],
             'StateTranslationDto'                             => [StateTranslationDto::class, StateTranslationDtoNotConstructableException::class, (object) []],
@@ -552,6 +560,7 @@ class ApiResponseDtoTest extends TestCase
             'UserGroupInvitationSendDto'                      => [UserGroupInvitationSendDto::class, UserGroupInvitationSendDtoNotConstructableException::class, (object) []],
             'UserGroupInvitationStatsDto'                     => [UserGroupInvitationStatsDto::class, UserGroupInvitationStatsDtoNotConstructableException::class, (object) []],
             'UserGroupInvitationValidateDto'                  => [UserGroupInvitationValidateDto::class, UserGroupInvitationValidateDtoNotConstructableException::class, (object) []],
+            'UserGroupUserDto'                                => [UserGroupUserDto::class, UserGroupUserDtoNotConstructableException::class, (object) []],
         ];
     }
 
