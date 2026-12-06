@@ -16,7 +16,7 @@ class ListServiceResourceRequestParamBag extends RequestParamBag implements HasF
     {
         return [
             'service_site_id',
-            'type',
+            'service_resource_type_id',
             'is_active',
         ];
     }

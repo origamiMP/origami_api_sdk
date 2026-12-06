@@ -8,7 +8,7 @@ class CreateServiceResourceRequestParamBag extends RequestParamBag
 {
     public int $serviceSiteId;
 
-    public string $type;
+    public int $serviceResourceTypeId;
 
     public string $name;
 
@@ -19,11 +19,11 @@ class CreateServiceResourceRequestParamBag extends RequestParamBag
     protected function getJsonRequestParamsList(): array
     {
         return [
-            'serviceSiteId' => 'service_site_id',
-            'type'          => 'type',
-            'name'          => 'name',
-            'isActive'      => 'is_active',
-            'position'      => 'position',
+            'serviceSiteId'         => 'service_site_id',
+            'serviceResourceTypeId' => 'service_resource_type_id',
+            'name'                  => 'name',
+            'isActive'              => 'is_active',
+            'position'              => 'position',
         ];
     }
 }

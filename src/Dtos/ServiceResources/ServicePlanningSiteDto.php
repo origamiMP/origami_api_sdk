@@ -13,6 +13,8 @@ class ServicePlanningSiteDto extends ApiResponseDto
 {
     public int $serviceSiteId;
 
+    public int $serviceResourceTypeId;
+
     public string $resourceType;
 
     public int $bufferBeforeMinutes;
@@ -22,10 +24,11 @@ class ServicePlanningSiteDto extends ApiResponseDto
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
-            'service_site_id'       => 'serviceSiteId',
-            'resource_type'         => 'resourceType',
-            'buffer_before_minutes' => 'bufferBeforeMinutes',
-            'buffer_after_minutes'  => 'bufferAfterMinutes',
+            'service_site_id'          => 'serviceSiteId',
+            'service_resource_type_id' => 'serviceResourceTypeId',
+            'resource_type'            => 'resourceType',
+            'buffer_before_minutes'    => 'bufferBeforeMinutes',
+            'buffer_after_minutes'     => 'bufferAfterMinutes',
         ];
     }
 

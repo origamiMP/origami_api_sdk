@@ -12,6 +12,8 @@ class ServiceResourceDto extends ApiResponseDto
 
     public int $serviceSiteId;
 
+    public int $serviceResourceTypeId;
+
     public string $type;
 
     public string $name;
@@ -23,12 +25,13 @@ class ServiceResourceDto extends ApiResponseDto
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
-            'id'              => 'id',
-            'service_site_id' => 'serviceSiteId',
-            'type'            => 'type',
-            'name'            => 'name',
-            'is_active'       => 'isActive',
-            'position'        => 'position',
+            'id'                       => 'id',
+            'service_site_id'          => 'serviceSiteId',
+            'service_resource_type_id' => 'serviceResourceTypeId',
+            'type'                     => 'type',
+            'name'                     => 'name',
+            'is_active'                => 'isActive',
+            'position'                 => 'position',
         ];
     }
 

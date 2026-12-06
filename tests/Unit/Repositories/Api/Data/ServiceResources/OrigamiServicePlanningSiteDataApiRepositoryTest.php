@@ -10,22 +10,22 @@ use Tests\TestCase;
 class OrigamiServicePlanningSiteDataApiRepositoryTest extends TestCase
 {
     /**
-     * `PATCH modules/service_resources/plannings/{id}/site` should send the place, the resource type and the breaks.
+     * `PATCH modules/service_resources/plannings/{id}/site` should send the place, the id of the resource type and the breaks.
      */
     public function test_update_case_1(): void
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
-            'service_site_id' => 7, 'resource_type' => 'chair', 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10,
+            'service_site_id' => 7, 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10,
         ]]));
         $paramBag = new UpdateServicePlanningSiteRequestParamBag;
         $paramBag->serviceSiteId = 7;
-        $paramBag->resourceType = 'chair';
+        $paramBag->serviceResourceTypeId = 3;
         $paramBag->bufferAfterMinutes = 10;
 
         $attachment = (new OrigamiServicePlanningSiteDataApiRepository($restClient))->update(42, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/plannings/42/site');
-        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'resource_type' => 'chair', 'buffer_after_minutes' => 10]);
+        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'service_resource_type_id' => 3, 'buffer_after_minutes' => 10]);
         $this->assertInstanceOf(ServicePlanningSiteDto::class, $attachment);
         $this->assertSame(10, $attachment->bufferAfterMinutes);
     }
