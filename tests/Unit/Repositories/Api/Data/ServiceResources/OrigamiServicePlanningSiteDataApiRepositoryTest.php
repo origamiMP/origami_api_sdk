@@ -15,19 +15,20 @@ class OrigamiServicePlanningSiteDataApiRepositoryTest extends TestCase
     public function test_update_case_1(): void
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
-            'service_site_id' => 7, 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10,
+            'service_site_id' => 7, 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'service_resource_type_ids' => [3, 4], 'resource_types' => ['chair', 'room'], 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10,
         ]]));
         $paramBag = new UpdateServicePlanningSiteRequestParamBag;
         $paramBag->serviceSiteId = 7;
-        $paramBag->serviceResourceTypeId = 3;
+        $paramBag->serviceResourceTypeIds = [3, 4];
         $paramBag->bufferAfterMinutes = 10;
 
         $attachment = (new OrigamiServicePlanningSiteDataApiRepository($restClient))->update(42, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/plannings/42/site');
-        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'service_resource_type_id' => 3, 'buffer_after_minutes' => 10]);
+        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'service_resource_type_ids' => [3, 4], 'buffer_after_minutes' => 10]);
         $this->assertInstanceOf(ServicePlanningSiteDto::class, $attachment);
         $this->assertSame(10, $attachment->bufferAfterMinutes);
+        $this->assertSame(['chair', 'room'], $attachment->resourceTypes);
     }
 
     public function test_delete_case_1(): void

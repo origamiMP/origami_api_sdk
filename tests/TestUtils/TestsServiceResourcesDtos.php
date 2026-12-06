@@ -22,7 +22,7 @@ trait TestsServiceResourcesDtos
             'opening_hours' => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
             'seller_ids'    => [TestCase::unique()],
             'resources'     => [$this->mockServiceResourceApiData()],
-            'plannings'     => [['id' => TestCase::unique(), 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
+            'plannings'     => [['id' => TestCase::unique(), 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'service_resource_type_ids' => [3], 'resource_types' => ['chair'], 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
         ];
 
         return [...$baseData, ...$override];
