@@ -49,7 +49,7 @@ class ServiceBookingDto extends ApiResponseDto
     public ?string $lateCancellationFeeAmount;
 
     // What chargeFee() would charge, null when nothing is left to charge.
-    public ?string $feeToCharge = null;
+    public ?string $feeToCharge;
 
     public ?Carbon $holdExpiresAt;
 
@@ -128,14 +128,6 @@ class ServiceBookingDto extends ApiResponseDto
             'rangeSlots'       => fn (object $rangeSlots) => $this->rangeSlots = $this->collectIncluded($rangeSlots, ServiceSlotDto::class),
             'available_states' => fn (object $states) => $this->availableStates = $this->collectIncluded($states, StateDto::class),
             'order'            => fn (object $order) => $this->order = $this->makeIncluded($order, ServiceBookingOrderDto::class),
-        ];
-    }
-
-    protected function getOptionalKeys(): array
-    {
-        return [
-            // an API older than the charge of the fees does not send it
-            'fee_to_charge',
         ];
     }
 

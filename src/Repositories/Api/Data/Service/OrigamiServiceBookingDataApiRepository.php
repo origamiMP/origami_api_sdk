@@ -57,8 +57,6 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
     public function chargeFee(int $id): bool
     {
         $response = $this->restClient->post("catalog/service-bookings/{$id}/charge-fee");
-        // an error of the API (no fee, no card, a refusal of the bank) throws here
-        $this->decodeResponse($response);
 
         return $response->getStatusCode() === 200;
     }

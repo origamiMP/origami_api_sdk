@@ -69,6 +69,8 @@ A request answering without a body (204) gives a `void` method, which only calls
 
 Any other logic stays exceptional: `OrigamiOauthApiRepository::getOauthToken()` fills the `clientId` and `clientSecret` missing from the param bag with those of its client repository.
 
+A request whose answer is only its HTTP status, with no DTO to read, returns it as a `bool` from the code of the response, without decoding the body: the API errors are already thrown by the client repository (`OrigamiServiceBookingDataApiRepository::chargeFee()`: `true` on 200, `false` on 202, the payment not confirmed yet).
+
 ### Docblock
 
 - A description only when the name of the method and its signature are not enough: what the response holds (`OrigamiFormDataApiRepository::get()`, the whole tree of the form), how to use it (`update()` of the same class, answering 204), what a parameter is for (`checkPending()`). Never a paraphrase of the name (« Create a new tax »).
