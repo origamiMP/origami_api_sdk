@@ -48,6 +48,9 @@ class ServiceBookingDto extends ApiResponseDto
 
     public ?string $lateCancellationFeeAmount;
 
+    // What chargeFee() would charge, null when nothing is left to charge.
+    public ?string $feeToCharge = null;
+
     public ?Carbon $holdExpiresAt;
 
     /** Null when not included, or when the booking, over a range of days, has none. */
@@ -114,6 +117,7 @@ class ServiceBookingDto extends ApiResponseDto
             'origin'                       => fn (?string $origin) => $this->origin = is_null($origin) ? null : ServiceBookingDtoOriginEnum::from($origin),
             'origin_detail'                => 'originDetail',
             'late_cancellation_fee_amount' => 'lateCancellationFeeAmount',
+            'fee_to_charge'                => 'feeToCharge',
             'hold_expires_at'              => fn (?string $holdExpiresAt) => $this->holdExpiresAt = is_null($holdExpiresAt) ? null : Carbon::parse($holdExpiresAt),
             ...$this->getTimestampsAsDataStructureToProperties(),
             'slot'             => fn (object $slot) => $this->slot = $this->makeIncluded($slot, ServiceSlotDto::class),
@@ -124,6 +128,14 @@ class ServiceBookingDto extends ApiResponseDto
             'rangeSlots'       => fn (object $rangeSlots) => $this->rangeSlots = $this->collectIncluded($rangeSlots, ServiceSlotDto::class),
             'available_states' => fn (object $states) => $this->availableStates = $this->collectIncluded($states, StateDto::class),
             'order'            => fn (object $order) => $this->order = $this->makeIncluded($order, ServiceBookingOrderDto::class),
+        ];
+    }
+
+    protected function getOptionalKeys(): array
+    {
+        return [
+            // an API older than the charge of the fees does not send it
+            'fee_to_charge',
         ];
     }
 
