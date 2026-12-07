@@ -23,7 +23,7 @@ To make a `protected` method testable, widen its visibility in the fixture. The 
 | The method is defined… | In the fixture | Example |
 |---|---|---|
 | in the parent class | redefine it as `public` and call `parent::method()` | `RestApiRepositoryFixture` |
-| in a trait the fixture uses | `use TheTrait { method as public; }` | `FiltersParamBagFixture` |
+| in a trait the fixture uses | `use TheTrait { method as public; }` | `AmountsParamBagFixture` |
 
 Redefining does not work for a trait method: PHP copies it into the class, so the redefinition replaces it and `parent::` cannot find it. Do not use an alias (`as public exposedMethod`): the test would call a name that does not exist in the SDK.
 

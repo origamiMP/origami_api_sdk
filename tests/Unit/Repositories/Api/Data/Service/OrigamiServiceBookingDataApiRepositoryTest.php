@@ -104,7 +104,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
         $this->assertInstanceOf(ServiceSlotDto::class, $booking->slot);
         $this->assertSame(7, $booking->slot->id);
         $this->assertSame('Coupe femme', $booking->offer->product->translations->first()->name);
-        $this->assertSame(75.0, $booking->offer->priceTaxInc);
+        $this->assertSame('75.000000', $booking->offer->priceTaxInc);
         $this->assertInstanceOf(ServiceBookingCustomerDto::class, $booking->customer);
         $this->assertSame('Jane Doe', $booking->customer->user->name);
         $this->assertInstanceOf(ServiceBookingSellerDto::class, $booking->seller);

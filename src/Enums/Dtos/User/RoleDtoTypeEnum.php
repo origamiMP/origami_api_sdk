@@ -15,4 +15,6 @@ enum RoleDtoTypeEnum: string
     case ROOT = 'root';
 
     case WITHDRAWAL_POINT_MANAGER = 'withdrawal_point_manager';
+
+    case FULFILLMENT_MANAGER = 'fulfillment_manager';
 }
