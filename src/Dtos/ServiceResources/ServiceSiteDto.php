@@ -57,6 +57,14 @@ class ServiceSiteDto extends ApiResponseDto
         ];
     }
 
+    protected function getOptionalKeys(): array
+    {
+        return [
+            // an API older than the step of the slots does not send it
+            'slot_step_minutes',
+        ];
+    }
+
     protected static function getDefaultNotConstructableException(
         string $msg,
         ?\Throwable $previous = null,
