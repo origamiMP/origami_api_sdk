@@ -16,6 +16,8 @@ class CreateServiceSiteRequestParamBag extends RequestParamBag
 
     public bool $isActive;
 
+    public ?int $slotStepMinutes;
+
     public ServiceSiteAddressParamBag $address;
 
     /** @var array<int, ServiceSiteOpeningHourParamBag> */
@@ -27,14 +29,15 @@ class CreateServiceSiteRequestParamBag extends RequestParamBag
     protected function getJsonRequestParamsList(): array
     {
         return [
-            'name'         => 'name',
-            'timezone'     => 'timezone',
-            'phone'        => 'phone',
-            'email'        => 'email',
-            'isActive'     => 'is_active',
-            'address'      => 'address',
-            'openingHours' => 'opening_hours',
-            'sellerIds'    => 'seller_ids',
+            'name'            => 'name',
+            'timezone'        => 'timezone',
+            'phone'           => 'phone',
+            'email'           => 'email',
+            'isActive'        => 'is_active',
+            'slotStepMinutes' => 'slot_step_minutes',
+            'address'         => 'address',
+            'openingHours'    => 'opening_hours',
+            'sellerIds'       => 'seller_ids',
         ];
     }
 }

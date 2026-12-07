@@ -12,17 +12,18 @@ trait TestsServiceResourcesDtos
     protected function mockServiceSiteApiData(array $override = []): array
     {
         $baseData = [
-            'id'            => TestCase::unique(),
-            'name'          => 'Marais',
-            'phone'         => null,
-            'email'         => null,
-            'timezone'      => 'Europe/Paris',
-            'is_active'     => true,
-            'address'       => $this->mockAddressApiData(),
-            'opening_hours' => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
-            'seller_ids'    => [TestCase::unique()],
-            'resources'     => [$this->mockServiceResourceApiData()],
-            'plannings'     => [['id' => TestCase::unique(), 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'service_resource_type_ids' => [3], 'resource_types' => ['chair'], 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
+            'id'                => TestCase::unique(),
+            'name'              => 'Marais',
+            'phone'             => null,
+            'email'             => null,
+            'timezone'          => 'Europe/Paris',
+            'is_active'         => true,
+            'slot_step_minutes' => 15,
+            'address'           => $this->mockAddressApiData(),
+            'opening_hours'     => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
+            'seller_ids'        => [TestCase::unique()],
+            'resources'         => [$this->mockServiceResourceApiData()],
+            'plannings'         => [['id' => TestCase::unique(), 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'service_resource_type_ids' => [3], 'resource_types' => ['chair'], 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
         ];
 
         return [...$baseData, ...$override];

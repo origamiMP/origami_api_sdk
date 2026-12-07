@@ -9,6 +9,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServicePlanningListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotDto;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServicePlanningDtoBookingUnitEnum;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ListServicePlanningRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\UpdateServicePlanningRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Service\OrigamiServicePlanningDataApiRepository;
 use Tests\TestCase;
 
@@ -125,5 +126,21 @@ class OrigamiServicePlanningDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('GET', 'catalog/service-plannings');
         $this->assertLastApiRequestQueryWas([]);
         $this->assertSame(42, $plannings->data->first()->id);
+    }
+
+    /**
+     * `PATCH catalog/service-plannings/{id}` should send the duration of its slots.
+     */
+    public function test_update_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServicePlanningApiData(['id' => 9, 'slot_duration_minutes' => 90])]));
+        $paramBag = new UpdateServicePlanningRequestParamBag;
+        $paramBag->slotDurationMinutes = 90;
+
+        $planning = (new OrigamiServicePlanningDataApiRepository($restClient))->update(9, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'catalog/service-plannings/9');
+        $this->assertLastApiRequestJsonWas(['slot_duration_minutes' => 90]);
+        $this->assertSame(90, $planning->slotDurationMinutes);
     }
 }
