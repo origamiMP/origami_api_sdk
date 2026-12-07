@@ -26,6 +26,9 @@ class ServicePlanningDto extends ApiResponseDto
     /** Null when the offer of the planning is gone. */
     public ?int $sellerId;
 
+    /** Whether the offer of the planning is active, a planning of an inactive offer being not bookable. */
+    public bool $offerIsActive;
+
     public string $name;
 
     public ServicePlanningDtoBookingUnitEnum $bookingUnit;
@@ -75,6 +78,7 @@ class ServicePlanningDto extends ApiResponseDto
             'product_offer_id'      => 'productOfferId',
             'product_id'            => 'productId',
             'seller_id'             => 'sellerId',
+            'offer_is_active'       => 'offerIsActive',
             'name'                  => 'name',
             'booking_unit'          => fn ($bookingUnit) => $this->bookingUnit = ServicePlanningDtoBookingUnitEnum::from($bookingUnit),
             'slot_duration_minutes' => 'slotDurationMinutes',
