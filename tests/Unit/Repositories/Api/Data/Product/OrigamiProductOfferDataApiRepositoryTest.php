@@ -13,14 +13,13 @@ class OrigamiProductOfferDataApiRepositoryTest extends TestCase
      */
     public function test_update_case_1(): void
     {
-        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockProductOfferApiData(['id' => 11, 'price_tax_exc' => 50.0, 'price_tax_inc' => 60.0])]));
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
         $paramBag = new UpdateProductOfferRequestParamBag;
         $paramBag->priceTaxExc = 50.0;
 
-        $offer = (new OrigamiProductOfferDataApiRepository($restClient))->update(11, $paramBag);
+        (new OrigamiProductOfferDataApiRepository($restClient))->update(11, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'catalog/products/variants/offers/11');
         $this->assertLastApiRequestJsonWas(['price_tax_exc' => 50.0]);
-        $this->assertSame(60.0, $offer->priceTaxInc);
     }
 }

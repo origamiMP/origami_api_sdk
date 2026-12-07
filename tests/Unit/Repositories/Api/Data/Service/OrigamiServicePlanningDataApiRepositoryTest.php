@@ -133,14 +133,13 @@ class OrigamiServicePlanningDataApiRepositoryTest extends TestCase
      */
     public function test_update_case_1(): void
     {
-        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServicePlanningApiData(['id' => 9, 'slot_duration_minutes' => 90])]));
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
         $paramBag = new UpdateServicePlanningRequestParamBag;
         $paramBag->slotDurationMinutes = 90;
 
-        $planning = (new OrigamiServicePlanningDataApiRepository($restClient))->update(9, $paramBag);
+        (new OrigamiServicePlanningDataApiRepository($restClient))->update(9, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'catalog/service-plannings/9');
         $this->assertLastApiRequestJsonWas(['slot_duration_minutes' => 90]);
-        $this->assertSame(90, $planning->slotDurationMinutes);
     }
 }
