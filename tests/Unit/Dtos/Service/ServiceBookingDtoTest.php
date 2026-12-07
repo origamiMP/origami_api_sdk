@@ -2,7 +2,9 @@
 
 namespace Tests\Unit\Dtos\Service;
 
+use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotDto;
+use OrigamiMp\OrigamiApiSdk\Helpers\Support\Obj;
 use Tests\TestCase;
 
 class ServiceBookingDtoTest extends TestCase
@@ -33,6 +35,19 @@ class ServiceBookingDtoTest extends TestCase
 
         $this->assertSame(5, $booking->order->id);
         $this->assertNull($booking->order->orderId);
+    }
+
+    /**
+     * The fee left to charge should be read, and null from an API older than the charge of the fees.
+     */
+    public function test_fee_to_charge_case_1(): void
+    {
+        $this->assertSame('15.30', $this->mockServiceBookingDto()->feeToCharge);
+
+        $older = $this->mockServiceBookingApiData();
+        unset($older['fee_to_charge']);
+
+        $this->assertNull((new ServiceBookingDto(Obj::fromArray($older)))->feeToCharge);
     }
 
     /**

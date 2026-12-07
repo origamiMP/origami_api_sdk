@@ -30,6 +30,7 @@ trait TestsServiceDtos
             'origin'                       => ServiceBookingDtoOriginEnum::MARKETPLACE->value,
             'origin_detail'                => null,
             'late_cancellation_fee_amount' => null,
+            'fee_to_charge'                => '15.30',
             'hold_expires_at'              => null,
             'created_at'                   => '2024-05-12T16:12:56.000000Z',
             'updated_at'                   => '2024-05-12T16:12:56.000000Z',
