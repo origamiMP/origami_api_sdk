@@ -30,4 +30,14 @@ class ServicePlanningDtoTest extends TestCase
             'over a range of days' => ['day_range', ServicePlanningDtoBookingUnitEnum::DAY_RANGE],
         ];
     }
+
+    /**
+     * Whether the offer of a planning is active should be read.
+     */
+    public function test_offer_is_active_case_1(): void
+    {
+        $planning = new ServicePlanningDto(Obj::fromArray($this->mockServicePlanningApiData(['offer_is_active' => false])));
+
+        $this->assertFalse($planning->offerIsActive);
+    }
 }
