@@ -13,12 +13,16 @@ class ServiceBookingOrderDto extends ApiResponseDto
 {
     public int $id;
 
+    /** The order holding the order of the seller, a payment being made on it. */
+    public ?int $orderId;
+
     public ?string $reference;
 
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
             'id'        => 'id',
+            'order_id'  => 'orderId',
             'reference' => 'reference',
         ];
     }

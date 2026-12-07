@@ -61,6 +61,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\ResetPasswordDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\SendResetPasswordEmailDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductOfferDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductTranslationDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\DocumentTypeDto;
@@ -200,6 +201,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableE
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\ResetPasswordDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\SendResetPasswordEmailDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductOfferDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductTranslationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Seller\DocumentTypeDtoNotConstructableException;
@@ -542,6 +544,7 @@ class ApiResponseDtoTest extends TestCase
             'ServiceSiteOpeningHourDto'                       => [ServiceSiteOpeningHourDto::class, ServiceSiteOpeningHourDtoNotConstructableException::class, (object) []],
             'ServiceSitePlanningDto'                          => [ServiceSitePlanningDto::class, ServiceSitePlanningDtoNotConstructableException::class, (object) []],
             'ProductDto'                                      => [ProductDto::class, ProductDtoNotConstructableException::class, (object) []],
+            'ProductListDto'                                  => [ProductListDto::class, ProductListDtoNotConstructableException::class, (object) []],
             'ProductOfferDto'                                 => [ProductOfferDto::class, ProductOfferDtoNotConstructableException::class, (object) []],
             'ProductTranslationDto'                           => [ProductTranslationDto::class, ProductTranslationDtoNotConstructableException::class, (object) []],
             'TaxDto'                                          => [TaxDto::class, TaxDtoNotConstructableException::class, (object) []],

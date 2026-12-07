@@ -11,6 +11,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingDtoNotConstruc
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ConfirmServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\CreateServiceBookingRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ListServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\RescheduleServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\UpdateServiceBookingRequestParamBag;
@@ -29,6 +30,35 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
         $responseContent = $this->decodeResponse($response);
 
         return new ServiceBookingListDto($responseContent);
+    }
+
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiResponseWithoutDataException
+     * @throws ServiceBookingDtoNotConstructableException
+     */
+    public function get(int $id, ?GetServiceBookingRequestParamBag $paramBag = null): ServiceBookingDto
+    {
+        $response = $this->restClient->get("catalog/service-bookings/{$id}", $paramBag);
+        $responseContent = $this->decodeResponse($response);
+
+        return new ServiceBookingDto($this->getResponseContentData($responseContent));
+    }
+
+    /**
+     * Charges the fee of a no-show or of a late cancellation on the last card the customer saved, then puts the booking
+     * in its fee state. True once charged; false while the payment provider has not confirmed the payment yet, a new
+     * call then ends it.
+     *
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     */
+    public function chargeFee(int $id): bool
+    {
+        $response = $this->restClient->post("catalog/service-bookings/{$id}/charge-fee");
+
+        return $response->getStatusCode() === 200;
     }
 
     /**

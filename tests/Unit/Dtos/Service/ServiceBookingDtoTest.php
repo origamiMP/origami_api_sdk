@@ -25,6 +25,14 @@ class ServiceBookingDtoTest extends TestCase
     }
 
     /**
+     * The fee left to charge should be read.
+     */
+    public function test_fee_to_charge_case_1(): void
+    {
+        $this->assertSame('15.30', $this->mockServiceBookingDto()->feeToCharge);
+    }
+
+    /**
      * The slots of a booking over a range of days should be read.
      */
     public function test_range_slots_case_1(): void

@@ -15,6 +15,7 @@ use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\ParamBags\Data\Service\CreateServiceBookingParamBagOriginEnum;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ConfirmServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\CreateServiceBookingRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ListServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\RescheduleServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\UpdateServiceBookingRequestParamBag;
@@ -33,7 +34,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
             $this->mockServiceBookingApiData(['id' => 2, 'status' => ServiceBookingDtoStatusEnum::HONORED->value]),
         ])));
         $paramBag = new ListServiceBookingRequestParamBag;
-        $paramBag->setFilters(['seller_id' => 8, 'starts_between' => '2024-05-12,2024-05-12', 'status' => 'confirmed,honored']);
+        $paramBag->setFilters(['seller_id' => 8, 'starts_between' => '2024-05-12,2024-05-12', 'status' => 'confirmed,honored', 'planning' => ['service_site_id' => 3]]);
         $paramBag->setWithoutPagination(true);
         $paramBag->setSearch('john');
 
@@ -41,7 +42,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestWas('GET', 'catalog/service-bookings');
         $this->assertLastApiRequestQueryWas([
-            'filter'             => ['seller_id' => '8', 'starts_between' => '2024-05-12,2024-05-12', 'status' => 'confirmed,honored'],
+            'filter'             => ['seller_id' => '8', 'starts_between' => '2024-05-12,2024-05-12', 'status' => 'confirmed,honored', 'planning' => ['service_site_id' => '3']],
             'page'               => '1',
             'item_per_page'      => '20',
             'without_pagination' => '1',
@@ -86,7 +87,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
                 'seller'           => ['data' => ['id' => 8, 'name' => 'Inès Moreau']],
                 'state'            => ['data' => $this->mockStateApiData(['id' => 31])],
                 'available_states' => ['data' => [$this->mockStateApiData(['id' => 29]), $this->mockStateApiData(['id' => 30])]],
-                'order'            => ['data' => ['id' => 5, 'reference' => 'ORD-0005']],
+                'order'            => ['data' => ['id' => 5, 'order_id' => 4, 'reference' => 'ORD-0005']],
             ]),
         ])));
         $paramBag = new ListServiceBookingRequestParamBag;
@@ -114,6 +115,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
         $this->assertSame([29, 30], $booking->availableStates->pluck('id')->all());
         $this->assertInstanceOf(ServiceBookingOrderDto::class, $booking->order);
         $this->assertSame('ORD-0005', $booking->order->reference);
+        $this->assertSame(4, $booking->order->orderId);
     }
 
     public function test_list_case_4(): void
@@ -146,6 +148,27 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
             'item_per_page' => '20',
             'order'         => ['name' => 'starts_at', 'way' => 'desc'],
         ]);
+    }
+
+    /**
+     * `GET catalog/service-bookings/{id}` should only request the available includes, and read the order of the booking.
+     */
+    public function test_get_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceBookingApiData([
+            'id'    => 42,
+            'order' => ['data' => ['id' => 5, 'order_id' => 4, 'reference' => 'ORD-0005']],
+        ])]));
+        $paramBag = new GetServiceBookingRequestParamBag;
+        $paramBag->setIncludes(['order', 'unknown']);
+
+        $booking = (new OrigamiServiceBookingDataApiRepository($restClient))->get(42, $paramBag);
+
+        $this->assertLastApiRequestWas('GET', 'catalog/service-bookings/42');
+        $this->assertLastApiRequestQueryWas(['include' => ['order']]);
+        $this->assertInstanceOf(ServiceBookingDto::class, $booking);
+        $this->assertSame(42, $booking->id);
+        $this->assertSame(4, $booking->order->orderId);
     }
 
     /**
@@ -310,5 +333,19 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestQueryWas(['include' => ['slot']]);
         $this->assertSame(22, $booking->slot->id);
+    }
+
+    /**
+     * `POST catalog/service-bookings/{id}/charge-fee` tells a fee charged (200) from one the payment provider has not
+     * confirmed yet (202).
+     */
+    public function test_charge_fee_case_1(): void
+    {
+        $charged = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceBookingApiData(['id' => 7])]));
+        $waiting = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceBookingApiData(['id' => 7])], 202));
+
+        $this->assertTrue((new OrigamiServiceBookingDataApiRepository($charged))->chargeFee(7));
+        $this->assertLastApiRequestWas('POST', 'catalog/service-bookings/7/charge-fee');
+        $this->assertFalse((new OrigamiServiceBookingDataApiRepository($waiting))->chargeFee(7));
     }
 }
