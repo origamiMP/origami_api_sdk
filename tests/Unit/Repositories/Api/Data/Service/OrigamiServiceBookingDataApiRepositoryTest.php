@@ -104,7 +104,7 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
         $this->assertInstanceOf(ServiceSlotDto::class, $booking->slot);
         $this->assertSame(7, $booking->slot->id);
         $this->assertSame('Coupe femme', $booking->offer->product->translations->first()->name);
-        $this->assertSame(75.0, $booking->offer->priceTaxInc);
+        $this->assertSame('75.000000', $booking->offer->priceTaxInc);
         $this->assertInstanceOf(ServiceBookingCustomerDto::class, $booking->customer);
         $this->assertSame('Jane Doe', $booking->customer->user->name);
         $this->assertInstanceOf(ServiceBookingSellerDto::class, $booking->seller);
@@ -333,5 +333,19 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestQueryWas(['include' => ['slot']]);
         $this->assertSame(22, $booking->slot->id);
+    }
+
+    /**
+     * `POST catalog/service-bookings/{id}/charge-fee` tells a fee charged (200) from one the payment provider has not
+     * confirmed yet (202).
+     */
+    public function test_charge_fee_case_1(): void
+    {
+        $charged = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceBookingApiData(['id' => 7])]));
+        $waiting = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceBookingApiData(['id' => 7])], 202));
+
+        $this->assertTrue((new OrigamiServiceBookingDataApiRepository($charged))->chargeFee(7));
+        $this->assertLastApiRequestWas('POST', 'catalog/service-bookings/7/charge-fee');
+        $this->assertFalse((new OrigamiServiceBookingDataApiRepository($waiting))->chargeFee(7));
     }
 }

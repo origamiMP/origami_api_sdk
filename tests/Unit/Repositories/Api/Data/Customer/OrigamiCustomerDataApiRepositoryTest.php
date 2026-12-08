@@ -3,12 +3,11 @@
 namespace Tests\Unit\Repositories\Api\Data\Customer;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerGroupDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerListDto;
-use OrigamiMp\OrigamiApiSdk\Dtos\Payment\PaymentPspCardDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserDto;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Customer\CreateCustomer\CreateCustomerUserParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Customer\CreateCustomerRequestParamBag;
-use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Customer\GetCustomerRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Customer\ListCustomerRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Customer\OrigamiCustomerDataApiRepository;
 use Tests\TestCase;
@@ -77,40 +76,31 @@ class OrigamiCustomerDataApiRepositoryTest extends TestCase
         $this->assertFalse(isset($customers->data->first()->users));
     }
 
-    public function test_get_case_1(): void
-    {
-        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockCustomerApiData(['id' => 42])]));
-
-        $customer = (new OrigamiCustomerDataApiRepository($restClient))->get(42);
-
-        $this->assertLastApiRequestWas('GET', 'customers/42');
-        $this->assertLastApiRequestQueryWas([]);
-        $this->assertInstanceOf(CustomerDto::class, $customer);
-        $this->assertSame(42, $customer->id);
-        $this->assertFalse(isset($customer->pspCards));
-    }
-
     /**
-     * `GET customers/{id}` should only request the available includes, and read the saved cards with their brand and
-     * last digits.
+     * `GET customers` should read the `customer_groups` include, with the default flag of each group.
      */
-    public function test_get_case_2(): void
+    public function test_list_case_4(): void
     {
-        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockCustomerApiData([
-            'id'        => 42,
-            'psp_cards' => ['data' => [$this->mockPaymentPspCardApiData(['id' => 7])]],
-        ])]));
-        $paramBag = new GetCustomerRequestParamBag;
-        $paramBag->setIncludes(['psp_cards', 'psp_wallets', 'unknown']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse($this->mockApiPaginatedListData([
+            $this->mockCustomerApiData(['customer_groups' => ['data' => [
+                $this->mockCustomerGroupApiData(['id' => 42, 'is_default' => 1]),
+                $this->mockCustomerGroupApiData(['id' => 43, 'is_default' => 0]),
+            ]]]),
+        ])));
+        $paramBag = new ListCustomerRequestParamBag;
+        $paramBag->setIncludes(['customer_groups']);
 
-        $customer = (new OrigamiCustomerDataApiRepository($restClient))->get(42, $paramBag);
+        $customers = (new OrigamiCustomerDataApiRepository($restClient))->list($paramBag);
 
-        $this->assertLastApiRequestQueryWas(['include' => ['psp_cards']]);
-        $this->assertContainsOnlyInstancesOf(PaymentPspCardDto::class, $customer->pspCards);
-        $card = $customer->pspCards->first();
-        $this->assertSame(7, $card->id);
-        $this->assertSame('visa', $card->brand);
-        $this->assertSame('4242', $card->last4);
+        $this->assertLastApiRequestQueryWas([
+            'page'          => '1',
+            'item_per_page' => '20',
+            'include'       => ['customer_groups'],
+        ]);
+        $customerGroups = $customers->data->first()->customerGroups;
+        $this->assertContainsOnlyInstancesOf(CustomerGroupDto::class, $customerGroups);
+        $this->assertSame([42, 43], $customerGroups->pluck('id')->all());
+        $this->assertSame([true, false], $customerGroups->pluck('isDefault')->all());
     }
 
     /**
@@ -166,5 +156,26 @@ class OrigamiCustomerDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestQueryWas([]);
         $this->assertLastApiRequestJsonWas(['firstname' => 'Jane', 'lastname' => 'Doe', 'email' => 'jane@doe.com']);
+    }
+
+    /**
+     * `POST customers` should request the `customer_groups` include, and read it.
+     */
+    public function test_create_case_3(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockCustomerApiData([
+            'customer_groups' => ['data' => [$this->mockCustomerGroupApiData(['id' => 42, 'is_default' => 1])]],
+        ])]));
+        $paramBag = new CreateCustomerRequestParamBag;
+        $paramBag->firstName = 'Jane';
+        $paramBag->lastName = 'Doe';
+        $paramBag->email = 'jane@doe.com';
+        $paramBag->setIncludes(['customer_groups']);
+
+        $customer = (new OrigamiCustomerDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestQueryWas(['include' => ['customer_groups']]);
+        $this->assertContainsOnlyInstancesOf(CustomerGroupDto::class, $customer->customerGroups);
+        $this->assertSame([42], $customer->customerGroups->pluck('id')->all());
     }
 }

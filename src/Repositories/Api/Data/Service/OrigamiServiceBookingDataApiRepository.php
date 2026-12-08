@@ -47,6 +47,21 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
     }
 
     /**
+     * Charges the fee of a no-show or of a late cancellation on the last card the customer saved, then puts the booking
+     * in its fee state. True once charged; false while the payment provider has not confirmed the payment yet, a new
+     * call then ends it.
+     *
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     */
+    public function chargeFee(int $id): bool
+    {
+        $response = $this->restClient->post("catalog/service-bookings/{$id}/charge-fee");
+
+        return $response->getStatusCode() === 200;
+    }
+
+    /**
      * Holds the places of a slot until the booking is confirmed or its hold expires (`holdDurationMinutes`, 15 by
      * default): the booking is pending, without order nor payment.
      *

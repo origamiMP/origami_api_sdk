@@ -25,14 +25,11 @@ class ServiceBookingDtoTest extends TestCase
     }
 
     /**
-     * The order of a booking from an API that does not send the order it belongs to yet should still be read.
+     * The fee left to charge should be read.
      */
-    public function test_order_case_1(): void
+    public function test_fee_to_charge_case_1(): void
     {
-        $booking = $this->mockServiceBookingDto(['order' => ['data' => ['id' => 5, 'reference' => 'ORD-0005']]]);
-
-        $this->assertSame(5, $booking->order->id);
-        $this->assertNull($booking->order->orderId);
+        $this->assertSame('15.30', $this->mockServiceBookingDto()->feeToCharge);
     }
 
     /**

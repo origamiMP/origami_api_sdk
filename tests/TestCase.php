@@ -16,12 +16,15 @@ use Tests\TestUtils\TestsFormDtos;
 use Tests\TestUtils\TestsLanguageDtos;
 use Tests\TestUtils\TestsModuleDtos;
 use Tests\TestUtils\TestsOauthDtos;
-use Tests\TestUtils\TestsPaymentDtos;
+use Tests\TestUtils\TestsPrestashopDtos;
 use Tests\TestUtils\TestsProductDtos;
 use Tests\TestUtils\TestsRestClient;
 use Tests\TestUtils\TestsSellerDtos;
+use Tests\TestUtils\TestsSendCloudDtos;
 use Tests\TestUtils\TestsServiceDtos;
 use Tests\TestUtils\TestsServiceResourcesDtos;
+use Tests\TestUtils\TestsShippingDtos;
+use Tests\TestUtils\TestsStatisticDtos;
 use Tests\TestUtils\TestsTaxDtos;
 use Tests\TestUtils\TestsUserDtos;
 use Tests\TestUtils\TestsUserGroupInvitationDtos;
@@ -42,12 +45,15 @@ abstract class TestCase extends BaseTestCase
         TestsLanguageDtos,
         TestsModuleDtos,
         TestsOauthDtos,
-        TestsPaymentDtos,
+        TestsPrestashopDtos,
         TestsProductDtos,
         TestsRestClient,
         TestsSellerDtos,
+        TestsSendCloudDtos,
         TestsServiceDtos,
         TestsServiceResourcesDtos,
+        TestsShippingDtos,
+        TestsStatisticDtos,
         TestsTaxDtos,
         TestsUserDtos,
         TestsUserGroupInvitationDtos,

@@ -17,6 +17,8 @@ A DTO reads an API response, and exposes its values as typed properties. It exte
 
 Its exception is named `<Dto>NotConstructableException` (`SellerDtoNotConstructableException`).
 
+An endpoint returning the same resource in a shape its DTO cannot read (a required key sent `null`, such as the `id` of a module not installed in `GET modules/available`) gets its own DTO, named after what the endpoint returns (`AvailableModuleDto`), rather than making the properties of the main DTO nullable for every other endpoint. It declares the same includes as the main DTO, by returning them (`AvailableModuleDto::getAvailableIncludes()`).
+
 ## Class contents
 
 In this order:
@@ -35,7 +37,7 @@ Overriding the constructor stays exceptional: `FeatureFlagListDto` wraps a bare 
 
 - `public` and typed. A value the API can send as `null` gives a nullable type (`?int $moduleId`).
 - Named in camelCase after the API key (`id_scs_tax` → `$idScsTax`), unless another name makes more sense.
-- An enum value is a backed enum (`TaxDtoTypeEnum`), a date a `Carbon` (`HasTimestamps`), a list of DTOs a `Collection` documented by `/** @var Collection<int, TaxTranslationDto> */`.
+- An enum value is a backed enum (`TaxDtoTypeEnum`), a date a `Carbon` (`HasTimestamps`), an amount a `string` (see `SKILL.md`, « General rules »), a list of DTOs a `Collection` documented by `/** @var Collection<int, TaxTranslationDto> */`.
 - An include property stays uninitialized when the include was not requested: its docblock says « May be undefined if the corresponding data was not included. » (`UserDto::$userGroups`), except a nullable single item include, declared `= null` (see « Declaring includes »).
 
 ## Data structure (`getDefaultDataStructureToProperties()`)
@@ -50,6 +52,16 @@ Maps each API key to its property: the property name when the value is used as i
 
 A closure whose conversion is permissive accepts what it should reject (`Carbon::parse(null)` gives the current date): its parameter is typed with what the API sends (`fn (string $createdAt) => …`, `HasTimestamps`), or `null` is handled explicitly when the value can be null (`UserGroupInvitationDto::$sentAt`). A closure passing the value to a strict conversion (`::from()`, a typed `init<Property>()`) does not need to type it.
 
+An amount the API rounds to 2 decimals and sends as a JSON number is converted to a string with its 2 decimals, so that it is a string like every amount (see `SKILL.md`, « General rules »): the DTO uses the `Traits\Dtos\HasAmounts` trait and calls its `formatAmount()` (`1234.5` gives `'1234.50'`), never its own `number_format()`. Its closure parameter is typed `int|float`:
+
+```php
+'revenue' => fn (int|float $revenue) => $this->revenue = $this->formatAmount($revenue),
+```
+
+Model: `AccountSourceEngagementDto`. An amount the API already sends as a string is exposed as is (`PaymentMethodRuleDto::$minAmount`).
+
+An amount the API sends as a JSON number with more decimals (`total_shipping_tax_exc` of the fulfillment orders, 6 decimals) does not use `formatAmount()`, which would round it silently: it keeps its decimals. Its shared conversion is added to the `Traits\Dtos\HasAmounts` trait with the first DTO that needs it.
+
 A nested key is written as a nested array or a dotted key (`'file.max_size_kb' => 'fileMaxSizeKb'`, `FormTypesDto`).
 
 ## Missing keys (`getOptionalKeys()`)
@@ -61,11 +73,22 @@ The exceptions:
 - the includes (the keys of `getAvailableIncludes()`), always optional;
 - the keys the API does not always send, listed in `getOptionalKeys()`, in dotted notation (`FormDto`: `fields_count`, sent only with `with_count`; `OrigamiApiErrorDto`: `data.field`).
 
-A key is optional only when the API itself omits it, or is going to: check its transformer in `origami_api` (a condition, a module hook, a feature flag) and the deprecations of its model (`SellerDto`: `fees_profile_id`, to be removed with a release flag), never assume it.
+A key is optional only when the API itself omits it, or is going to: check its transformer in `origami_api` (a condition, a module hook, a feature flag) and the deprecations of its model (`SellerDto`: `fees_profile_id`, to be removed with a release flag), never assume it. A deprecated key is not mapped at all in a new DTO (see « Deprecated API data »).
 
-An optional key missing leaves its property as declared: a nullable property gets `= null`, so that `toArray()` always exposes it (`SellerDto::$mangopayScaStatus`); a non-nullable one stays uninitialized (`UserDto::$state`).
+An optional key missing leaves its property as declared: a nullable property gets `= null`, so that `toArray()` always exposes it (`SellerDto::$mangopayScaStatus`); a non-nullable one stays uninitialized (`UserDto::$state`), except an optional boolean the API only sends when it is true, declared `= false` (`SendCloudCarrierDto::$isInstalled`).
 
 A value of the wrong type, an unknown enum value or an unreadable date makes the assignment fail, which makes the DTO not constructable as well. PHP converts compatible scalars on the way (`"42"` to an `int` property gives `42`).
+
+## Deprecated API data
+
+A new DTO, or a new key or include in an existing DTO, never maps data the API deprecates:
+
+- a key or an include removed behind a `V3_*` release flag (`ReleaseFlagNameEnum` in `origami_api`, e.g. `V3_DELETE_DEPRECATED_BY_USER_GROUP_TYPE_INCLUDES_FROM_STATE_TRANSFORMER`);
+- a key or an include documented as deprecated or to remove in its transformer (`@deprecated`, « Remove it at release … »).
+
+It is neither a property, nor a key of the data structure, nor a line of `getAvailableIncludes()`, not even commented: the DTO reads the data replacing it (`StateDto`: the names from the `translations` include, not the top-level `name`, `action_name` and `description`; `restricted_next_states` and `restricted_actions`, not their `*_by_user_group_type` versions). The include rule of `param-bags.md` does not apply to a deprecated include.
+
+A deprecated key that an existing DTO already maps is optional until it is removed (see « Missing keys », `SellerDto`: `fees_profile_id`).
 
 ## NotConstructable exception (`getDefaultNotConstructableException()`)
 
@@ -81,7 +104,7 @@ Every new DTO gets a line in the provider of `ApiResponseDtoTest`: see `referenc
 
 A DTO whose resource has includes on the API side uses the `HasIncludes` trait (`Traits\Dtos`). Why every include must be declared is in `param-bags.md`.
 
-`getAvailableIncludes()` lists **all** the includes the API offers for the resource, default ones and those restricted to some roles or behind a feature flag included:
+`getAvailableIncludes()` lists **all** the includes the API offers for the resource, default ones and those restricted to some roles or behind a feature flag included, deprecated ones excepted (see « Deprecated API data »):
 
 - an include whose DTO exists in the SDK is mapped to it, and read in `getDefaultDataStructureToProperties()` with `collectIncluded()` or `makeIncluded()`;
 - an include whose DTO does not exist yet stays **as a comment**, to keep the link with the API.
