@@ -123,7 +123,7 @@ trait TestsServiceResourcesDtos
             'id'                  => TestCase::unique(),
             'service_site_id'     => TestCase::unique(),
             'service_resource_id' => 3,
-            'resource'            => ['id' => 3, 'type' => 'chair', 'name' => 'Chair 3'],
+            'resource'            => ['id' => 3, 'service_resource_type_id' => 5, 'type' => 'chair', 'name' => 'Chair 3'],
             'seller_id'           => TestCase::unique(),
             'series_id'           => null,
             'starts_at'           => '2024-05-18 09:00:00',
@@ -149,7 +149,7 @@ trait TestsServiceResourcesDtos
             'series_id'       => null,
             'starts_at'       => '2024-05-18 09:00:00',
             'ends_at'         => '2024-05-18 18:00:00',
-            'resource'        => ['id' => 3, 'type' => 'chair', 'name' => 'Chair 3'],
+            'resource'        => ['id' => 3, 'service_resource_type_id' => 5, 'type' => 'chair', 'name' => 'Chair 3'],
         ];
 
         return [...$baseData, ...$override];

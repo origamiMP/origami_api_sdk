@@ -32,7 +32,7 @@ class OrigamiServicePresenceDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas(['filter' => ['service_site_id' => '42', 'date' => '2024-05-18'], 'page' => '1', 'item_per_page' => '20']);
         $this->assertInstanceOf(ServicePresenceListDto::class, $presences);
         $this->assertSame([1], $presences->data->pluck('id')->all());
-        $this->assertSame('Chair 3', $presences->data->first()->resourceName);
+        $this->assertSame([5, 'Chair 3'], [$presences->data->first()->serviceResourceTypeId, $presences->data->first()->resourceName]);
     }
 
     public function test_create_case_1(): void

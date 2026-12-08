@@ -46,7 +46,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepositoryTest extends TestCase
         $this->assertInstanceOf(ServiceAvailabilityReviewPresenceDto::class, $presence);
         $this->assertSame(9, $presence->id);
         $this->assertSame('9b2f3a4e-1c2d-4e5f-8a9b-0c1d2e3f4a5b', $presence->seriesId);
-        $this->assertSame([3, 'chair', 'Chair 3'], [$presence->resourceId, $presence->resourceType, $presence->resourceName]);
+        $this->assertSame([3, 5, 'chair', 'Chair 3'], [$presence->resourceId, $presence->serviceResourceTypeId, $presence->resourceType, $presence->resourceName]);
     }
 
     public function test_approve_case_1(): void

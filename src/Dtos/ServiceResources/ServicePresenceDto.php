@@ -19,6 +19,8 @@ class ServicePresenceDto extends ApiResponseDto
 
     public int $serviceResourceId;
 
+    public int $serviceResourceTypeId;
+
     public string $resourceType;
 
     public string $resourceName;
@@ -48,8 +50,9 @@ class ServicePresenceDto extends ApiResponseDto
             'service_site_id'     => 'serviceSiteId',
             'service_resource_id' => 'serviceResourceId',
             'resource'            => [
-                'type' => 'resourceType',
-                'name' => 'resourceName',
+                'service_resource_type_id' => 'serviceResourceTypeId',
+                'type'                     => 'resourceType',
+                'name'                     => 'resourceName',
             ],
             'seller_id'           => 'sellerId',
             'series_id'           => 'seriesId',

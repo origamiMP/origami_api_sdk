@@ -26,6 +26,8 @@ class ServiceAvailabilityReviewPresenceDto extends ApiResponseDto
 
     public int $resourceId;
 
+    public int $serviceResourceTypeId;
+
     public string $resourceType;
 
     public string $resourceName;
@@ -40,9 +42,10 @@ class ServiceAvailabilityReviewPresenceDto extends ApiResponseDto
             'starts_at'       => 'startsAt',
             'ends_at'         => 'endsAt',
             'resource'        => [
-                'id'   => 'resourceId',
-                'type' => 'resourceType',
-                'name' => 'resourceName',
+                'id'                       => 'resourceId',
+                'service_resource_type_id' => 'serviceResourceTypeId',
+                'type'                     => 'resourceType',
+                'name'                     => 'resourceName',
             ],
         ];
     }
