@@ -12,8 +12,6 @@ class ListServiceResourceTypeRequestParamBag extends RequestParamBag implements 
 
     protected function getQueryRequestParamsList(): array
     {
-        return [
-            ...$this->getPaginationParamsList(),
-        ];
+        return $this->getPaginationParamsList();
     }
 }
