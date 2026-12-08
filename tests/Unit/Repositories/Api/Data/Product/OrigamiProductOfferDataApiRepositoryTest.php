@@ -9,17 +9,19 @@ use Tests\TestCase;
 class OrigamiProductOfferDataApiRepositoryTest extends TestCase
 {
     /**
-     * `PATCH catalog/products/variants/offers/{id}` should send the price before taxes.
+     * `PATCH catalog/products/variants/offers/{id}` should send the price before taxes as a string, with the 6 decimals
+     * the API keeps.
      */
     public function test_update_case_1(): void
     {
         $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
         $paramBag = new UpdateProductOfferRequestParamBag;
-        $paramBag->priceTaxExc = 50.0;
+        $paramBag->priceTaxExc = '12.345678';
 
         (new OrigamiProductOfferDataApiRepository($restClient))->update(11, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'catalog/products/variants/offers/11');
-        $this->assertLastApiRequestJsonWas(['price_tax_exc' => 50.0]);
+        // the raw body, assertLastApiRequestJsonWas() comparing loosely a string with a float
+        $this->assertSame('{"price_tax_exc":"12.345678"}', (string) $this->lastApiRequest()->getBody());
     }
 }
