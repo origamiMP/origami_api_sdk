@@ -24,4 +24,18 @@ class OrigamiProductOfferDataApiRepositoryTest extends TestCase
         // the raw body, assertLastApiRequestJsonWas() comparing loosely a string with a float
         $this->assertSame('{"price_tax_exc":"12.345678"}', (string) $this->lastApiRequest()->getBody());
     }
+
+    /**
+     * `PATCH catalog/products/variants/offers/{id}` should send a price set to null as null.
+     */
+    public function test_update_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdateProductOfferRequestParamBag;
+        $paramBag->priceTaxExc = null;
+
+        (new OrigamiProductOfferDataApiRepository($restClient))->update(11, $paramBag);
+
+        $this->assertSame('{"price_tax_exc":null}', (string) $this->lastApiRequest()->getBody());
+    }
 }
