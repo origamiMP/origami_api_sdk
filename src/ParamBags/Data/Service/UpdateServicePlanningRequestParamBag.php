@@ -6,7 +6,7 @@ use OrigamiMp\OrigamiApiSdk\ParamBags\RequestParamBag;
 
 class UpdateServicePlanningRequestParamBag extends RequestParamBag
 {
-    public int $slotDurationMinutes;
+    public ?int $slotDurationMinutes;
 
     protected function getJsonRequestParamsList(): array
     {

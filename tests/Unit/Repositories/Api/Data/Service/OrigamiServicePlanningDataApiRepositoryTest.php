@@ -142,4 +142,18 @@ class OrigamiServicePlanningDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('PATCH', 'catalog/service-plannings/9');
         $this->assertLastApiRequestJsonWas(['slot_duration_minutes' => 90]);
     }
+
+    /**
+     * A duration set to null should be sent as null, unlike a duration left unset.
+     */
+    public function test_update_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdateServicePlanningRequestParamBag;
+        $paramBag->slotDurationMinutes = null;
+
+        (new OrigamiServicePlanningDataApiRepository($restClient))->update(9, $paramBag);
+
+        $this->assertLastApiRequestJsonWas(['slot_duration_minutes' => null]);
+    }
 }
