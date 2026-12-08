@@ -2,9 +2,11 @@
 
 namespace Tests\TestUtils;
 
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceSlotDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\ServiceResources\ServiceAvailabilityReviewDtoStatusEnum;
+use OrigamiMp\OrigamiApiSdk\Helpers\Support\Obj;
 use Tests\TestCase;
 
 trait TestsServiceResourcesDtos
@@ -27,6 +29,11 @@ trait TestsServiceResourcesDtos
         ];
 
         return [...$baseData, ...$override];
+    }
+
+    protected function mockServiceSiteDto(array $override = []): ServiceSiteDto
+    {
+        return new ServiceSiteDto(Obj::fromArray($this->mockServiceSiteApiData($override)));
     }
 
     protected function mockServiceResourceApiData(array $override = []): array

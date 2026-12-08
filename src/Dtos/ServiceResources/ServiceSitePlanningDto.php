@@ -13,9 +13,10 @@ class ServiceSitePlanningDto extends ApiResponseDto
 {
     public int $id;
 
-    public int $serviceResourceTypeId;
+    // The first type it books, for the readers of a single one; null while it books none.
+    public ?int $serviceResourceTypeId;
 
-    public string $resourceType;
+    public ?string $resourceType;
 
     /** @var array<int, int> */
     public array $serviceResourceTypeIds;
