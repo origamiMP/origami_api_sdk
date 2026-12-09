@@ -2,9 +2,11 @@
 
 namespace Tests\TestUtils;
 
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceSlotDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\ServiceResources\ServiceAvailabilityReviewDtoStatusEnum;
+use OrigamiMp\OrigamiApiSdk\Helpers\Support\Obj;
 use Tests\TestCase;
 
 trait TestsServiceResourcesDtos
@@ -12,31 +14,48 @@ trait TestsServiceResourcesDtos
     protected function mockServiceSiteApiData(array $override = []): array
     {
         $baseData = [
-            'id'            => TestCase::unique(),
-            'name'          => 'Marais',
-            'phone'         => null,
-            'email'         => null,
-            'timezone'      => 'Europe/Paris',
-            'is_active'     => true,
-            'address'       => $this->mockAddressApiData(),
-            'opening_hours' => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
-            'seller_ids'    => [TestCase::unique()],
-            'resources'     => [$this->mockServiceResourceApiData()],
-            'plannings'     => [['id' => TestCase::unique(), 'resource_type' => 'chair', 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
+            'id'                => TestCase::unique(),
+            'name'              => 'Marais',
+            'phone'             => null,
+            'email'             => null,
+            'timezone'          => 'Europe/Paris',
+            'is_active'         => true,
+            'slot_step_minutes' => 15,
+            'address'           => $this->mockAddressApiData(),
+            'opening_hours'     => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
+            'seller_ids'        => [TestCase::unique()],
+            'resources'         => [$this->mockServiceResourceApiData()],
+            'plannings'         => [['id' => TestCase::unique(), 'service_resource_type_id' => 3, 'resource_type' => 'chair', 'service_resource_type_ids' => [3], 'resource_types' => ['chair'], 'buffer_before_minutes' => 0, 'buffer_after_minutes' => 10]],
         ];
 
         return [...$baseData, ...$override];
     }
 
+    protected function mockServiceSiteDto(array $override = []): ServiceSiteDto
+    {
+        return new ServiceSiteDto(Obj::fromArray($this->mockServiceSiteApiData($override)));
+    }
+
     protected function mockServiceResourceApiData(array $override = []): array
     {
         $baseData = [
-            'id'              => TestCase::unique(),
-            'service_site_id' => TestCase::unique(),
-            'type'            => 'chair',
-            'name'            => 'Chair 1',
-            'is_active'       => true,
-            'position'        => 0,
+            'id'                       => TestCase::unique(),
+            'service_site_id'          => TestCase::unique(),
+            'service_resource_type_id' => 3,
+            'type'                     => 'chair',
+            'name'                     => 'Chair 1',
+            'is_active'                => true,
+            'position'                 => 0,
+        ];
+
+        return [...$baseData, ...$override];
+    }
+
+    protected function mockServiceResourceTypeApiData(array $override = []): array
+    {
+        $baseData = [
+            'id'   => TestCase::unique(),
+            'name' => 'Chair',
         ];
 
         return [...$baseData, ...$override];
@@ -104,7 +123,7 @@ trait TestsServiceResourcesDtos
             'id'                  => TestCase::unique(),
             'service_site_id'     => TestCase::unique(),
             'service_resource_id' => 3,
-            'resource'            => ['id' => 3, 'type' => 'chair', 'name' => 'Chair 3'],
+            'resource'            => ['id' => 3, 'service_resource_type_id' => 5, 'type' => 'chair', 'name' => 'Chair 3'],
             'seller_id'           => TestCase::unique(),
             'series_id'           => null,
             'starts_at'           => '2024-05-18 09:00:00',
@@ -130,7 +149,7 @@ trait TestsServiceResourcesDtos
             'series_id'       => null,
             'starts_at'       => '2024-05-18 09:00:00',
             'ends_at'         => '2024-05-18 18:00:00',
-            'resource'        => ['id' => 3, 'type' => 'chair', 'name' => 'Chair 3'],
+            'resource'        => ['id' => 3, 'service_resource_type_id' => 5, 'type' => 'chair', 'name' => 'Chair 3'],
         ];
 
         return [...$baseData, ...$override];

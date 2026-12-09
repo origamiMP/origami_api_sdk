@@ -22,6 +22,9 @@ class ServiceSiteDto extends ApiResponseDto
 
     public bool $isActive;
 
+    // How often the slots of its plannings start, cut from the presences; null: one after the other.
+    public ?int $slotStepMinutes = null;
+
     public ?AddressDto $address;
 
     /** @var Collection<int, ServiceSiteOpeningHourDto> */
@@ -39,17 +42,26 @@ class ServiceSiteDto extends ApiResponseDto
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
-            'id'            => 'id',
-            'name'          => 'name',
-            'phone'         => 'phone',
-            'email'         => 'email',
-            'timezone'      => 'timezone',
-            'is_active'     => 'isActive',
-            'address'       => fn (?object $address) => $this->address = is_null($address) ? null : new AddressDto($address),
-            'opening_hours' => fn (array $openingHours) => $this->initOpeningHours($openingHours),
-            'seller_ids'    => 'sellerIds',
-            'resources'     => fn (array $resources) => $this->initResources($resources),
-            'plannings'     => fn (array $plannings) => $this->initPlannings($plannings),
+            'id'                => 'id',
+            'name'              => 'name',
+            'phone'             => 'phone',
+            'email'             => 'email',
+            'timezone'          => 'timezone',
+            'is_active'         => 'isActive',
+            'slot_step_minutes' => 'slotStepMinutes',
+            'address'           => fn (?object $address) => $this->address = is_null($address) ? null : new AddressDto($address),
+            'opening_hours'     => fn (array $openingHours) => $this->initOpeningHours($openingHours),
+            'seller_ids'        => 'sellerIds',
+            'resources'         => fn (array $resources) => $this->initResources($resources),
+            'plannings'         => fn (array $plannings) => $this->initPlannings($plannings),
+        ];
+    }
+
+    protected function getOptionalKeys(): array
+    {
+        return [
+            // an API older than the step of the slots does not send it
+            'slot_step_minutes',
         ];
     }
 

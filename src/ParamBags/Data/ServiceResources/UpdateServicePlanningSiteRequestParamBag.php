@@ -8,7 +8,8 @@ class UpdateServicePlanningSiteRequestParamBag extends RequestParamBag
 {
     public int $serviceSiteId;
 
-    public string $resourceType;
+    /** @var array<int, int> the planning books a resource of any of them */
+    public array $serviceResourceTypeIds;
 
     public int $bufferBeforeMinutes;
 
@@ -17,10 +18,10 @@ class UpdateServicePlanningSiteRequestParamBag extends RequestParamBag
     protected function getJsonRequestParamsList(): array
     {
         return [
-            'serviceSiteId'       => 'service_site_id',
-            'resourceType'        => 'resource_type',
-            'bufferBeforeMinutes' => 'buffer_before_minutes',
-            'bufferAfterMinutes'  => 'buffer_after_minutes',
+            'serviceSiteId'          => 'service_site_id',
+            'serviceResourceTypeIds' => 'service_resource_type_ids',
+            'bufferBeforeMinutes'    => 'buffer_before_minutes',
+            'bufferAfterMinutes'     => 'buffer_after_minutes',
         ];
     }
 }

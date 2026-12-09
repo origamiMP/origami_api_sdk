@@ -99,6 +99,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePresenceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePresenceListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceTypeDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceTypeListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceUpdateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardBookingDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardDto;
@@ -239,6 +241,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServicePresenceDtoN
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServicePresenceListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceTypeDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceTypeListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceUpdateDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardBookingDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardDtoNotConstructableException;
@@ -529,6 +533,8 @@ class ApiResponseDtoTest extends TestCase
             'ServiceResourceDto'                              => [ServiceResourceDto::class, ServiceResourceDtoNotConstructableException::class, (object) []],
             'ServiceResourceUpdateDto'                        => [ServiceResourceUpdateDto::class, ServiceResourceUpdateDtoNotConstructableException::class, (object) []],
             'ServiceResourceListDto'                          => [ServiceResourceListDto::class, ServiceResourceListDtoNotConstructableException::class, (object) []],
+            'ServiceResourceTypeDto'                          => [ServiceResourceTypeDto::class, ServiceResourceTypeDtoNotConstructableException::class, (object) []],
+            'ServiceResourceTypeListDto'                      => [ServiceResourceTypeListDto::class, ServiceResourceTypeListDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardBookingDto'                      => [ServiceSiteBoardBookingDto::class, ServiceSiteBoardBookingDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardDto'                             => [ServiceSiteBoardDto::class, ServiceSiteBoardDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardListDto'                         => [ServiceSiteBoardListDto::class, ServiceSiteBoardListDtoNotConstructableException::class, (object) []],

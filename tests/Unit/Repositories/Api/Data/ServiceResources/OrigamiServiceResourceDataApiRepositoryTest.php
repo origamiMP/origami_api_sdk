@@ -35,13 +35,13 @@ class OrigamiServiceResourceDataApiRepositoryTest extends TestCase
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceResourceApiData(['id' => 42])], 201));
         $paramBag = new CreateServiceResourceRequestParamBag;
         $paramBag->serviceSiteId = 7;
-        $paramBag->type = 'chair';
+        $paramBag->serviceResourceTypeId = 3;
         $paramBag->name = 'Chair 2';
 
         $resource = (new OrigamiServiceResourceDataApiRepository($restClient))->create($paramBag);
 
         $this->assertLastApiRequestWas('POST', 'modules/service_resources/resources');
-        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'type' => 'chair', 'name' => 'Chair 2']);
+        $this->assertLastApiRequestJsonWas(['service_site_id' => 7, 'service_resource_type_id' => 3, 'name' => 'Chair 2']);
         $this->assertInstanceOf(ServiceResourceDto::class, $resource);
         $this->assertSame(42, $resource->id);
     }

@@ -69,6 +69,7 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertSame('Paris', $site->address->city);
         $this->assertSame('09:00', $site->openingHours->first()->opensAt);
         $this->assertSame([8, 9], $site->sellerIds);
+        $this->assertSame(15, $site->slotStepMinutes);
         $this->assertSame('Chair 1', $site->resources->first()->name);
         $this->assertSame(10, $site->plannings->first()->bufferAfterMinutes);
     }
@@ -103,6 +104,7 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $paramBag = new CreateServiceSiteRequestParamBag;
         $paramBag->name = 'Marais';
         $paramBag->timezone = 'Europe/Paris';
+        $paramBag->slotStepMinutes = 15;
         $paramBag->address = $address;
         $paramBag->openingHours = [$monday];
 
@@ -110,27 +112,30 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites');
         $this->assertLastApiRequestJsonWas([
-            'name'          => 'Marais',
-            'timezone'      => 'Europe/Paris',
-            'address'       => ['address_line1' => '10 rue de Rivoli', 'postcode' => '75004', 'city' => 'Paris', 'country' => 'France'],
-            'opening_hours' => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
+            'name'              => 'Marais',
+            'timezone'          => 'Europe/Paris',
+            'slot_step_minutes' => 15,
+            'address'           => ['address_line1' => '10 rue de Rivoli', 'postcode' => '75004', 'city' => 'Paris', 'country' => 'France'],
+            'opening_hours'     => [['weekday' => 1, 'opens_at' => '09:00', 'closes_at' => '19:00']],
         ]);
         $this->assertSame(42, $site->id);
     }
 
     /**
-     * `PATCH modules/service_resources/sites/{id}` should send the providers of the place, and read it back.
+     * `PATCH modules/service_resources/sites/{id}` should send the providers of the place, and a step of its slots set to
+     * null, and read it back.
      */
     public function test_update_case_1(): void
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceSiteApiData(['id' => 42, 'seller_ids' => [8, 9]])]));
         $paramBag = new UpdateServiceSiteRequestParamBag;
         $paramBag->sellerIds = [8, 9];
+        $paramBag->slotStepMinutes = null;
 
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
 
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
-        $this->assertLastApiRequestJsonWas(['seller_ids' => [8, 9]]);
+        $this->assertLastApiRequestJsonWas(['seller_ids' => [8, 9], 'slot_step_minutes' => null]);
         $this->assertSame([8, 9], $site->sellerIds);
     }
 
