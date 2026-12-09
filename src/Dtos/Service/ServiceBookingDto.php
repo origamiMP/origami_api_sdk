@@ -7,6 +7,7 @@ use Illuminate\Support\Collection;
 use OrigamiMp\OrigamiApiSdk\Dtos\ApiResponseDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductOfferDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateDto;
+use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoFeeTypeEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoOriginEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableException;
@@ -22,7 +23,22 @@ class ServiceBookingDto extends ApiResponseDto
 
     public ?int $serviceSlotId;
 
-    public int $productOfferId;
+    /** Null when the offer is gone. */
+    public ?int $productOfferId;
+
+    public int $servicePlanningId;
+
+    public int $sellerId;
+
+    public int $productId;
+
+    public string $timezone;
+
+    /** Wall-clock time in `$timezone`. */
+    public Carbon $startsAt;
+
+    /** Wall-clock time in `$timezone`. */
+    public Carbon $endsAt;
 
     public ?int $orderLineId;
 
@@ -39,6 +55,22 @@ class ServiceBookingDto extends ApiResponseDto
     public ServiceBookingDtoStatusEnum $status;
 
     public ?int $stateId;
+
+    /** Null while the booking is a cart. */
+    public ?Carbon $confirmedAt;
+
+    /** The price and the conditions below are null until the booking is confirmed. */
+    public ?string $unitPriceTaxInc;
+
+    public ?int $freeCancellationHours;
+
+    public ?ServiceBookingDtoFeeTypeEnum $lateCancellationFeeType;
+
+    public ?string $lateCancellationFeeValue;
+
+    public ?ServiceBookingDtoFeeTypeEnum $noShowFeeType;
+
+    public ?string $noShowFeeValue;
 
     public ?string $noShowFeeAmount;
 
@@ -105,6 +137,12 @@ class ServiceBookingDto extends ApiResponseDto
             'id'                           => 'id',
             'service_slot_id'              => 'serviceSlotId',
             'product_offer_id'             => 'productOfferId',
+            'service_planning_id'          => 'servicePlanningId',
+            'seller_id'                    => 'sellerId',
+            'product_id'                   => 'productId',
+            'timezone'                     => 'timezone',
+            'starts_at'                    => fn (string $startsAt) => $this->startsAt = Carbon::parse($startsAt),
+            'ends_at'                      => fn (string $endsAt) => $this->endsAt = Carbon::parse($endsAt),
             'order_line_id'                => 'orderLineId',
             'user_id'                      => 'userId',
             'reference'                    => 'reference',
@@ -113,6 +151,13 @@ class ServiceBookingDto extends ApiResponseDto
             'ends_on'                      => fn (?string $endsOn) => $this->endsOn = is_null($endsOn) ? null : Carbon::parse($endsOn),
             'status'                       => fn ($status) => $this->status = ServiceBookingDtoStatusEnum::from($status),
             'state_id'                     => 'stateId',
+            'confirmed_at'                 => fn (?string $confirmedAt) => $this->confirmedAt = is_null($confirmedAt) ? null : Carbon::parse($confirmedAt),
+            'unit_price_tax_inc'           => 'unitPriceTaxInc',
+            'free_cancellation_hours'      => 'freeCancellationHours',
+            'late_cancellation_fee_type'   => fn (?string $type) => $this->lateCancellationFeeType = is_null($type) ? null : ServiceBookingDtoFeeTypeEnum::from($type),
+            'late_cancellation_fee_value'  => 'lateCancellationFeeValue',
+            'no_show_fee_type'             => fn (?string $type) => $this->noShowFeeType = is_null($type) ? null : ServiceBookingDtoFeeTypeEnum::from($type),
+            'no_show_fee_value'            => 'noShowFeeValue',
             'no_show_fee_amount'           => 'noShowFeeAmount',
             'origin'                       => fn (?string $origin) => $this->origin = is_null($origin) ? null : ServiceBookingDtoOriginEnum::from($origin),
             'origin_detail'                => 'originDetail',
