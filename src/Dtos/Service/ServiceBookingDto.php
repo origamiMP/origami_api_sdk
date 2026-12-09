@@ -5,6 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Dtos\Service;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use OrigamiMp\OrigamiApiSdk\Dtos\ApiResponseDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductOfferDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateDto;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoFeeTypeEnum;
@@ -85,7 +86,7 @@ class ServiceBookingDto extends ApiResponseDto
 
     public ?Carbon $holdExpiresAt;
 
-    /** Null when not included, or when the booking, over a range of days, has none. */
+    /** Null when not included, when the booking, over a range of days, has none, or when the slot is gone. */
     public ?ServiceSlotDto $slot = null;
 
     /** Null when not included, or when the offer is gone. */
@@ -117,6 +118,12 @@ class ServiceBookingDto extends ApiResponseDto
     /** Null when not included, or when the booking has none. */
     public ?ServiceBookingOrderDto $order = null;
 
+    /** Null when not included, or when the planning is gone. */
+    public ?ServicePlanningDto $planning = null;
+
+    /** Null when not included, or when the product is gone. */
+    public ?ProductDto $product = null;
+
     public static function getAvailableIncludes(): array
     {
         return [
@@ -128,6 +135,9 @@ class ServiceBookingDto extends ApiResponseDto
             'state'            => StateDto::class,
             'available_states' => StateDto::class,
             'order'            => ServiceBookingOrderDto::class,
+            // 'site',
+            'planning' => ServicePlanningDto::class,
+            'product'  => ProductDto::class,
         ];
     }
 
@@ -173,6 +183,8 @@ class ServiceBookingDto extends ApiResponseDto
             'rangeSlots'       => fn (object $rangeSlots) => $this->rangeSlots = $this->collectIncluded($rangeSlots, ServiceSlotDto::class),
             'available_states' => fn (object $states) => $this->availableStates = $this->collectIncluded($states, StateDto::class),
             'order'            => fn (object $order) => $this->order = $this->makeIncluded($order, ServiceBookingOrderDto::class),
+            'planning'         => fn (object $planning) => $this->planning = $this->makeIncluded($planning, ServicePlanningDto::class),
+            'product'          => fn (object $product) => $this->product = $this->makeIncluded($product, ProductDto::class),
         ];
     }
 
