@@ -36,6 +36,8 @@ class ListServiceBookingRequestParamBag extends RequestParamBag implements HasFi
             'service_planning_id',
             // the filters of the plannings, `filter[planning][service_site_id]` for instance
             'planning',
+            // the site agreed when booked, kept by the booking
+            'service_site_id',
             'product_id',
             'reference',
         ];
