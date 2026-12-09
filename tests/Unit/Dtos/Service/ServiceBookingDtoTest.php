@@ -3,6 +3,7 @@
 namespace Tests\Unit\Dtos\Service;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotDto;
+use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoFeeTypeEnum;
 use Tests\TestCase;
 
 class ServiceBookingDtoTest extends TestCase
@@ -56,5 +57,54 @@ class ServiceBookingDtoTest extends TestCase
         $this->assertNull($booking->customer->email);
         $this->assertNull($booking->customer->user->email);
         $this->assertSame('Jane Doe', $booking->customer->user->name);
+    }
+
+    /**
+     * What the booking agreed on should be read: its planning, seller, product and time, then from its confirmation its
+     * price and conditions.
+     */
+    public function test_agreed_case_1(): void
+    {
+        $booking = $this->mockServiceBookingDto([
+            'service_planning_id'         => 42,
+            'seller_id'                   => 43,
+            'product_id'                  => 44,
+            'timezone'                    => 'Europe/Paris',
+            'starts_at'                   => '2024-05-12 10:00:00',
+            'ends_at'                     => '2024-05-12 11:00:00',
+            'confirmed_at'                => '2024-05-12T16:12:56.000000Z',
+            'unit_price_tax_inc'          => '75.000000',
+            'free_cancellation_hours'     => 24,
+            'late_cancellation_fee_type'  => ServiceBookingDtoFeeTypeEnum::PERCENTAGE->value,
+            'late_cancellation_fee_value' => '50.00',
+            'no_show_fee_type'            => ServiceBookingDtoFeeTypeEnum::FLAT->value,
+            'no_show_fee_value'           => '15.30',
+        ]);
+
+        $this->assertSame(42, $booking->servicePlanningId);
+        $this->assertSame(43, $booking->sellerId);
+        $this->assertSame(44, $booking->productId);
+        $this->assertSame('Europe/Paris', $booking->timezone);
+        $this->assertSame('2024-05-12 10:00:00', $booking->startsAt->toDateTimeString());
+        $this->assertSame('2024-05-12 11:00:00', $booking->endsAt->toDateTimeString());
+        $this->assertSame('2024-05-12 16:12:56', $booking->confirmedAt->toDateTimeString());
+        $this->assertSame('75.000000', $booking->unitPriceTaxInc);
+        $this->assertSame(24, $booking->freeCancellationHours);
+        $this->assertSame(ServiceBookingDtoFeeTypeEnum::PERCENTAGE, $booking->lateCancellationFeeType);
+        $this->assertSame('50.00', $booking->lateCancellationFeeValue);
+        $this->assertSame(ServiceBookingDtoFeeTypeEnum::FLAT, $booking->noShowFeeType);
+        $this->assertSame('15.30', $booking->noShowFeeValue);
+    }
+
+    /**
+     * A booking whose slot and offer are gone should still be read, with its own copy of what was agreed.
+     */
+    public function test_agreed_case_2(): void
+    {
+        $booking = $this->mockServiceBookingDto(['service_slot_id' => null, 'product_offer_id' => null, 'seller_id' => 43]);
+
+        $this->assertNull($booking->serviceSlotId);
+        $this->assertNull($booking->productOfferId);
+        $this->assertSame(43, $booking->sellerId);
     }
 }
