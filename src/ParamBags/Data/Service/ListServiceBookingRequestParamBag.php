@@ -40,6 +40,10 @@ class ListServiceBookingRequestParamBag extends RequestParamBag implements HasFi
             'service_site_id',
             'product_id',
             'reference',
+            // `1`: the confirmed bookings still to come over an absence of their seller (needs the right to list absences)
+            'during_seller_absence',
+            // an instant (ISO 8601 with its offset): the bookings over before it
+            'ends_before',
         ];
     }
 
