@@ -35,6 +35,22 @@ class OrigamiServicePresenceDataApiRepositoryTest extends TestCase
         $this->assertSame([5, 'Chair 3'], [$presences->data->first()->serviceResourceTypeId, $presences->data->first()->resourceName]);
     }
 
+    /**
+     * `GET modules/service_resources/presences` should read the conflict of a request waiting for the team, `null` when
+     * it is free.
+     */
+    public function test_list_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse($this->mockApiPaginatedListData([
+            $this->mockServicePresenceApiData(['id' => 1, 'conflict' => '130111']),
+            $this->mockServicePresenceApiData(['id' => 2]),
+        ])));
+
+        $presences = (new OrigamiServicePresenceDataApiRepository($restClient))->list(new ListServicePresenceRequestParamBag);
+
+        $this->assertSame(['130111', null], $presences->data->pluck('conflict')->all());
+    }
+
     public function test_create_case_1(): void
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServicePresenceApiData(['id' => 42])], 201));

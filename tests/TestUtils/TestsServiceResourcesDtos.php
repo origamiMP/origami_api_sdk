@@ -132,6 +132,7 @@ trait TestsServiceResourcesDtos
             'status'              => ServiceAvailabilityReviewDtoStatusEnum::APPROVED->value,
             'review_id'           => null,
             'note'                => null,
+            'conflict'            => null,
         ];
 
         return [...$baseData, ...$override];

@@ -43,6 +43,13 @@ class ServicePresenceDto extends ApiResponseDto
 
     public ?string $note;
 
+    /**
+     * For a request waiting for the team, the error code answering it would raise: `130108` the resource is taken,
+     * `130109` the provider is already present elsewhere, `130110` the resource is booked, `130111` her bookings
+     * could not follow. `null` when it is free, and for a presence not waiting.
+     */
+    public ?string $conflict;
+
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
@@ -62,6 +69,7 @@ class ServicePresenceDto extends ApiResponseDto
             'requested_by_seller' => 'requestedBySeller',
             'review_id'           => 'reviewId',
             'note'                => 'note',
+            'conflict'            => 'conflict',
         ];
     }
 
