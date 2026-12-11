@@ -7,6 +7,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataExceptio
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServicePlanningSiteDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\AttachServicePlanningsRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\UpdateServicePlanningSiteRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\OrigamiDataApiRepository;
 
@@ -37,5 +38,14 @@ class OrigamiServicePlanningSiteDataApiRepository extends OrigamiDataApiReposito
     public function delete(int $servicePlanningId): void
     {
         $this->restClient->delete("modules/service_resources/plannings/{$servicePlanningId}/site");
+    }
+
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     */
+    public function attachMany(AttachServicePlanningsRequestParamBag $paramBag): void
+    {
+        $this->restClient->post('modules/service_resources/plannings/attach-to-site', $paramBag);
     }
 }
