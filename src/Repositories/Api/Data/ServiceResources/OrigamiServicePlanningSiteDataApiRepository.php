@@ -40,8 +40,12 @@ class OrigamiServicePlanningSiteDataApiRepository extends OrigamiDataApiReposito
         $this->restClient->delete("modules/service_resources/plannings/{$servicePlanningId}/site");
     }
 
-    public function attachMany(AttachServicePlanningsRequestParamBag $params): void
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     */
+    public function attachMany(AttachServicePlanningsRequestParamBag $paramBag): void
     {
-        $this->restClient->post('modules/service_resources/plannings/attach-to-site', $params);
+        $this->restClient->post('modules/service_resources/plannings/attach-to-site', $paramBag);
     }
 }

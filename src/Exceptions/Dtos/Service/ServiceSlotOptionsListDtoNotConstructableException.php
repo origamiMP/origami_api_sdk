@@ -4,4 +4,4 @@ namespace OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service;
 
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableException;
 
-class ServiceSlotChoiceDtoNotConstructableException extends ApiResponseDtoNotConstructableException {}
+class ServiceSlotOptionsListDtoNotConstructableException extends ApiResponseDtoNotConstructableException {}

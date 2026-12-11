@@ -15,9 +15,9 @@ class OrigamiTerminalPaymentDataApiRepositoryTest extends TestCase
         $paid = ['id' => 11, 'state' => 'SUCCESS', 'amount' => '20.00', 'reader' => 'reader-1', 'can_cancel' => false];
         $client = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $base + ['last_payment' => null]]), $this->jsonResponse(['data' => $base + ['last_payment' => $paid]]));
         $terminal = new OrigamiTerminalPaymentDataApiRepository($client);
-        $this->assertNull($terminal->status(9)->lastPayment);
+        $this->assertNull($terminal->getStatus(9)->lastPayment);
         $this->assertLastApiRequestWas('GET', 'modules/stripe/terminal/orders/9');
-        $this->assertSame('20.00', $terminal->status(9, 8)->lastPayment->amount);
+        $this->assertSame('20.00', $terminal->getStatus(9, 8)->lastPayment->amount);
         $this->assertLastApiRequestWas('GET', 'modules/stripe/terminal/orders/9/8');
     }
 
@@ -27,7 +27,7 @@ class OrigamiTerminalPaymentDataApiRepositoryTest extends TestCase
         $params = new CollectTerminalPaymentRequestParamBag;
         $params->reader = 'reader-1';
         $params->previousPaymentId = 11;
-        $params->amount = '10.05';
+        $params->amount = '10.047';
         $params->currency = 'EUR';
         $this->assertSame(12, $terminal->collect(9, 8, $params));
         $this->assertLastApiRequestWas('POST', 'modules/stripe/terminal/orders/9/8');

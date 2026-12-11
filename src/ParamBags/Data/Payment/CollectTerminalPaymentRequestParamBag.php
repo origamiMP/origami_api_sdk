@@ -3,9 +3,12 @@
 namespace OrigamiMp\OrigamiApiSdk\ParamBags\Data\Payment;
 
 use OrigamiMp\OrigamiApiSdk\ParamBags\RequestParamBag;
+use OrigamiMp\OrigamiApiSdk\Traits\ParamBags\HasAmounts;
 
 class CollectTerminalPaymentRequestParamBag extends RequestParamBag
 {
+    use HasAmounts;
+
     public string $amount;
 
     public string $currency;
@@ -16,6 +19,6 @@ class CollectTerminalPaymentRequestParamBag extends RequestParamBag
 
     protected function getJsonRequestParamsList(): array
     {
-        return ['amount' => 'amount', 'currency' => 'currency', 'reader' => 'reader', 'previousPaymentId' => 'previous_payment_id'];
+        return ['amount' => fn (string $amount) => ['amount' => $this->roundAmount($amount)], 'currency' => 'currency', 'reader' => 'reader', 'previousPaymentId' => 'previous_payment_id'];
     }
 }

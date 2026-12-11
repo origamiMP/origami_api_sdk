@@ -3,29 +3,49 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Payment;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Payment\TerminalStatusDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Payment\TerminalStatusDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Payment\CancelTerminalPaymentRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Payment\CollectTerminalPaymentRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\OrigamiDataApiRepository;
 
 class OrigamiTerminalPaymentDataApiRepository extends OrigamiDataApiRepository
 {
-    public function status(int $orderId, ?int $orderSellerId = null): TerminalStatusDto
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiResponseWithoutDataException
+     * @throws TerminalStatusDtoNotConstructableException
+     */
+    public function getStatus(int $orderId, ?int $orderSellerId = null): TerminalStatusDto
     {
         $response = $this->restClient->get($this->orderPath($orderId, $orderSellerId));
 
         return new TerminalStatusDto($this->getResponseContentData($this->decodeResponse($response)));
     }
 
-    public function collect(int $orderId, ?int $orderSellerId, CollectTerminalPaymentRequestParamBag $params): int
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiResponseWithoutDataException
+     */
+    public function collect(int $orderId, ?int $orderSellerId, CollectTerminalPaymentRequestParamBag $paramBag): int
     {
-        $response = $this->restClient->post($this->orderPath($orderId, $orderSellerId), $params);
+        $response = $this->restClient->post($this->orderPath($orderId, $orderSellerId), $paramBag);
 
         return (int) $this->getResponseContentData($this->decodeResponse($response))->id;
     }
 
-    public function cancel(int $paymentId, CancelTerminalPaymentRequestParamBag $params): string
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiResponseWithoutDataException
+     */
+    public function cancel(int $paymentId, CancelTerminalPaymentRequestParamBag $paramBag): string
     {
-        $response = $this->restClient->post("modules/stripe/terminal/payments/{$paymentId}/cancel", $params);
+        $response = $this->restClient->post("modules/stripe/terminal/payments/{$paymentId}/cancel", $paramBag);
 
         return (string) $this->getResponseContentData($this->decodeResponse($response))->state;
     }

@@ -4,15 +4,17 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Service;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingListDto;
-use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotChoiceDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotOptionsListDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingListDtoNotConstructableException;
-use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\AgendaSlotOptionsRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceSlotOptionsListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ConfirmServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\CreateServiceBookingRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetBookableSlotsRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetRescheduleSlotsRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ListServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\RescheduleServiceBookingRequestParamBag;
@@ -124,29 +126,27 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
         return new ServiceBookingDto($this->getResponseContentData($responseContent));
     }
 
-    /** @return ServiceSlotChoiceDto[] */
-    public function rescheduleSlots(int $id, AgendaSlotOptionsRequestParamBag $params): array
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws ServiceSlotOptionsListDtoNotConstructableException
+     */
+    public function getRescheduleSlots(int $id, GetRescheduleSlotsRequestParamBag $paramBag): ServiceSlotOptionsListDto
     {
-        $response = $this->restClient->get("catalog/service-bookings/{$id}/reschedule-slots", $params);
-        $data = $this->decodeResponse($response)->data ?? null;
+        $response = $this->restClient->get("catalog/service-bookings/{$id}/reschedule-slots", $paramBag);
 
-        if (! is_array($data)) {
-            throw new OrigamiApiResponseWithoutDataException;
-        }
-
-        return array_map(fn (object $item) => new ServiceSlotChoiceDto($item), $data);
+        return new ServiceSlotOptionsListDto($this->decodeResponse($response));
     }
 
-    /** @return int[] */
-    public function bookableSlotIds(AgendaSlotOptionsRequestParamBag $params): array
+    /**
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws ServiceSlotOptionsListDtoNotConstructableException
+     */
+    public function getBookableSlots(GetBookableSlotsRequestParamBag $paramBag): ServiceSlotOptionsListDto
     {
-        $response = $this->restClient->get('catalog/service-bookings/bookable-slots', $params);
-        $ids = $this->decodeResponse($response)->data ?? null;
+        $response = $this->restClient->get('catalog/service-bookings/bookable-slots', $paramBag);
 
-        if (! is_array($ids)) {
-            throw new OrigamiApiResponseWithoutDataException;
-        }
-
-        return array_map('intval', $ids);
+        return new ServiceSlotOptionsListDto($this->decodeResponse($response));
     }
 }
