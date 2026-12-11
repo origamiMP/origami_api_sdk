@@ -116,4 +116,14 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
 
         return new ServiceSiteBoardListDto($responseContent);
     }
+
+    public function attachSeller(int $siteId, int $sellerId): void
+    {
+        $this->restClient->post("modules/service_resources/sites/{$siteId}/sellers/{$sellerId}");
+    }
+
+    public function detachSeller(int $siteId, int $sellerId): void
+    {
+        $this->restClient->delete("modules/service_resources/sites/{$siteId}/sellers/{$sellerId}");
+    }
 }

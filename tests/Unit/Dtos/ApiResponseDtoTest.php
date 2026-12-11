@@ -60,6 +60,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\ResetPasswordDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\SendResetPasswordEmailDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Payment\TerminalPaymentDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Payment\TerminalStatusDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductOfferDto;
@@ -79,6 +81,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingOrderDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingSellerDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServicePlanningDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServicePlanningListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotChoiceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceAvailabilityReviewApproveSeriesDto;
@@ -202,6 +205,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierLis
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\ResetPasswordDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\SendResetPasswordEmailDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Payment\TerminalPaymentDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Payment\TerminalStatusDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductOfferDtoNotConstructableException;
@@ -221,6 +226,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingOrderDtoNotCon
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceBookingSellerDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServicePlanningDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServicePlanningListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceSlotChoiceDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceSlotDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServiceSlotListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceAvailabilityReviewApproveSeriesDtoNotConstructableException;
@@ -492,6 +498,9 @@ class ApiResponseDtoTest extends TestCase
             'ServiceBookingSellerDto'                         => [ServiceBookingSellerDto::class, ServiceBookingSellerDtoNotConstructableException::class, (object) []],
             'ServicePlanningDto'                              => [ServicePlanningDto::class, ServicePlanningDtoNotConstructableException::class, (object) []],
             'ServicePlanningListDto'                          => [ServicePlanningListDto::class, ServicePlanningListDtoNotConstructableException::class, (object) []],
+            'ServiceSlotChoiceDto'                            => [ServiceSlotChoiceDto::class, ServiceSlotChoiceDtoNotConstructableException::class, (object) []],
+            'TerminalPaymentDto'                              => [TerminalPaymentDto::class, TerminalPaymentDtoNotConstructableException::class, (object) []],
+            'TerminalStatusDto'                               => [TerminalStatusDto::class, TerminalStatusDtoNotConstructableException::class, (object) []],
             'ServiceSlotDto'                                  => [ServiceSlotDto::class, ServiceSlotDtoNotConstructableException::class, (object) []],
             'ServiceSlotListDto'                              => [ServiceSlotListDto::class, ServiceSlotListDtoNotConstructableException::class, (object) []],
             'PrestashopOrderStateDto'                         => [PrestashopOrderStateDto::class, PrestashopOrderStateDtoNotConstructableException::class, (object) []],

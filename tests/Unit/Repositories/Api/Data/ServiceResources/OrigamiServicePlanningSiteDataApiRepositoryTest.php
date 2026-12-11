@@ -3,6 +3,7 @@
 namespace Tests\Unit\Repositories\Api\Data\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePlanningSiteDto;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\AttachServicePlanningsRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\UpdateServicePlanningSiteRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources\OrigamiServicePlanningSiteDataApiRepository;
 use Tests\TestCase;
@@ -38,5 +39,17 @@ class OrigamiServicePlanningSiteDataApiRepositoryTest extends TestCase
         (new OrigamiServicePlanningSiteDataApiRepository($restClient))->delete(42);
 
         $this->assertLastApiRequestWas('DELETE', 'modules/service_resources/plannings/42/site');
+    }
+
+    public function test_attach_many_case_1(): void
+    {
+        $repo = new OrigamiServicePlanningSiteDataApiRepository($this->mockDataRestClientReturning($this->emptyResponse()));
+        $params = new AttachServicePlanningsRequestParamBag;
+        $params->servicePlanningIds = [7, 8];
+        $params->serviceSiteId = 4;
+        $params->serviceResourceTypeIds = [2];
+        $repo->attachMany($params);
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/plannings/attach-to-site');
+        $this->assertLastApiRequestJsonWas(['service_planning_ids' => [7, 8], 'service_site_id' => 4, 'service_resource_type_ids' => [2]]);
     }
 }
