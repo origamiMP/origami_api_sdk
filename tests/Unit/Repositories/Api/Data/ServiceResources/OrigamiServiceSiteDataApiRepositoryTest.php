@@ -209,4 +209,13 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas(['ids' => ['42']]);
         $this->assertCount(0, $boards->data);
     }
+
+    public function test_provider_membership_case_1(): void
+    {
+        $repo = new OrigamiServiceSiteDataApiRepository($this->mockDataRestClientReturning($this->emptyResponse(), $this->emptyResponse()));
+        $repo->attachSeller(4, 8);
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites/4/sellers/8');
+        $repo->detachSeller(4, 8);
+        $this->assertLastApiRequestWas('DELETE', 'modules/service_resources/sites/4/sellers/8');
+    }
 }

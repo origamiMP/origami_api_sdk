@@ -15,6 +15,8 @@ use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
 use OrigamiMp\OrigamiApiSdk\Enums\ParamBags\Data\Service\CreateServiceBookingParamBagOriginEnum;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ConfirmServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\CreateServiceBookingRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetBookableSlotsRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetRescheduleSlotsRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\GetServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\ListServiceBookingRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Service\RescheduleServiceBookingRequestParamBag;
@@ -347,5 +349,28 @@ class OrigamiServiceBookingDataApiRepositoryTest extends TestCase
         $this->assertTrue((new OrigamiServiceBookingDataApiRepository($charged))->chargeFee(7));
         $this->assertLastApiRequestWas('POST', 'catalog/service-bookings/7/charge-fee');
         $this->assertFalse((new OrigamiServiceBookingDataApiRepository($waiting))->chargeFee(7));
+    }
+
+    public function test_get_bookable_slots_case_1(): void
+    {
+        $params = new GetBookableSlotsRequestParamBag;
+        $params->day = '2027-01-03';
+        $params->planningIds = [4, 8];
+        $repo = new OrigamiServiceBookingDataApiRepository($this->mockDataRestClientReturning($this->jsonResponse(['data' => [$this->mockServiceSlotApiData(['id' => 10]), $this->mockServiceSlotApiData(['id' => 12])]])));
+        $this->assertSame([10, 12], $repo->getBookableSlots($params)->data->pluck('id')->all());
+        $this->assertLastApiRequestWas('GET', 'catalog/service-bookings/bookable-slots');
+        $this->assertLastApiRequestQueryWas(['day' => '2027-01-03', 'planning_ids' => ['4', '8']]);
+    }
+
+    public function test_reschedule_slots_case_1(): void
+    {
+        $params = new GetRescheduleSlotsRequestParamBag;
+        $params->day = '2027-01-03';
+        $repo = new OrigamiServiceBookingDataApiRepository($this->mockDataRestClientReturning($this->jsonResponse(['data' => [$this->mockServiceSlotApiData(['id' => 12, 'starts_at' => '2027-01-03 14:30:00'])]])));
+        $slot = $repo->getRescheduleSlots(42, $params)->data->sole();
+        $this->assertSame(12, $slot->id);
+        $this->assertSame('2027-01-03 14:30:00', $slot->startsAt->toDateTimeString());
+        $this->assertLastApiRequestWas('GET', 'catalog/service-bookings/42/reschedule-slots');
+        $this->assertLastApiRequestQueryWas(['day' => '2027-01-03']);
     }
 }
