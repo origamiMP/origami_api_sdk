@@ -99,7 +99,20 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('GET', 'modules/42');
         $this->assertInstanceOf(ModuleDto::class, $module);
         $this->assertSame(42, $module->id);
+        $this->assertSame(['canTrackPackages' => false], $module->abilities);
         $this->assertFalse(isset($module->logs));
+    }
+
+    /**
+     * `GET modules/{id}` for a module declaring no ability, sent as an empty JSON object, should give an empty map.
+     */
+    public function test_get_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockModuleApiData(['abilities' => (object) []])]));
+
+        $module = (new OrigamiModuleDataApiRepository($restClient))->get(42);
+
+        $this->assertSame([], $module->abilities);
     }
 
     /**

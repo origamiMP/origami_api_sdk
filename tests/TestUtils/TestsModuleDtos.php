@@ -60,8 +60,10 @@ trait TestsModuleDtos
             'image'                    => 'https://example.com/module.png',
             'available_configurations' => ['is_enabled' => true],
             'is_active'                => true,
-            'created_at'               => '2024-05-12 16:12:56',
-            'updated_at'               => '2024-05-12 16:12:56',
+            // A map of the abilities the module declares, sent as a JSON object (an empty one for most modules).
+            'abilities'  => ['canTrackPackages' => false],
+            'created_at' => '2024-05-12 16:12:56',
+            'updated_at' => '2024-05-12 16:12:56',
         ];
 
         return [...$baseData, ...$override];
