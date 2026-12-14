@@ -3,6 +3,7 @@
 namespace Tests\Unit\Repositories\Api\Data\Module;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailablePaymentMethodListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
@@ -332,5 +333,20 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas(['include' => ['logs']]);
         $this->assertContainsOnlyInstancesOf(ModuleLogDto::class, $modules->data->first()->logs);
         $this->assertSame([43], $modules->data->first()->logs->pluck('id')->all());
+    }
+
+    /**
+     * `GET modules/{id}/payment_methods` should read the keys of the payment methods the module can offer.
+     */
+    public function test_get_available_payment_methods_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => ['PAYIN', 'DEBIT_AGREEMENT', 'DEBIT_SCHEDULE_43']]));
+
+        $paymentMethods = (new OrigamiModuleDataApiRepository($restClient))->getAvailablePaymentMethods(42);
+
+        $this->assertLastApiRequestWas('GET', 'modules/42/payment_methods');
+        $this->assertLastApiRequestHadNoBody();
+        $this->assertInstanceOf(AvailablePaymentMethodListDto::class, $paymentMethods);
+        $this->assertSame(['PAYIN', 'DEBIT_AGREEMENT', 'DEBIT_SCHEDULE_43'], $paymentMethods->data);
     }
 }

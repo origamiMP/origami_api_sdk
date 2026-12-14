@@ -44,11 +44,16 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Language\LanguageDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Language\LanguageListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailablePaymentMethodListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentScheduleDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentScheduleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentScheduleStepDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentScheduleTranslationDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopOrderStateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopOrderStateListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneDto;
@@ -189,11 +194,16 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Language\LanguageDtoNotConstructable
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Language\LanguageListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailableModuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailableModuleListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailablePaymentMethodListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleListDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleStepDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleTranslationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopOrderStateDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopOrderStateListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneDtoNotConstructableException;
@@ -475,11 +485,16 @@ class ApiResponseDtoTest extends TestCase
             'LanguageListDto'                                 => [LanguageListDto::class, LanguageListDtoNotConstructableException::class, (object) []],
             'AvailableModuleDto'                              => [AvailableModuleDto::class, AvailableModuleDtoNotConstructableException::class, (object) []],
             'AvailableModuleListDto'                          => [AvailableModuleListDto::class, AvailableModuleListDtoNotConstructableException::class, (object) []],
+            'AvailablePaymentMethodListDto'                   => [AvailablePaymentMethodListDto::class, AvailablePaymentMethodListDtoNotConstructableException::class, (object) []],
             'ModuleDto'                                       => [ModuleDto::class, ModuleDtoNotConstructableException::class, (object) []],
             'ModuleListDto'                                   => [ModuleListDto::class, ModuleListDtoNotConstructableException::class, (object) []],
             'ModuleLogDto'                                    => [ModuleLogDto::class, ModuleLogDtoNotConstructableException::class, (object) []],
             'PaymentMethodRuleDto'                            => [PaymentMethodRuleDto::class, PaymentMethodRuleDtoNotConstructableException::class, (object) []],
             'PaymentMethodRuleListDto'                        => [PaymentMethodRuleListDto::class, PaymentMethodRuleListDtoNotConstructableException::class, (object) []],
+            'PaymentScheduleDto'                              => [PaymentScheduleDto::class, PaymentScheduleDtoNotConstructableException::class, (object) []],
+            'PaymentScheduleListDto'                          => [PaymentScheduleListDto::class, PaymentScheduleListDtoNotConstructableException::class, (object) []],
+            'PaymentScheduleStepDto'                          => [PaymentScheduleStepDto::class, PaymentScheduleStepDtoNotConstructableException::class, (object) []],
+            'PaymentScheduleTranslationDto'                   => [PaymentScheduleTranslationDto::class, PaymentScheduleTranslationDtoNotConstructableException::class, (object) []],
             'OauthTokenDto'                                   => [OauthTokenDto::class, OauthTokenDtoNotConstructableException::class, (object) []],
             'ResetPasswordDto'                                => [ResetPasswordDto::class, ResetPasswordDtoNotConstructableException::class, (object) []],
             'SendResetPasswordEmailDto'                       => [SendResetPasswordEmailDto::class, SendResetPasswordEmailDtoNotConstructableException::class, (object) []],
