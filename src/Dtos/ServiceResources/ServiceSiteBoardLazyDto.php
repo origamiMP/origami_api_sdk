@@ -49,7 +49,8 @@ class ServiceSiteBoardLazyDto extends ApiResponseDto
 
     protected function initSlots(array $slots): void
     {
-        $this->slots = LazyCollection::make(function () use ($slots) {
+        // Static, so that the slots do not keep this DTO alive through the closure.
+        $this->slots = LazyCollection::make(static function () use ($slots) {
             foreach ($slots as $slot) {
                 yield new ServiceSiteBoardSlotDto($slot);
             }
