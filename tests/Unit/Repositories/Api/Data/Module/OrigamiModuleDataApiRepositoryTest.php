@@ -3,6 +3,7 @@
 namespace Tests\Unit\Repositories\Api\Data\Module;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailableModuleListDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailablePaymentMethodListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
@@ -99,7 +100,20 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('GET', 'modules/42');
         $this->assertInstanceOf(ModuleDto::class, $module);
         $this->assertSame(42, $module->id);
+        $this->assertSame(['canTrackPackages' => false], $module->abilities);
         $this->assertFalse(isset($module->logs));
+    }
+
+    /**
+     * `GET modules/{id}` for a module declaring no ability, sent as an empty JSON object, should give an empty map.
+     */
+    public function test_get_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockModuleApiData(['abilities' => (object) []])]));
+
+        $module = (new OrigamiModuleDataApiRepository($restClient))->get(42);
+
+        $this->assertSame([], $module->abilities);
     }
 
     /**
@@ -255,7 +269,13 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
             $this->mockAvailableModuleApiData(['name' => 'accounting_export']),
-            $this->mockAvailableModuleApiData(['id' => 42, 'name' => 'send_cloud', 'current_version' => '1.0', 'is_active' => true]),
+            $this->mockAvailableModuleApiData([
+                'id'              => 42,
+                'name'            => 'send_cloud',
+                'current_version' => '1.0',
+                'is_active'       => true,
+                'abilities'       => ['canTrackPackages' => true],
+            ]),
         ]]));
 
         $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable(new GetAvailableModuleRequestParamBag);
@@ -266,6 +286,7 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertSame([null, 42], $modules->data->pluck('id')->all());
         $this->assertSame(['accounting_export', 'send_cloud'], $modules->data->pluck('name')->all());
         $this->assertSame([false, true], $modules->data->pluck('isActive')->all());
+        $this->assertSame([[], ['canTrackPackages' => true]], $modules->data->pluck('abilities')->all());
     }
 
     /**
@@ -319,5 +340,20 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas(['include' => ['logs']]);
         $this->assertContainsOnlyInstancesOf(ModuleLogDto::class, $modules->data->first()->logs);
         $this->assertSame([43], $modules->data->first()->logs->pluck('id')->all());
+    }
+
+    /**
+     * `GET modules/{id}/payment_methods` should read the keys of the payment methods the module can offer.
+     */
+    public function test_get_available_payment_methods_case_1(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => ['PAYIN', 'DEBIT_AGREEMENT', 'DEBIT_SCHEDULE_43']]));
+
+        $paymentMethods = (new OrigamiModuleDataApiRepository($restClient))->getAvailablePaymentMethods(42);
+
+        $this->assertLastApiRequestWas('GET', 'modules/42/payment_methods');
+        $this->assertLastApiRequestHadNoBody();
+        $this->assertInstanceOf(AvailablePaymentMethodListDto::class, $paymentMethods);
+        $this->assertSame(['PAYIN', 'DEBIT_AGREEMENT', 'DEBIT_SCHEDULE_43'], $paymentMethods->data);
     }
 }

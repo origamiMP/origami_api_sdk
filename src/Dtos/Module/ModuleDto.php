@@ -37,6 +37,9 @@ class ModuleDto extends ApiResponseDto
 
     public bool $isActive;
 
+    /** @var array<string, bool> What the module can do, by ability; a missing one is false. */
+    public array $abilities;
+
     /**
      * May be undefined if the corresponding data was not included.
      *
@@ -68,6 +71,7 @@ class ModuleDto extends ApiResponseDto
             'image'                    => 'imageUrl',
             'available_configurations' => fn (object|array $availableConfigurations) => $this->availableConfigurations = (object) $availableConfigurations,
             'is_active'                => 'isActive',
+            'abilities'                => fn (object|array $abilities) => $this->abilities = (array) $abilities,
             'logs'                     => fn (object $logs) => $this->logs = $this->collectIncluded($logs, ModuleLogDto::class),
         ];
 

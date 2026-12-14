@@ -93,6 +93,8 @@ An amount the API accepts with at most 2 decimals is rounded by `roundAmount()` 
 
 Model: `SyncPaymentMethodRuleParamBag`.
 
+A percentage the API accepts with at most 2 decimals is rounded the same way (`SyncPaymentScheduleStepParamBag::$percentage`).
+
 ## Includes
 
 ### The rule
