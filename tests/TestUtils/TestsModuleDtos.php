@@ -31,10 +31,11 @@ trait TestsModuleDtos
             'description'              => 'Module for Accounting Export',
             'image'                    => 'https://example.com/accounting.png',
             'available_configurations' => [],
-            'abilities'                => [],
-            'created_at'               => null,
-            'updated_at'               => null,
-            'deleted_at'               => null,
+            // A map of the abilities the module declares, sent as a JSON object (an empty one for most modules).
+            'abilities'  => (object) [],
+            'created_at' => null,
+            'updated_at' => null,
+            'deleted_at' => null,
         ];
 
         return [...$baseData, ...$override];

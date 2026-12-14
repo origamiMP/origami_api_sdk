@@ -269,7 +269,13 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
     {
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
             $this->mockAvailableModuleApiData(['name' => 'accounting_export']),
-            $this->mockAvailableModuleApiData(['id' => 42, 'name' => 'send_cloud', 'current_version' => '1.0', 'is_active' => true]),
+            $this->mockAvailableModuleApiData([
+                'id'              => 42,
+                'name'            => 'send_cloud',
+                'current_version' => '1.0',
+                'is_active'       => true,
+                'abilities'       => ['canTrackPackages' => true],
+            ]),
         ]]));
 
         $modules = (new OrigamiModuleDataApiRepository($restClient))->getAvailable(new GetAvailableModuleRequestParamBag);
@@ -280,6 +286,7 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
         $this->assertSame([null, 42], $modules->data->pluck('id')->all());
         $this->assertSame(['accounting_export', 'send_cloud'], $modules->data->pluck('name')->all());
         $this->assertSame([false, true], $modules->data->pluck('isActive')->all());
+        $this->assertSame([[], ['canTrackPackages' => true]], $modules->data->pluck('abilities')->all());
     }
 
     /**
