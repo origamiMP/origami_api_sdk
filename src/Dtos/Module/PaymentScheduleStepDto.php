@@ -8,8 +8,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableExcept
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleStepDtoNotConstructableException;
 
 /**
- * A step of a payment schedule, debited when the order seller reaches a state (`stateId`) or a number of days after
- * the previous step (`delayDays`), depending on its trigger type.
+ * A step of a payment schedule, debited when the order seller reaches a state (`stateId`), or a number of days
+ * (`delayDays`) after the order for the first step, after the previous step for the next ones.
  */
 class PaymentScheduleStepDto extends ApiResponseDto
 {
