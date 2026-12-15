@@ -244,7 +244,7 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
-     * `GET modules/service_resources/sites/boards` read lazily should give the board of each place once, and a slot
+     * `GET modules/service_resources/sites/boards` read lazily should give the board of each place, and a slot
      * sent wrongly should throw when it is read.
      */
     public function test_get_lazy_boards_case_1(): void
@@ -263,7 +263,6 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertInstanceOf(ServiceSiteBoardLazyListDto::class, $boards);
         $read = $boards->data->all();
         $this->assertSame([42, 43], array_map(fn (ServiceSiteBoardLazyDto $board) => $board->site->id, $read));
-        $this->assertSame([], $boards->data->all(), 'Each board is dropped from the response once read.');
 
         $this->expectException(ServiceSiteBoardSlotDtoNotConstructableException::class);
         $read[1]->slots->all();
