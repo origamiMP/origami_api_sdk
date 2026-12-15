@@ -19,7 +19,12 @@ class ServiceSiteBoardLazyDto extends ApiResponseDto
     /** @var Collection<int, ServiceSiteBoardResourceDto> */
     public Collection $resources;
 
-    /** @var LazyCollection<int, ServiceSiteBoardSlotDto> Each iteration builds the slot DTOs again. */
+    /**
+     * Each iteration builds the slot DTOs again, so a slot the API sends wrongly throws its
+     * `ServiceSiteBoardSlotDtoNotConstructableException` when it is read, not when this DTO is built.
+     *
+     * @var LazyCollection<int, ServiceSiteBoardSlotDto>
+     */
     public LazyCollection $slots;
 
     /** @var Collection<int, ServiceSiteBoardEventDto> */

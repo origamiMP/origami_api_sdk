@@ -6,10 +6,12 @@ use Carbon\Carbon;
 use OrigamiMp\OrigamiApiSdk\Dtos\Address\AddressDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteListDto;
 use OrigamiMp\OrigamiApiSdk\Enums\Dtos\Service\ServiceBookingDtoStatusEnum;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardSlotDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\CreateServiceSiteRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\GetServiceSiteBoardRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\ServiceResources\GetServiceSiteBoardsRequestParamBag;
@@ -242,21 +244,28 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
-     * `GET modules/service_resources/sites/boards` read lazily should give the board of each place, one at a time.
+     * `GET modules/service_resources/sites/boards` read lazily should give the board of each place once, and a slot
+     * sent wrongly should throw when it is read.
      */
     public function test_get_lazy_boards_case_1(): void
     {
+        $wrongSlot = [...$this->mockServiceSiteBoardApiData()['slots'][0], 'starts_at' => null];
         $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => [
             $this->mockServiceSiteBoardApiData(['site' => ['id' => 42, 'name' => 'Marais', 'timezone' => 'Europe/Paris']]),
-            $this->mockServiceSiteBoardApiData(['site' => ['id' => 43, 'name' => 'Bastille', 'timezone' => 'Europe/Paris']]),
+            $this->mockServiceSiteBoardApiData(['site' => ['id' => 43, 'name' => 'Bastille', 'timezone' => 'Europe/Paris'], 'slots' => [$wrongSlot]]),
         ]]));
         $paramBag = new GetServiceSiteBoardsRequestParamBag;
         $paramBag->ids = [42, 43];
 
         $boards = (new OrigamiServiceSiteDataApiRepository($restClient))->getLazyBoards($paramBag);
 
-        $this->assertInstanceOf(\Generator::class, $boards);
-        $this->assertSame([42, 43], array_map(fn (ServiceSiteBoardLazyDto $board) => $board->site->id, iterator_to_array($boards)));
         $this->assertLastApiRequestWas('GET', 'modules/service_resources/sites/boards');
+        $this->assertInstanceOf(ServiceSiteBoardLazyListDto::class, $boards);
+        $read = $boards->data->all();
+        $this->assertSame([42, 43], array_map(fn (ServiceSiteBoardLazyDto $board) => $board->site->id, $read));
+        $this->assertSame([], $boards->data->all(), 'Each board is dropped from the response once read.');
+
+        $this->expectException(ServiceSiteBoardSlotDtoNotConstructableException::class);
+        $read[1]->slots->all();
     }
 }
