@@ -113,6 +113,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceUpdateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardBookingDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardEventDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardResourceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardSiteDto;
@@ -263,6 +265,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceResourceUpda
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardBookingDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardEventDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardLazyDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardLazyListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardResourceDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardSiteDtoNotConstructableException;
@@ -561,6 +565,8 @@ class ApiResponseDtoTest extends TestCase
             'ServiceResourceTypeListDto'                      => [ServiceResourceTypeListDto::class, ServiceResourceTypeListDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardBookingDto'                      => [ServiceSiteBoardBookingDto::class, ServiceSiteBoardBookingDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardDto'                             => [ServiceSiteBoardDto::class, ServiceSiteBoardDtoNotConstructableException::class, (object) []],
+            'ServiceSiteBoardLazyDto'                         => [ServiceSiteBoardLazyDto::class, ServiceSiteBoardLazyDtoNotConstructableException::class, (object) []],
+            'ServiceSiteBoardLazyListDto'                     => [ServiceSiteBoardLazyListDto::class, ServiceSiteBoardLazyListDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardListDto'                         => [ServiceSiteBoardListDto::class, ServiceSiteBoardListDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardEventDto'                        => [ServiceSiteBoardEventDto::class, ServiceSiteBoardEventDtoNotConstructableException::class, (object) []],
             'ServiceSiteBoardResourceDto'                     => [ServiceSiteBoardResourceDto::class, ServiceSiteBoardResourceDtoNotConstructableException::class, (object) []],
