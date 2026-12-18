@@ -14,8 +14,8 @@ use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\OrigamiDataApiRepository;
 class OrigamiModuleLogDataApiRepository extends OrigamiDataApiRepository
 {
     /**
-     * The logs of a module, the most recent first. Reserved to operators. The date filters are strict: `createdAfter`
-     * and `createdBefore` exclude a log created at that very moment.
+     * The logs of a module, the most recent first. Reserved to operators. The date filters include both bounds: a log
+     * created at the very moment of `createdAfter` or `createdBefore` is listed.
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException

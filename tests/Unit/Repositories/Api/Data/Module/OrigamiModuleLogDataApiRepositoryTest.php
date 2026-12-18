@@ -24,8 +24,8 @@ class OrigamiModuleLogDataApiRepositoryTest extends TestCase
         $paramBag = new ListModuleLogRequestParamBag;
         $paramBag->setFilters([
             'type'          => ModuleLogDtoTypeEnum::ERROR->value,
-            'createdAfter'  => '2024-05-11 23:59:59',
-            'createdBefore' => '2024-05-13 00:00:00',
+            'createdAfter'  => '2024-05-12 00:00:00',
+            'createdBefore' => '2024-05-12 23:59:59',
         ]);
         $paramBag->setPage(2);
         $paramBag->setPerPage(10);
@@ -36,8 +36,8 @@ class OrigamiModuleLogDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestQueryWas([
             'filter' => [
                 'type'          => 'ERROR',
-                'createdAfter'  => '2024-05-11 23:59:59',
-                'createdBefore' => '2024-05-13 00:00:00',
+                'createdAfter'  => '2024-05-12 00:00:00',
+                'createdBefore' => '2024-05-12 23:59:59',
             ],
             'page'          => '2',
             'item_per_page' => '10',
