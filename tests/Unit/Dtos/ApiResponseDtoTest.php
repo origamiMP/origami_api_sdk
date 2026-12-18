@@ -48,6 +48,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailablePaymentMethodListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentScheduleDto;
@@ -200,6 +201,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailablePaymentMethodListDto
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentScheduleDtoNotConstructableException;
@@ -493,6 +495,7 @@ class ApiResponseDtoTest extends TestCase
             'ModuleDto'                                       => [ModuleDto::class, ModuleDtoNotConstructableException::class, (object) []],
             'ModuleListDto'                                   => [ModuleListDto::class, ModuleListDtoNotConstructableException::class, (object) []],
             'ModuleLogDto'                                    => [ModuleLogDto::class, ModuleLogDtoNotConstructableException::class, (object) []],
+            'ModuleLogListDto'                                => [ModuleLogListDto::class, ModuleLogListDtoNotConstructableException::class, (object) []],
             'PaymentMethodRuleDto'                            => [PaymentMethodRuleDto::class, PaymentMethodRuleDtoNotConstructableException::class, (object) []],
             'PaymentMethodRuleListDto'                        => [PaymentMethodRuleListDto::class, PaymentMethodRuleListDtoNotConstructableException::class, (object) []],
             'PaymentScheduleDto'                              => [PaymentScheduleDto::class, PaymentScheduleDtoNotConstructableException::class, (object) []],
