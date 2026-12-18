@@ -131,6 +131,10 @@ protected function initTranslations(array $translations): void
 }
 ```
 
+## Lazy lists
+
+A response whose list can hold thousands of items (the slots of a place over a week) gets a second DTO, built from the same response, whose list is a `LazyCollection` of item DTOs created while it is read (`ServiceSiteBoardLazyDto`, next to `ServiceSiteBoardDto`, which stays for the small ones). The repository method that reads it is named `getLazy<Resource>`. A collection of such resources is a list DTO like any other (see « List DTOs »), whose `data` is a `LazyCollection` building each item DTO while it is read (`ServiceSiteBoardLazyListDto`, read by `OrigamiServiceSiteDataApiRepository::getLazyBoards`). An item sent wrongly throws when it is read, not when the DTO is built; a lazy list builds its DTOs again at each iteration. Test it against the eager DTO of the same resource (`OrigamiServiceSiteDataApiRepositoryTest::test_get_lazy_board_case_1`).
+
 ## List DTOs
 
 **Any DTO whose response is a collection of items is a list**, whatever its name and whether it is paginated or not: `SellerListDto`, `ModuleListDto`, but also `UserGroupInvitationHistoryDto`. Look at the API response (a Fractal collection) and at the DTO property holding the items, not at the name.

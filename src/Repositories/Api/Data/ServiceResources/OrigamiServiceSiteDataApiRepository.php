@@ -3,6 +3,8 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteListDto;
@@ -10,6 +12,8 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataExceptio
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardLazyDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardLazyListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteBoardListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteListDtoNotConstructableException;
@@ -133,5 +137,36 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
     public function detachSeller(int $siteId, int $sellerId): void
     {
         $this->restClient->delete("modules/service_resources/sites/{$siteId}/sellers/{$sellerId}");
+    }
+
+    /**
+     * The board of a place in the format of `getBoard()`, its slots built one at a time while they are read.
+     *
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiResponseWithoutDataException
+     * @throws ServiceSiteBoardLazyDtoNotConstructableException A slot sent wrongly throws when it is read, see `ServiceSiteBoardLazyDto::$slots`.
+     */
+    public function getLazyBoard(int $id, ?GetServiceSiteBoardRequestParamBag $paramBag = null): ServiceSiteBoardLazyDto
+    {
+        $response = $this->restClient->get("modules/service_resources/sites/{$id}/board", $paramBag);
+        $responseContent = $this->decodeResponse($response);
+
+        return new ServiceSiteBoardLazyDto($this->getResponseContentData($responseContent));
+    }
+
+    /**
+     * The board of each place asked, read one at a time, in the format of `getLazyBoard()`.
+     *
+     * @throws HttpClientException
+     * @throws OrigamiApiUnknownException
+     * @throws ServiceSiteBoardLazyListDtoNotConstructableException A board sent wrongly throws `ServiceSiteBoardLazyDtoNotConstructableException` when it is read.
+     */
+    public function getLazyBoards(GetServiceSiteBoardsRequestParamBag $paramBag): ServiceSiteBoardLazyListDto
+    {
+        $response = $this->restClient->get('modules/service_resources/sites/boards', $paramBag);
+        $responseContent = $this->decodeResponse($response);
+
+        return new ServiceSiteBoardLazyListDto($responseContent);
     }
 }
