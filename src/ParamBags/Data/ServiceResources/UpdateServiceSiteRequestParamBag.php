@@ -26,18 +26,22 @@ class UpdateServiceSiteRequestParamBag extends RequestParamBag
     /** @var array<int, int> */
     public array $sellerIds;
 
+    /** @var array<string, mixed> */
+    public array $additionalInformation;
+
     protected function getJsonRequestParamsList(): array
     {
         return [
-            'name'            => 'name',
-            'timezone'        => 'timezone',
-            'phone'           => 'phone',
-            'email'           => 'email',
-            'isActive'        => 'is_active',
-            'slotStepMinutes' => 'slot_step_minutes',
-            'address'         => 'address',
-            'openingHours'    => 'opening_hours',
-            'sellerIds'       => 'seller_ids',
+            'name'                  => 'name',
+            'timezone'              => 'timezone',
+            'phone'                 => 'phone',
+            'email'                 => 'email',
+            'isActive'              => 'is_active',
+            'slotStepMinutes'       => 'slot_step_minutes',
+            'address'               => 'address',
+            'openingHours'          => 'opening_hours',
+            'sellerIds'             => 'seller_ids',
+            'additionalInformation' => 'additional_information',
         ];
     }
 }
