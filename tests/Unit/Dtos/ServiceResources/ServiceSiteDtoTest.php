@@ -52,4 +52,30 @@ class ServiceSiteDtoTest extends TestCase
 
         $this->assertNull($site->slotStepMinutes);
     }
+
+    /**
+     * The content of a place should be read from its custom fields.
+     */
+    public function test_additional_information_case_1(): void
+    {
+        $site = $this->mockServiceSiteDto(['additional_information' => [
+            'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
+        ]]);
+
+        $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+    }
+
+    /**
+     * A response of an API older than the custom fields of the places, without additional_information, should still be
+     * read.
+     */
+    public function test_additional_information_case_2(): void
+    {
+        $apiData = $this->mockServiceSiteApiData();
+        unset($apiData['additional_information']);
+
+        $site = new ServiceSiteDto(Obj::fromArray($apiData));
+
+        $this->assertFalse(isset($site->additionalInformation));
+    }
 }

@@ -125,6 +125,33 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * `POST modules/service_resources/sites` should send custom fields when set on the param bag.
+     */
+    public function test_create_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceSiteApiData([
+            'id'                     => 42,
+            'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
+            ],
+        ])], 201));
+        $paramBag = new CreateServiceSiteRequestParamBag;
+        $paramBag->name = 'Marais';
+        $paramBag->timezone = 'Europe/Paris';
+        $paramBag->additionalInformation = ['accroche' => 'Au coin du Pont Neuf'];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites');
+        $this->assertLastApiRequestJsonWas([
+            'name'                   => 'Marais',
+            'timezone'               => 'Europe/Paris',
+            'additional_information' => ['accroche' => 'Au coin du Pont Neuf'],
+        ]);
+        $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+    }
+
+    /**
      * `PATCH modules/service_resources/sites/{id}` should send the providers of the place, and a step of its slots set to
      * null, and read it back.
      */
@@ -140,6 +167,28 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
         $this->assertLastApiRequestJsonWas(['seller_ids' => [8, 9], 'slot_step_minutes' => null]);
         $this->assertSame([8, 9], $site->sellerIds);
+    }
+
+    /**
+     * `PATCH modules/service_resources/sites/{id}` should send custom fields when set on the param bag and read them
+     * back.
+     */
+    public function test_update_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceSiteApiData([
+            'id'                     => 42,
+            'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
+            ],
+        ])]));
+        $paramBag = new UpdateServiceSiteRequestParamBag;
+        $paramBag->additionalInformation = ['accroche' => 'Au coin du Pont Neuf'];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
+        $this->assertLastApiRequestJsonWas(['additional_information' => ['accroche' => 'Au coin du Pont Neuf']]);
+        $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
     }
 
     public function test_delete_case_1(): void
