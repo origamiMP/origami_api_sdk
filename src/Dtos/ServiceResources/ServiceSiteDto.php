@@ -42,6 +42,14 @@ class ServiceSiteDto extends ApiResponseDto
     /** @var Collection<int, ServiceSitePlanningDto> */
     public Collection $plannings;
 
+    public function __construct(object $apiResponse)
+    {
+        // an API older than the custom fields of the places does not send them: read as a place without any
+        $this->additionalInformation = collect();
+
+        parent::__construct($apiResponse);
+    }
+
     protected function getDefaultDataStructureToProperties(): array
     {
         return [

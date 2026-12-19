@@ -202,14 +202,14 @@ class OrigamiRestClientTest extends TestCase
      * and expose the matching error code on OrigamiApiSingleException.
      */
     #[DataProvider('businessErrorCodeProvider')]
-    public function test_request_error_case_8(OrigamiApiErrorCodeEnum $errorCode): void
+    public function test_request_error_case_8(OrigamiApiErrorCodeEnum $errorCode, int $status, string $expectedException): void
     {
         $restClient = $this->mockGuestRestClientReturning($this->mockApiErrorsResponse(
-            409,
-            $this->mockApiErrorData(409, 'Conflict.', $errorCode->value),
+            $status,
+            $this->mockApiErrorData($status, 'Business error.', $errorCode->value),
         ));
 
-        $exception = $this->assertThatExceptionWasThrown(fn () => $restClient->get('some_resource'), OrigamiApiConflictException::class);
+        $exception = $this->assertThatExceptionWasThrown(fn () => $restClient->get('some_resource'), $expectedException);
 
         $this->assertSame($errorCode->value, $exception->getOrigamiApiErrorCode());
     }
@@ -217,12 +217,12 @@ class OrigamiRestClientTest extends TestCase
     public static function businessErrorCodeProvider(): array
     {
         return [
-            'service customer already booked' => [OrigamiApiErrorCodeEnum::SERVICE_CUSTOMER_ALREADY_BOOKED],
-            'review not pending'              => [OrigamiApiErrorCodeEnum::REVIEW_NOT_PENDING],
-            'resource taken'                  => [OrigamiApiErrorCodeEnum::RESOURCE_TAKEN],
-            'seller already present'          => [OrigamiApiErrorCodeEnum::SELLER_ALREADY_PRESENT],
-            'resource booked'                 => [OrigamiApiErrorCodeEnum::RESOURCE_BOOKED],
-            'bookings cannot follow'          => [OrigamiApiErrorCodeEnum::BOOKINGS_CANNOT_FOLLOW],
+            'service customer already booked' => [OrigamiApiErrorCodeEnum::SERVICE_CUSTOMER_ALREADY_BOOKED, 422, OrigamiApiUnprocessableEntityException::class],
+            'review not pending'              => [OrigamiApiErrorCodeEnum::REVIEW_NOT_PENDING, 403, OrigamiApiForbiddenException::class],
+            'resource taken'                  => [OrigamiApiErrorCodeEnum::RESOURCE_TAKEN, 422, OrigamiApiUnprocessableEntityException::class],
+            'seller already present'          => [OrigamiApiErrorCodeEnum::SELLER_ALREADY_PRESENT, 422, OrigamiApiUnprocessableEntityException::class],
+            'resource booked'                 => [OrigamiApiErrorCodeEnum::RESOURCE_BOOKED, 422, OrigamiApiUnprocessableEntityException::class],
+            'bookings cannot follow'          => [OrigamiApiErrorCodeEnum::BOOKINGS_CANNOT_FOLLOW, 422, OrigamiApiUnprocessableEntityException::class],
         ];
     }
 

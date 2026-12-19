@@ -62,20 +62,36 @@ class ServiceSiteDtoTest extends TestCase
             'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
         ]]);
 
+        $this->assertSame(['accroche'], $site->additionalInformation->keys()->all());
         $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+        $this->assertSame('Au coin du Pont Neuf', $site->toArray()['additionalInformation']['accroche']['value']);
     }
 
     /**
-     * A response of an API older than the custom fields of the places, without additional_information, should still be
-     * read.
+     * A place without custom fields, answered as `[]`, should be read as an empty collection.
      */
     public function test_additional_information_case_2(): void
+    {
+        $site = $this->mockServiceSiteDto(['additional_information' => []]);
+
+        $this->assertTrue($site->additionalInformation->isEmpty());
+        $this->assertNull($site->additionalInformation->get('accroche'));
+        $this->assertSame([], $site->toArray()['additionalInformation']);
+    }
+
+    /**
+     * A response of an API older than the custom fields of the places, without additional_information, should be read
+     * as a place without custom fields.
+     */
+    public function test_additional_information_case_3(): void
     {
         $apiData = $this->mockServiceSiteApiData();
         unset($apiData['additional_information']);
 
         $site = new ServiceSiteDto(Obj::fromArray($apiData));
 
-        $this->assertFalse(isset($site->additionalInformation));
+        $this->assertTrue($site->additionalInformation->isEmpty());
+        $this->assertNull($site->additionalInformation->get('accroche'));
+        $this->assertSame([], $site->toArray()['additionalInformation']);
     }
 }
