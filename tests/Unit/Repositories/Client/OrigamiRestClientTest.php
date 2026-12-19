@@ -198,6 +198,35 @@ class OrigamiRestClientTest extends TestCase
     }
 
     /**
+     * A business error code without a dedicated exception should be thrown as the exception matching its http status
+     * and expose the matching error code on OrigamiApiSingleException.
+     */
+    #[DataProvider('businessErrorCodeProvider')]
+    public function test_request_error_case_8(OrigamiApiErrorCodeEnum $errorCode): void
+    {
+        $restClient = $this->mockGuestRestClientReturning($this->mockApiErrorsResponse(
+            409,
+            $this->mockApiErrorData(409, 'Conflict.', $errorCode->value),
+        ));
+
+        $exception = $this->assertThatExceptionWasThrown(fn () => $restClient->get('some_resource'), OrigamiApiConflictException::class);
+
+        $this->assertSame($errorCode->value, $exception->getOrigamiApiErrorCode());
+    }
+
+    public static function businessErrorCodeProvider(): array
+    {
+        return [
+            'service customer already booked' => [OrigamiApiErrorCodeEnum::SERVICE_CUSTOMER_ALREADY_BOOKED],
+            'review not pending'              => [OrigamiApiErrorCodeEnum::REVIEW_NOT_PENDING],
+            'resource taken'                  => [OrigamiApiErrorCodeEnum::RESOURCE_TAKEN],
+            'seller already present'          => [OrigamiApiErrorCodeEnum::SELLER_ALREADY_PRESENT],
+            'resource booked'                 => [OrigamiApiErrorCodeEnum::RESOURCE_BOOKED],
+            'bookings cannot follow'          => [OrigamiApiErrorCodeEnum::BOOKINGS_CANNOT_FOLLOW],
+        ];
+    }
+
+    /**
      * Each request helper of the client should send its http verb.
      */
     #[DataProvider('httpMethodProvider')]
