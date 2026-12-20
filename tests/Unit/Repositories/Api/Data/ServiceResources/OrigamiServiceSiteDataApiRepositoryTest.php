@@ -56,6 +56,28 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * A list mixing a place answered with its custom fields, one of them without value, and a place answered by an API
+     * older than the custom fields of the places, should read both.
+     */
+    public function test_list_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 2]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse($this->mockApiPaginatedListData([
+            $this->mockServiceSiteApiData(['id' => 1, 'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => null]),
+            ]]),
+            $siteOfOlderApi,
+        ])));
+
+        $sites = (new OrigamiServiceSiteDataApiRepository($restClient))->list();
+
+        $this->assertSame([1, 2], $sites->data->pluck('id')->all());
+        $this->assertNull($sites->data->first()->additionalInformation->get('accroche')->value);
+        $this->assertTrue($sites->data->last()->additionalInformation->isEmpty());
+    }
+
+    /**
      * `GET modules/service_resources/sites/{id}` should read the place with its address, opening hours, providers,
      * resources and attached plannings.
      */
@@ -87,6 +109,21 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->get(42);
 
         $this->assertNull($site->address);
+    }
+
+    /**
+     * A place answered by an API older than the custom fields of the places should be read without custom fields.
+     */
+    public function test_get_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi]));
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->get(42);
+
+        $this->assertSame(42, $site->id);
+        $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
     /**
@@ -152,6 +189,27 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * `POST modules/service_resources/sites` should send custom fields explicitly emptied, and read a place answered by
+     * an API older than the custom fields of the places, with a single request.
+     */
+    public function test_create_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi], 201));
+        $paramBag = new CreateServiceSiteRequestParamBag;
+        $paramBag->name = 'Marais';
+        $paramBag->timezone = 'Europe/Paris';
+        $paramBag->additionalInformation = [];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertCount(1, $this->apiRequestHistory);
+        $this->assertLastApiRequestJsonWas(['name' => 'Marais', 'timezone' => 'Europe/Paris', 'additional_information' => []]);
+        $this->assertTrue($site->additionalInformation->isEmpty());
+    }
+
+    /**
      * `PATCH modules/service_resources/sites/{id}` should send the providers of the place, and a step of its slots set to
      * null, and read it back.
      */
@@ -189,6 +247,25 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
         $this->assertLastApiRequestJsonWas(['additional_information' => ['accroche' => 'Au coin du Pont Neuf']]);
         $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+    }
+
+    /**
+     * `PATCH modules/service_resources/sites/{id}` should send a custom field set to null, and read a place answered by
+     * an API older than the custom fields of the places, with a single request.
+     */
+    public function test_update_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi]));
+        $paramBag = new UpdateServiceSiteRequestParamBag;
+        $paramBag->additionalInformation = ['accroche' => null];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertCount(1, $this->apiRequestHistory);
+        $this->assertLastApiRequestJsonWas(['additional_information' => ['accroche' => null]]);
+        $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
     public function test_delete_case_1(): void
