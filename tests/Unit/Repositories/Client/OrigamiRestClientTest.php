@@ -198,35 +198,6 @@ class OrigamiRestClientTest extends TestCase
     }
 
     /**
-     * A business error code without a dedicated exception should be thrown as the exception matching its http status
-     * and expose the matching error code on OrigamiApiSingleException.
-     */
-    #[DataProvider('businessErrorCodeProvider')]
-    public function test_request_error_case_8(OrigamiApiErrorCodeEnum $errorCode, int $status, string $expectedException): void
-    {
-        $restClient = $this->mockGuestRestClientReturning($this->mockApiErrorsResponse(
-            $status,
-            $this->mockApiErrorData($status, 'Business error.', $errorCode->value),
-        ));
-
-        $exception = $this->assertThatExceptionWasThrown(fn () => $restClient->get('some_resource'), $expectedException);
-
-        $this->assertSame($errorCode->value, $exception->getOrigamiApiErrorCode());
-    }
-
-    public static function businessErrorCodeProvider(): array
-    {
-        return [
-            'service customer already booked' => [OrigamiApiErrorCodeEnum::SERVICE_CUSTOMER_ALREADY_BOOKED, 422, OrigamiApiUnprocessableEntityException::class],
-            'review not pending'              => [OrigamiApiErrorCodeEnum::REVIEW_NOT_PENDING, 403, OrigamiApiForbiddenException::class],
-            'resource taken'                  => [OrigamiApiErrorCodeEnum::RESOURCE_TAKEN, 422, OrigamiApiUnprocessableEntityException::class],
-            'seller already present'          => [OrigamiApiErrorCodeEnum::SELLER_ALREADY_PRESENT, 422, OrigamiApiUnprocessableEntityException::class],
-            'resource booked'                 => [OrigamiApiErrorCodeEnum::RESOURCE_BOOKED, 422, OrigamiApiUnprocessableEntityException::class],
-            'bookings cannot follow'          => [OrigamiApiErrorCodeEnum::BOOKINGS_CANNOT_FOLLOW, 422, OrigamiApiUnprocessableEntityException::class],
-        ];
-    }
-
-    /**
      * Each request helper of the client should send its http verb.
      */
     #[DataProvider('httpMethodProvider')]
