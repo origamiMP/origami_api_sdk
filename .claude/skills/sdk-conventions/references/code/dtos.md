@@ -31,7 +31,7 @@ In this order:
 6. the other protected methods: first the helpers building a property (`init<Property>()`, see « Nested lists »), then any other helper (`OrigamiApiErrorDto::getCorrespondingExceptionToErrorCode()`);
 7. `toArray()`, when the DTO overrides it (see « `toArray()` »): last, below the protected methods, which matter more to understand the DTO.
 
-Overriding the constructor stays exceptional: `FeatureFlagListDto` wraps a bare map into a `flags` key before filling its properties, `ServiceSiteDto` initializes its custom fields (see « Missing keys »).
+Overriding the constructor stays exceptional: `FeatureFlagListDto` wraps a bare map into a `flags` key before filling its properties.
 
 ## Properties
 
@@ -75,7 +75,7 @@ The exceptions:
 
 A key is optional only when the API itself omits it, or is going to: check its transformer in `origami_api` (a condition, a module hook, a feature flag) and the deprecations of its model (`SellerDto`: `fees_profile_id`, to be removed with a release flag), never assume it. A deprecated key is not mapped at all in a new DTO (see « Deprecated API data »).
 
-An optional key missing leaves its property as declared: a nullable property gets `= null`, so that `toArray()` always exposes it (`SellerDto::$mangopayScaStatus`); a non-nullable one stays uninitialized (`UserDto::$state`), except an optional boolean the API only sends when it is true, declared `= false` (`SendCloudCarrierDto::$isInstalled`). One exception, not to reproduce elsewhere without a decision: `ServiceSiteDto` initializes `$additionalInformation` to an empty collection in its constructor, before `parent::__construct()`, because the API of the places omits it before their custom fields; `HasCustomFields` and its other DTOs (`SellerDto`, `UserDto`) keep the key required.
+An optional key missing leaves its property as declared: a nullable property gets `= null`, so that `toArray()` always exposes it (`SellerDto::$mangopayScaStatus`); a non-nullable one stays uninitialized (`UserDto::$state`), except an optional boolean the API only sends when it is true, declared `= false` (`SendCloudCarrierDto::$isInstalled`).
 
 A value of the wrong type, an unknown enum value or an unreadable date makes the assignment fail, which makes the DTO not constructable as well. PHP converts compatible scalars on the way (`"42"` to an `int` property gives `42`).
 

@@ -78,20 +78,4 @@ class ServiceSiteDtoTest extends TestCase
         $this->assertNull($site->additionalInformation->get('accroche'));
         $this->assertSame([], $site->toArray()['additionalInformation']);
     }
-
-    /**
-     * A response of an API older than the custom fields of the places, without additional_information, should be read
-     * as a place without custom fields.
-     */
-    public function test_additional_information_case_3(): void
-    {
-        $apiData = $this->mockServiceSiteApiData();
-        unset($apiData['additional_information']);
-
-        $site = new ServiceSiteDto(Obj::fromArray($apiData));
-
-        $this->assertTrue($site->additionalInformation->isEmpty());
-        $this->assertNull($site->additionalInformation->get('accroche'));
-        $this->assertSame([], $site->toArray()['additionalInformation']);
-    }
 }
