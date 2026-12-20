@@ -74,7 +74,10 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
 
         $sites = (new OrigamiServiceSiteDataApiRepository($restClient))->list();
 
+        $this->assertLastApiRequestWas('GET', 'modules/service_resources/sites');
+        $this->assertLastApiRequestHadNoBody();
         $this->assertSame([1, 2, 3, 4], $sites->data->pluck('id')->all());
+        $this->assertSame(['accroche'], $sites->data->first()->additionalInformation->keys()->all());
         $this->assertNull($sites->data->first()->additionalInformation->get('accroche')->value);
         $this->assertSame([0, 0, 0], $sites->data->slice(1)->map(fn (ServiceSiteDto $site) => $site->additionalInformation->count())->values()->all());
     }
@@ -124,6 +127,8 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
 
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->get(42);
 
+        $this->assertLastApiRequestWas('GET', 'modules/service_resources/sites/42');
+        $this->assertLastApiRequestHadNoBody();
         $this->assertSame(42, $site->id);
         $this->assertTrue($site->additionalInformation->isEmpty());
     }
@@ -207,7 +212,9 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->create($paramBag);
 
         $this->assertCount(1, $this->apiRequestHistory);
-        $this->assertLastApiRequestJsonWas(['name' => 'Marais', 'timezone' => 'Europe/Paris', 'additional_information' => []]);
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites');
+        // the raw body, assertLastApiRequestJsonWas() reading [] and {} alike
+        $this->assertSame('{"name":"Marais","timezone":"Europe\/Paris","additional_information":[]}', (string) $this->lastApiRequest()->getBody());
         $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
@@ -266,7 +273,9 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
 
         $this->assertCount(1, $this->apiRequestHistory);
-        $this->assertLastApiRequestJsonWas(['additional_information' => ['accroche' => null]]);
+        $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
+        // the raw body, assertLastApiRequestJsonWas() comparing loosely null with an empty string
+        $this->assertSame('{"additional_information":{"accroche":null}}', (string) $this->lastApiRequest()->getBody());
         $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
