@@ -38,6 +38,7 @@ Every case can fail on a wrong behavior of the SDK:
 
 - never a test rereading declared values (the cases of an enum compared to their own values);
 - a value taking the same path as an existing case is not a new case (an error code without a dedicated exception goes through the http status mapping, covered by `OrigamiRestClientTest::test_request_error_case_1`).
+- a code the SDK reacts to (an error code choosing its exception) is sent as the literal the API sends, not the enum value, so that a wrong value in the enum fails (`OrigamiRestClientTest::test_request_error_case_2`).
 
 ## Assertions
 
