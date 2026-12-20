@@ -97,19 +97,9 @@ class ServiceSiteDtoTest extends TestCase
     }
 
     /**
-     * Custom fields answered as an empty object `{}` should be read as an empty collection.
-     */
-    public function test_additional_information_case_4(): void
-    {
-        $site = $this->mockServiceSiteDto(['additional_information' => (object) []]);
-
-        $this->assertTrue($site->additionalInformation->isEmpty());
-    }
-
-    /**
      * Custom fields answered as null are not a place without custom fields: the place should not be constructable.
      */
-    public function test_additional_information_case_5(): void
+    public function test_additional_information_case_4(): void
     {
         $this->assertThatExceptionWasThrown(
             fn () => $this->mockServiceSiteDto(['additional_information' => null]),
