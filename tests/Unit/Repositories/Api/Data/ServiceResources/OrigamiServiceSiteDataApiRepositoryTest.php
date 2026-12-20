@@ -56,8 +56,8 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
-     * A list mixing a place answered with its custom fields, one of them without value, and a place answered by an API
-     * older than the custom fields of the places, should read both.
+     * A list mixing a place answered with a custom field without value, a place answered by an API older than the
+     * custom fields of the places, and places without custom fields answered as `[]` or `{}`, should read them all.
      */
     public function test_list_case_3(): void
     {
@@ -68,13 +68,15 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
                 'accroche' => $this->mockCustomFieldModelValueApiData(['value' => null]),
             ]]),
             $siteOfOlderApi,
+            $this->mockServiceSiteApiData(['id' => 3, 'additional_information' => []]),
+            $this->mockServiceSiteApiData(['id' => 4, 'additional_information' => (object) []]),
         ])));
 
         $sites = (new OrigamiServiceSiteDataApiRepository($restClient))->list();
 
-        $this->assertSame([1, 2], $sites->data->pluck('id')->all());
+        $this->assertSame([1, 2, 3, 4], $sites->data->pluck('id')->all());
         $this->assertNull($sites->data->first()->additionalInformation->get('accroche')->value);
-        $this->assertTrue($sites->data->last()->additionalInformation->isEmpty());
+        $this->assertSame([0, 0, 0], $sites->data->slice(1)->map(fn (ServiceSiteDto $site) => $site->additionalInformation->count())->values()->all());
     }
 
     /**
