@@ -3,6 +3,7 @@
 namespace Tests\Unit\Dtos\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Helpers\Support\Obj;
 use Tests\TestCase;
 
@@ -77,5 +78,42 @@ class ServiceSiteDtoTest extends TestCase
         $this->assertTrue($site->additionalInformation->isEmpty());
         $this->assertNull($site->additionalInformation->get('accroche'));
         $this->assertSame([], $site->toArray()['additionalInformation']);
+    }
+
+    /**
+     * A response of an API older than the custom fields of the places, without additional_information, should be read
+     * as a place without custom fields.
+     */
+    public function test_additional_information_case_3(): void
+    {
+        $apiData = $this->mockServiceSiteApiData();
+        unset($apiData['additional_information']);
+
+        $site = new ServiceSiteDto(Obj::fromArray($apiData));
+
+        $this->assertTrue($site->additionalInformation->isEmpty());
+        $this->assertNull($site->additionalInformation->get('accroche'));
+        $this->assertSame([], $site->toArray()['additionalInformation']);
+    }
+
+    /**
+     * Custom fields answered as an empty object `{}` should be read as an empty collection.
+     */
+    public function test_additional_information_case_4(): void
+    {
+        $site = $this->mockServiceSiteDto(['additional_information' => (object) []]);
+
+        $this->assertTrue($site->additionalInformation->isEmpty());
+    }
+
+    /**
+     * Custom fields answered as null are not a place without custom fields: the place should not be constructable.
+     */
+    public function test_additional_information_case_5(): void
+    {
+        $this->assertThatExceptionWasThrown(
+            fn () => $this->mockServiceSiteDto(['additional_information' => null]),
+            ServiceSiteDtoNotConstructableException::class,
+        );
     }
 }
