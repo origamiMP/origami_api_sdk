@@ -10,6 +10,8 @@ An API repository test checks both sides of the call, which are both part of the
 
 The expected JSON is written with snake_case keys and **literal values**, as sent to the API, not the SDK enums or dates (`OrigamiSellerDataApiRepositoryTest::test_create_case_1`). An unset param bag property is not sent: a case relying on it says so in its docblock.
 
+`assertLastApiRequestJsonWas()` compares loosely: `[]` and `{}` decode alike, `null` equals `''`, a string equals a number. When the case is about such a value, compare the raw body instead, `/` being escaped as `\/`: `assertSame('{"…"}', (string) $this->lastApiRequest()->getBody())` (`OrigamiProductOfferDataApiRepositoryTest::test_update_case_1`, `OrigamiServiceSiteDataApiRepositoryTest::test_create_case_3`).
+
 ## Expected coverage
 
 - At least one test per public method.

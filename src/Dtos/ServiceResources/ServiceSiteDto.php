@@ -7,9 +7,12 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Address\AddressDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ApiResponseDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ApiResponseDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceSiteDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Traits\Dtos\HasCustomFields;
 
 class ServiceSiteDto extends ApiResponseDto
 {
+    use HasCustomFields;
+
     public int $id;
 
     public string $name;
@@ -39,6 +42,14 @@ class ServiceSiteDto extends ApiResponseDto
     /** @var Collection<int, ServiceSitePlanningDto> */
     public Collection $plannings;
 
+    public function __construct(object $apiResponse)
+    {
+        // an API older than the custom fields of the places does not send them: read as a place without any
+        $this->additionalInformation = collect();
+
+        parent::__construct($apiResponse);
+    }
+
     protected function getDefaultDataStructureToProperties(): array
     {
         return [
@@ -54,6 +65,7 @@ class ServiceSiteDto extends ApiResponseDto
             'seller_ids'        => 'sellerIds',
             'resources'         => fn (array $resources) => $this->initResources($resources),
             'plannings'         => fn (array $plannings) => $this->initPlannings($plannings),
+            ...$this->getCustomFieldsAsDataStructureToProperties(),
         ];
     }
 
@@ -62,6 +74,8 @@ class ServiceSiteDto extends ApiResponseDto
         return [
             // an API older than the step of the slots does not send it
             'slot_step_minutes',
+            // an API older than the custom fields of the places does not send them
+            'additional_information',
         ];
     }
 

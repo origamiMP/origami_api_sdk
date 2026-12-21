@@ -56,6 +56,33 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * A list mixing a place answered with a custom field without value, a place answered by an API older than the
+     * custom fields of the places, and places without custom fields answered as `[]` or `{}`, should read them all.
+     */
+    public function test_list_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 2]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse($this->mockApiPaginatedListData([
+            $this->mockServiceSiteApiData(['id' => 1, 'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => null]),
+            ]]),
+            $siteOfOlderApi,
+            $this->mockServiceSiteApiData(['id' => 3, 'additional_information' => []]),
+            $this->mockServiceSiteApiData(['id' => 4, 'additional_information' => (object) []]),
+        ])));
+
+        $sites = (new OrigamiServiceSiteDataApiRepository($restClient))->list();
+
+        $this->assertLastApiRequestWas('GET', 'modules/service_resources/sites');
+        $this->assertLastApiRequestHadNoBody();
+        $this->assertSame([1, 2, 3, 4], $sites->data->pluck('id')->all());
+        $this->assertSame(['accroche'], $sites->data->first()->additionalInformation->keys()->all());
+        $this->assertNull($sites->data->first()->additionalInformation->get('accroche')->value);
+        $this->assertSame([0, 0, 0], $sites->data->slice(1)->map(fn (ServiceSiteDto $site) => $site->additionalInformation->count())->values()->all());
+    }
+
+    /**
      * `GET modules/service_resources/sites/{id}` should read the place with its address, opening hours, providers,
      * resources and attached plannings.
      */
@@ -87,6 +114,23 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $site = (new OrigamiServiceSiteDataApiRepository($restClient))->get(42);
 
         $this->assertNull($site->address);
+    }
+
+    /**
+     * A place answered by an API older than the custom fields of the places should be read without custom fields.
+     */
+    public function test_get_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi]));
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->get(42);
+
+        $this->assertLastApiRequestWas('GET', 'modules/service_resources/sites/42');
+        $this->assertLastApiRequestHadNoBody();
+        $this->assertSame(42, $site->id);
+        $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
     /**
@@ -125,6 +169,56 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * `POST modules/service_resources/sites` should send custom fields when set on the param bag.
+     */
+    public function test_create_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceSiteApiData([
+            'id'                     => 42,
+            'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
+            ],
+        ])], 201));
+        $paramBag = new CreateServiceSiteRequestParamBag;
+        $paramBag->name = 'Marais';
+        $paramBag->timezone = 'Europe/Paris';
+        $paramBag->additionalInformation = ['accroche' => 'Au coin du Pont Neuf'];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites');
+        $this->assertLastApiRequestJsonWas([
+            'name'                   => 'Marais',
+            'timezone'               => 'Europe/Paris',
+            'additional_information' => ['accroche' => 'Au coin du Pont Neuf'],
+        ]);
+        $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+    }
+
+    /**
+     * `POST modules/service_resources/sites` should send custom fields explicitly emptied, and read a place answered by
+     * an API older than the custom fields of the places, with a single request.
+     */
+    public function test_create_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi], 201));
+        $paramBag = new CreateServiceSiteRequestParamBag;
+        $paramBag->name = 'Marais';
+        $paramBag->timezone = 'Europe/Paris';
+        $paramBag->additionalInformation = [];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->create($paramBag);
+
+        $this->assertCount(1, $this->apiRequestHistory);
+        $this->assertLastApiRequestWas('POST', 'modules/service_resources/sites');
+        // the raw body, assertLastApiRequestJsonWas() reading [] and {} alike
+        $this->assertSame('{"name":"Marais","timezone":"Europe\/Paris","additional_information":[]}', (string) $this->lastApiRequest()->getBody());
+        $this->assertTrue($site->additionalInformation->isEmpty());
+    }
+
+    /**
      * `PATCH modules/service_resources/sites/{id}` should send the providers of the place, and a step of its slots set to
      * null, and read it back.
      */
@@ -140,6 +234,49 @@ class OrigamiServiceSiteDataApiRepositoryTest extends TestCase
         $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
         $this->assertLastApiRequestJsonWas(['seller_ids' => [8, 9], 'slot_step_minutes' => null]);
         $this->assertSame([8, 9], $site->sellerIds);
+    }
+
+    /**
+     * `PATCH modules/service_resources/sites/{id}` should send custom fields when set on the param bag and read them
+     * back.
+     */
+    public function test_update_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $this->mockServiceSiteApiData([
+            'id'                     => 42,
+            'additional_information' => [
+                'accroche' => $this->mockCustomFieldModelValueApiData(['value' => 'Au coin du Pont Neuf']),
+            ],
+        ])]));
+        $paramBag = new UpdateServiceSiteRequestParamBag;
+        $paramBag->additionalInformation = ['accroche' => 'Au coin du Pont Neuf'];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
+        $this->assertLastApiRequestJsonWas(['additional_information' => ['accroche' => 'Au coin du Pont Neuf']]);
+        $this->assertSame('Au coin du Pont Neuf', $site->additionalInformation->get('accroche')->value);
+    }
+
+    /**
+     * `PATCH modules/service_resources/sites/{id}` should send a custom field set to null, and read a place answered by
+     * an API older than the custom fields of the places, with a single request.
+     */
+    public function test_update_case_3(): void
+    {
+        $siteOfOlderApi = $this->mockServiceSiteApiData(['id' => 42]);
+        unset($siteOfOlderApi['additional_information']);
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse(['data' => $siteOfOlderApi]));
+        $paramBag = new UpdateServiceSiteRequestParamBag;
+        $paramBag->additionalInformation = ['accroche' => null];
+
+        $site = (new OrigamiServiceSiteDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertCount(1, $this->apiRequestHistory);
+        $this->assertLastApiRequestWas('PATCH', 'modules/service_resources/sites/42');
+        // the raw body, assertLastApiRequestJsonWas() comparing loosely null with an empty string
+        $this->assertSame('{"additional_information":{"accroche":null}}', (string) $this->lastApiRequest()->getBody());
+        $this->assertTrue($site->additionalInformation->isEmpty());
     }
 
     public function test_delete_case_1(): void

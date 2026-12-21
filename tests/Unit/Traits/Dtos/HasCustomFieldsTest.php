@@ -102,6 +102,16 @@ class HasCustomFieldsTest extends TestCase
         $this->assertInstanceOf(CustomFieldModelValueDtoNotConstructableException::class, $exception->getPrevious());
     }
 
+    /**
+     * An `additional_information` answered as an empty object `{}` should be read as an empty collection.
+     */
+    public function test_additional_information_case_6(): void
+    {
+        $dto = $this->makeFixture(['id' => 1, 'additional_information' => (object) []]);
+
+        $this->assertTrue($dto->additionalInformation->isEmpty());
+    }
+
     private function makeFixture(array $apiData): CustomFieldsDtoFixture
     {
         return new CustomFieldsDtoFixture(Obj::fromArray($apiData));

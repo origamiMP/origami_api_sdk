@@ -5,7 +5,6 @@ namespace Tests\Unit\Repositories\Client;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
-use OrigamiMp\OrigamiApiSdk\Enums\Error\OrigamiApiErrorCodeEnum;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiBadRequestException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiConflictException;
@@ -119,13 +118,14 @@ class OrigamiRestClientTest extends TestCase
     }
 
     /**
-     * A known Origami error code should take precedence over the http status to choose the exception.
+     * A known Origami error code should take precedence over the http status to choose the exception. The code is the
+     * literal sent by the API, so that a wrong value in the enum makes the case fail.
      */
     public function test_request_error_case_2(): void
     {
         $restClient = $this->mockGuestRestClientReturning($this->mockApiErrorsResponse(
             400,
-            $this->mockApiErrorData(400, 'Unauthorized.', OrigamiApiErrorCodeEnum::UNAUTHORIZED->value),
+            $this->mockApiErrorData(400, 'Unauthorized.', '030101'),
         ));
 
         $this->assertThatExceptionWasThrown(fn () => $restClient->get('some_resource'), OrigamiApiUnauthorizedException::class);
