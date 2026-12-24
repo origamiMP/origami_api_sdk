@@ -107,4 +107,14 @@ class ServiceBookingDtoTest extends TestCase
         $this->assertNull($booking->productOfferId);
         $this->assertSame(43, $booking->sellerId);
     }
+
+    /**
+     * A booking imported from another tool has no planning: it should still be read.
+     */
+    public function test_agreed_case_3(): void
+    {
+        $booking = $this->mockServiceBookingDto(['service_planning_id' => null]);
+
+        $this->assertNull($booking->servicePlanningId);
+    }
 }
