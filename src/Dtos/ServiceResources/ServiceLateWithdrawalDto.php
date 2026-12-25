@@ -18,7 +18,7 @@ class ServiceLateWithdrawalDto extends ApiResponseDto
 
     public ?int $serviceSiteId;
 
-    public int $servicePlanningId;
+    public ?int $servicePlanningId;
 
     public ?int $serviceResourceId;
 

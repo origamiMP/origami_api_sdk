@@ -27,7 +27,7 @@ class ServiceBookingDto extends ApiResponseDto
     /** Null when the offer is gone. */
     public ?int $productOfferId;
 
-    public int $servicePlanningId;
+    public ?int $servicePlanningId;
 
     public int $sellerId;
 
