@@ -5,6 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceUpdateDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -22,6 +23,7 @@ class OrigamiServiceResourceDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceResourceListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceResourceRequestParamBag $paramBag = null): ServiceResourceListDto
     {
@@ -36,6 +38,7 @@ class OrigamiServiceResourceDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceResourceDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateServiceResourceRequestParamBag $paramBag): ServiceResourceDto
     {
@@ -49,6 +52,7 @@ class OrigamiServiceResourceDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceResourceUpdateDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServiceResourceRequestParamBag $paramBag): ServiceResourceUpdateDto
     {
@@ -61,6 +65,7 @@ class OrigamiServiceResourceDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $id): void
     {

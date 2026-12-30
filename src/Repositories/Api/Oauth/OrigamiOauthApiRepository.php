@@ -3,7 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Oauth;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Oauth\OauthTokenDto;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnauthorizedException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Oauth\OauthTokenDtoNotConstructableException;
@@ -22,7 +22,7 @@ class OrigamiOauthApiRepository extends RestApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws OauthTokenDtoNotConstructableException
-     * @throws OrigamiApiUnauthorizedException
+     * @throws OrigamiApiClientErrorException
      */
     public function getOauthToken(GetOauthTokenRequestParamBag $paramBag): OauthTokenDto
     {

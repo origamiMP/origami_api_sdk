@@ -7,7 +7,6 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Form\FormListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Form\FormPrefillSourcesDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Form\FormTypesDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiMultipleException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -28,6 +27,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws FormListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListFormRequestParamBag $paramBag = null): FormListDto
     {
@@ -44,6 +44,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws FormDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function get(int $id, ?GetFormRequestParamBag $paramBag = null): FormDto
     {
@@ -58,6 +59,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws FormDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateFormRequestParamBag $paramBag): FormDto
     {
@@ -73,7 +75,6 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiClientErrorException
-     * @throws OrigamiApiMultipleException
      */
     public function update(int $id, UpdateFormRequestParamBag $paramBag): void
     {
@@ -95,6 +96,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws FormDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function duplicate(int $id, ?DuplicateFormRequestParamBag $paramBag = null): FormDto
     {
@@ -109,6 +111,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws FormTypesDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getTypes(): FormTypesDto
     {
@@ -123,6 +126,7 @@ class OrigamiFormDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws FormPrefillSourcesDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getPrefillSources(): FormPrefillSourcesDto
     {

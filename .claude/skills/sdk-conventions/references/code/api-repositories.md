@@ -79,7 +79,9 @@ A request whose answer is only its HTTP status, with no DTO to read, returns it 
   2. `OrigamiApiUnknownException` (unreadable response, unknown API error);
   3. `OrigamiApiResponseWithoutDataException`, when the method reads the `data` key;
   4. the « NotConstructable » exception of the returned DTO, when the method returns one;
-  5. the specific API exceptions known for the endpoint (`OrigamiApiClientErrorException`, `OrigamiApiMultipleException` on `OrigamiFormDataApiRepository::update()`).
+  5. `OrigamiApiClientErrorException` (the API refuses the request: any 4xx with a single error).
+- Never a subclass of `OrigamiApiClientErrorException` (`OrigamiApiForbiddenException`, `OrigamiApiBadRequestException`…): it is already covered by its parent.
+- Never `OrigamiApiMultipleException`: any endpoint validating its request can throw it, when several errors come at once, but this stays rare.
 
 ```php
 /**
@@ -87,6 +89,7 @@ A request whose answer is only its HTTP status, with no DTO to read, returns it 
  * @throws OrigamiApiUnknownException
  * @throws OrigamiApiResponseWithoutDataException
  * @throws SellerDtoNotConstructableException
+ * @throws OrigamiApiClientErrorException
  */
 public function get(int $id, ?GetSellerRequestParamBag $paramBag = null): SellerDto
 {

@@ -7,10 +7,8 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Module\AvailablePaymentMethodListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleListDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiForbiddenException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnprocessableEntityException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailableModuleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\AvailablePaymentMethodListDtoNotConstructableException;
@@ -29,6 +27,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ModuleListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListModuleRequestParamBag $paramBag = null): ModuleListDto
     {
@@ -43,6 +42,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ModuleDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function get(int $id, ?GetModuleRequestParamBag $paramBag = null): ModuleDto
     {
@@ -59,8 +59,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ModuleDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiUnprocessableEntityException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateModuleRequestParamBag $paramBag): ModuleDto
     {
@@ -76,6 +75,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateModuleRequestParamBag $paramBag): void
     {
@@ -87,7 +87,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
-     * @throws OrigamiApiForbiddenException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $id): void
     {
@@ -101,7 +101,7 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws AvailableModuleListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
+     * @throws OrigamiApiClientErrorException
      */
     public function getAvailable(?GetAvailableModuleRequestParamBag $paramBag = null): AvailableModuleListDto
     {
@@ -118,7 +118,6 @@ class OrigamiModuleDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws AvailablePaymentMethodListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
      * @throws OrigamiApiClientErrorException
      */
     public function getAvailablePaymentMethods(int $id): AvailablePaymentMethodListDto

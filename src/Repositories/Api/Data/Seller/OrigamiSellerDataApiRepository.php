@@ -5,6 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Seller;
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\SellerDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\SellerLegalTypeListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\SellerListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -22,6 +23,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws SellerListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListSellerRequestParamBag $paramBag = null): SellerListDto
     {
@@ -36,6 +38,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws SellerDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function get(int $id, ?GetSellerRequestParamBag $paramBag = null): SellerDto
     {
@@ -50,6 +53,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws SellerDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateSellerRequestParamBag $paramBag): SellerDto
     {
@@ -63,6 +67,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws SellerLegalTypeListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getLegalTypes(): SellerLegalTypeListDto
     {
@@ -75,6 +80,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function activate(int $id): void
     {
@@ -84,6 +90,7 @@ class OrigamiSellerDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function deactivate(int $id): void
     {

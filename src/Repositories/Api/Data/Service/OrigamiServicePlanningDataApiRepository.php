@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Service;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServicePlanningListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Service\ServicePlanningListDtoNotConstructableException;
@@ -16,6 +17,7 @@ class OrigamiServicePlanningDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServicePlanningListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServicePlanningRequestParamBag $paramBag = null): ServicePlanningListDto
     {
@@ -30,6 +32,7 @@ class OrigamiServicePlanningDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServicePlanningRequestParamBag $paramBag): void
     {

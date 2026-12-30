@@ -3,9 +3,8 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Module;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\ModuleLogListDto;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiForbiddenException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnprocessableEntityException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\ModuleLogListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\ListModuleLogRequestParamBag;
@@ -22,8 +21,7 @@ class OrigamiModuleLogDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ModuleLogListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiUnprocessableEntityException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(int $moduleId, ?ListModuleLogRequestParamBag $paramBag = null): ModuleLogListDto
     {

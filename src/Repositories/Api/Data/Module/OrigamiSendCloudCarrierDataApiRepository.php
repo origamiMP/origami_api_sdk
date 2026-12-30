@@ -3,8 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Module;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\SendCloud\SendCloudCarrierListDto;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiBadRequestException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiForbiddenException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\SendCloud\SendCloudCarrierListDtoNotConstructableException;
@@ -24,7 +23,7 @@ class OrigamiSendCloudCarrierDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws SendCloudCarrierListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(): SendCloudCarrierListDto
     {
@@ -40,8 +39,7 @@ class OrigamiSendCloudCarrierDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateSendCloudCarrierRequestParamBag $paramBag): void
     {
@@ -53,8 +51,7 @@ class OrigamiSendCloudCarrierDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(DeleteSendCloudCarrierRequestParamBag $paramBag): void
     {

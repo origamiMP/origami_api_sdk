@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Seller;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\DocumentTypeListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Seller\SellerDocumentDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -19,6 +20,7 @@ class OrigamiSellerDocumentDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws SellerDocumentDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateSellerDocumentRequestParamBag $paramBag): SellerDocumentDto
     {
@@ -32,6 +34,7 @@ class OrigamiSellerDocumentDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws DocumentTypeListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getRequiredDocuments(int $sellerId): DocumentTypeListDto
     {

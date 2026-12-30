@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Payment;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Payment\TerminalStatusDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -18,6 +19,7 @@ class OrigamiTerminalPaymentDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws TerminalStatusDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getStatus(int $orderId, ?int $orderSellerId = null): TerminalStatusDto
     {
@@ -30,6 +32,7 @@ class OrigamiTerminalPaymentDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
+     * @throws OrigamiApiClientErrorException
      */
     public function collect(int $orderId, ?int $orderSellerId, CollectTerminalPaymentRequestParamBag $paramBag): int
     {
@@ -42,6 +45,7 @@ class OrigamiTerminalPaymentDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
+     * @throws OrigamiApiClientErrorException
      */
     public function cancel(int $paymentId, CancelTerminalPaymentRequestParamBag $paramBag): string
     {

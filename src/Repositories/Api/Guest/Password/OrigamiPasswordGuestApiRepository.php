@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Guest\Password;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\ResetPasswordDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Password\SendResetPasswordEmailDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Password\ResetPasswordDtoNotConstructableException;
@@ -18,6 +19,7 @@ class OrigamiPasswordGuestApiRepository extends OrigamiGuestApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws SendResetPasswordEmailDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function sendResetPasswordEmail(SendResetPasswordEmailRequestParamBag $paramBag): SendResetPasswordEmailDto
     {
@@ -31,6 +33,7 @@ class OrigamiPasswordGuestApiRepository extends OrigamiGuestApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ResetPasswordDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function resetPassword(ResetPasswordRequestParamBag $paramBag): ResetPasswordDto
     {

@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Workflow;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateListDtoNotConstructableException;
@@ -19,6 +20,7 @@ class OrigamiStateDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws StateListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListStateRequestParamBag $paramBag = null): StateListDto
     {

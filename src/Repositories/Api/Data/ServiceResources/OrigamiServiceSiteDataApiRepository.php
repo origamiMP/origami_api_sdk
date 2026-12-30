@@ -8,6 +8,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardLazyListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteBoardListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceSiteListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -30,6 +31,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceSiteListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceSiteRequestParamBag $paramBag = null): ServiceSiteListDto
     {
@@ -44,6 +46,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceSiteDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function get(int $id): ServiceSiteDto
     {
@@ -58,6 +61,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceSiteDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateServiceSiteRequestParamBag $paramBag): ServiceSiteDto
     {
@@ -74,6 +78,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceSiteDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServiceSiteRequestParamBag $paramBag): ServiceSiteDto
     {
@@ -86,6 +91,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $id): void
     {
@@ -97,6 +103,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceSiteBoardDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getBoard(int $id, ?GetServiceSiteBoardRequestParamBag $paramBag = null): ServiceSiteBoardDto
     {
@@ -112,6 +119,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceSiteBoardListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getBoards(GetServiceSiteBoardsRequestParamBag $paramBag): ServiceSiteBoardListDto
     {
@@ -124,6 +132,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function attachSeller(int $siteId, int $sellerId): void
     {
@@ -133,6 +142,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function detachSeller(int $siteId, int $sellerId): void
     {
@@ -146,6 +156,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceSiteBoardLazyDtoNotConstructableException A slot sent wrongly throws when it is read, see `ServiceSiteBoardLazyDto::$slots`.
+     * @throws OrigamiApiClientErrorException
      */
     public function getLazyBoard(int $id, ?GetServiceSiteBoardRequestParamBag $paramBag = null): ServiceSiteBoardLazyDto
     {
@@ -161,6 +172,7 @@ class OrigamiServiceSiteDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceSiteBoardLazyListDtoNotConstructableException A board sent wrongly throws `ServiceSiteBoardLazyDtoNotConstructableException` when it is read.
+     * @throws OrigamiApiClientErrorException
      */
     public function getLazyBoards(GetServiceSiteBoardsRequestParamBag $paramBag): ServiceSiteBoardLazyListDto
     {

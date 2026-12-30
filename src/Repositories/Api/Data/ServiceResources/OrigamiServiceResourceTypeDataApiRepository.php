@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceTypeDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceResourceTypeListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -20,6 +21,7 @@ class OrigamiServiceResourceTypeDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceResourceTypeListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceResourceTypeRequestParamBag $paramBag = null): ServiceResourceTypeListDto
     {
@@ -34,6 +36,7 @@ class OrigamiServiceResourceTypeDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceResourceTypeDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateServiceResourceTypeRequestParamBag $paramBag): ServiceResourceTypeDto
     {
@@ -48,6 +51,7 @@ class OrigamiServiceResourceTypeDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceResourceTypeDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServiceResourceTypeRequestParamBag $paramBag): ServiceResourceTypeDto
     {
@@ -60,6 +64,7 @@ class OrigamiServiceResourceTypeDataApiRepository extends OrigamiDataApiReposito
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $id): void
     {

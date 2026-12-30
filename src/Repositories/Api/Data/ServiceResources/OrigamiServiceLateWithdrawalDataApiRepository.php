@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceLateWithdrawalListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceLateWithdrawalSummaryDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\ServiceResources\ServiceLateWithdrawalListDtoNotConstructableException;
@@ -18,6 +19,7 @@ class OrigamiServiceLateWithdrawalDataApiRepository extends OrigamiDataApiReposi
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceLateWithdrawalListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceLateWithdrawalRequestParamBag $paramBag = null): ServiceLateWithdrawalListDto
     {
@@ -31,6 +33,7 @@ class OrigamiServiceLateWithdrawalDataApiRepository extends OrigamiDataApiReposi
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceLateWithdrawalSummaryDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getSummary(?GetServiceLateWithdrawalSummaryRequestParamBag $paramBag = null): ServiceLateWithdrawalSummaryDto
     {

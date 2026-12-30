@@ -10,6 +10,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationLis
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationSendDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -35,6 +36,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws UserGroupInvitationListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListUserGroupInvitationRequestParamBag $paramBag = null): UserGroupInvitationListDto
     {
@@ -50,6 +52,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws UserGroupInvitationSendDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function send(SendUserGroupInvitationRequestParamBag $paramBag): UserGroupInvitationSendDto
     {
@@ -65,6 +68,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws UserGroupInvitationCancelDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function cancel(int $id): UserGroupInvitationCancelDto
     {
@@ -81,6 +85,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws UserGroupInvitationDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function resend(int $id, ?ResendUserGroupInvitationRequestParamBag $paramBag = null): UserGroupInvitationDto
     {
@@ -96,6 +101,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws UserGroupInvitationValidateDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function validate(ValidateUserGroupInvitationRequestParamBag $paramBag): UserGroupInvitationValidateDto
     {
@@ -112,6 +118,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws UserGroupInvitationStatsDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getStats(): UserGroupInvitationStatsDto
     {
@@ -127,6 +134,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws UserGroupInvitationHistoryDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getHistory(GetUserGroupInvitationHistoryRequestParamBag $paramBag): UserGroupInvitationHistoryDto
     {
@@ -143,6 +151,7 @@ class OrigamiUserGroupInvitationDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws UserGroupInvitationCheckPendingDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function checkPending(CheckPendingUserGroupInvitationRequestParamBag $paramBag): UserGroupInvitationCheckPendingDto
     {

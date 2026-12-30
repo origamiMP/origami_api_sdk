@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Guest\Country;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Country\CountryListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Country\CountryListDtoNotConstructableException;
@@ -15,6 +16,7 @@ class OrigamiCountryGuestApiRepository extends OrigamiGuestApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws CountryListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListCountryRequestParamBag $paramBag = null): CountryListDto
     {

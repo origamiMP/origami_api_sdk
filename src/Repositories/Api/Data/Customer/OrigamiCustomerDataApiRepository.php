@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Customer;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -19,6 +20,7 @@ class OrigamiCustomerDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws CustomerListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListCustomerRequestParamBag $paramBag = null): CustomerListDto
     {
@@ -33,6 +35,7 @@ class OrigamiCustomerDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws CustomerDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateCustomerRequestParamBag $paramBag): CustomerDto
     {
