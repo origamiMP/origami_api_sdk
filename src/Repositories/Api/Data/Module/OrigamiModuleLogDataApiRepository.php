@@ -15,7 +15,9 @@ class OrigamiModuleLogDataApiRepository extends OrigamiDataApiRepository
 {
     /**
      * The logs of a module, the most recent first. Reserved to operators. The date filters include both bounds: a log
-     * created at the very moment of `createdAfter` or `createdBefore` is listed.
+     * created at the very moment of `createdAfter` or `createdBefore` is listed. `beforeId` only lists the logs older
+     * than the given one: with the id of the last log listed, and always the first page, it gives the next logs without
+     * the shift that a log created meanwhile causes to the pages.
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException

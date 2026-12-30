@@ -81,4 +81,27 @@ class OrigamiModuleLogDataApiRepositoryTest extends TestCase
         $this->assertInstanceOf(ModuleLogListDto::class, $moduleLogs);
         $this->assertTrue($moduleLogs->data->isEmpty());
     }
+
+    /**
+     * `GET modules/{id}/logs` should send the id of the log before which the logs are asked, with the other filters.
+     */
+    public function test_list_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->jsonResponse($this->mockApiPaginatedListData([
+            $this->mockModuleLogApiData(['id' => 20]),
+        ])));
+        $paramBag = new ListModuleLogRequestParamBag;
+        $paramBag->setFilters(['type' => ModuleLogDtoTypeEnum::ERROR->value, 'beforeId' => 21]);
+        $paramBag->setPerPage(10);
+
+        $moduleLogs = (new OrigamiModuleLogDataApiRepository($restClient))->list(42, $paramBag);
+
+        $this->assertLastApiRequestWas('GET', 'modules/42/logs');
+        $this->assertLastApiRequestQueryWas([
+            'filter'        => ['type' => 'ERROR', 'beforeId' => '21'],
+            'page'          => '1',
+            'item_per_page' => '10',
+        ]);
+        $this->assertSame([20], $moduleLogs->data->pluck('id')->all());
+    }
 }
