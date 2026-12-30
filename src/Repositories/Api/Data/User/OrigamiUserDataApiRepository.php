@@ -3,8 +3,11 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\User;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiBadRequestException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiForbiddenException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnprocessableEntityException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\User\GetCurrentUserRequestParamBag;
@@ -16,6 +19,9 @@ class OrigamiUserDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiForbiddenException
+     * @throws OrigamiApiUnprocessableEntityException
      */
     public function update(int $id, UpdateUserRequestParamBag $paramBag): void
     {
