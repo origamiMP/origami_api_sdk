@@ -61,7 +61,7 @@ A list the API sorts declares a public `array $order` property, typed `array{nam
 
 ## No validation rules
 
-A param bag declares no validation rules: the API validates what it receives, and answers an invalid request with a 422 that the SDK throws as `OrigamiApiUnprocessableEntityException` (see `exceptions.md`).
+A param bag declares no validation rules: the API validates what it receives, and answers an invalid request with a 400 that the SDK throws as `OrigamiApiBadRequestException` (see `exceptions.md`).
 
 ## Keys sent to the API
 

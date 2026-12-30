@@ -5,6 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePresenceCreateSeriesDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePresenceDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePresenceListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -23,6 +24,7 @@ class OrigamiServicePresenceDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServicePresenceListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServicePresenceRequestParamBag $paramBag = null): ServicePresenceListDto
     {
@@ -37,6 +39,7 @@ class OrigamiServicePresenceDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServicePresenceDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateServicePresenceRequestParamBag $paramBag): ServicePresenceDto
     {
@@ -51,6 +54,7 @@ class OrigamiServicePresenceDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServicePresenceDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServicePresenceRequestParamBag $paramBag): ServicePresenceDto
     {
@@ -63,6 +67,7 @@ class OrigamiServicePresenceDataApiRepository extends OrigamiDataApiRepository
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $id): void
     {
@@ -76,6 +81,7 @@ class OrigamiServicePresenceDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServicePresenceCreateSeriesDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function createSeries(CreateServicePresenceSeriesRequestParamBag $paramBag): ServicePresenceCreateSeriesDto
     {

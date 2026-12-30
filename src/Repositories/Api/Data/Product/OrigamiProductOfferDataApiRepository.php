@@ -2,6 +2,7 @@
 
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Product;
 
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Product\UpdateProductOfferRequestParamBag;
@@ -14,6 +15,7 @@ class OrigamiProductOfferDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateProductOfferRequestParamBag $paramBag): void
     {

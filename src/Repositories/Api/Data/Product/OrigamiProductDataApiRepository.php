@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Product;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Product\ProductListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Product\ProductListDtoNotConstructableException;
@@ -15,6 +16,7 @@ class OrigamiProductDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ProductListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListProductRequestParamBag $paramBag = null): ProductListDto
     {

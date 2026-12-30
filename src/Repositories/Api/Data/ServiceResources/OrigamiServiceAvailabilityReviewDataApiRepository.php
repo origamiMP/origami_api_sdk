@@ -6,6 +6,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceAvailabilityReviewAppro
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceAvailabilityReviewDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceAvailabilityReviewListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServiceAvailabilityReviewRejectSeriesDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -24,6 +25,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepository extends OrigamiDataApiRe
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceAvailabilityReviewListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceAvailabilityReviewRequestParamBag $paramBag = null): ServiceAvailabilityReviewListDto
     {
@@ -38,6 +40,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepository extends OrigamiDataApiRe
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceAvailabilityReviewDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function approve(int $id): ServiceAvailabilityReviewDto
     {
@@ -52,6 +55,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepository extends OrigamiDataApiRe
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceAvailabilityReviewDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function reject(int $id, RejectServiceAvailabilityReviewRequestParamBag $paramBag): ServiceAvailabilityReviewDto
     {
@@ -68,6 +72,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepository extends OrigamiDataApiRe
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceAvailabilityReviewApproveSeriesDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function approveSeries(string $seriesId): ServiceAvailabilityReviewApproveSeriesDto
     {
@@ -83,6 +88,7 @@ class OrigamiServiceAvailabilityReviewDataApiRepository extends OrigamiDataApiRe
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceAvailabilityReviewRejectSeriesDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function rejectSeries(string $seriesId, RejectSeriesServiceAvailabilityReviewRequestParamBag $paramBag): ServiceAvailabilityReviewRejectSeriesDto
     {

@@ -4,6 +4,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\CustomField;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\CustomField\CustomFieldListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\CustomField\CustomFieldValueListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\CustomField\CustomFieldListDtoNotConstructableException;
@@ -18,6 +19,7 @@ class OrigamiCustomFieldDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws CustomFieldListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListCustomFieldRequestParamBag $paramBag = null): CustomFieldListDto
     {
@@ -33,6 +35,7 @@ class OrigamiCustomFieldDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws CustomFieldValueListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getValues(int $id, ?ListCustomFieldValueRequestParamBag $paramBag = null): CustomFieldValueListDto
     {

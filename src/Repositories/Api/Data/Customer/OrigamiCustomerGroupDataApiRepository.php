@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Customer;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Customer\CustomerGroupListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Customer\CustomerGroupListDtoNotConstructableException;
@@ -17,6 +18,7 @@ class OrigamiCustomerGroupDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws CustomerGroupListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListCustomerGroupRequestParamBag $paramBag = null): CustomerGroupListDto
     {

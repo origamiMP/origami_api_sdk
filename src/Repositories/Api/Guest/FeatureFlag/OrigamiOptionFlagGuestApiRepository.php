@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Guest\FeatureFlag;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\FeatureFlag\FeatureFlagListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\FeatureFlag\FeatureFlagListDtoNotConstructableException;
@@ -16,6 +17,7 @@ class OrigamiOptionFlagGuestApiRepository extends OrigamiGuestApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws FeatureFlagListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(): FeatureFlagListDto
     {

@@ -5,9 +5,8 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Module;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopOrderStateListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopShippingZoneListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\Prestashop\PrestashopTaxListDto;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiForbiddenException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnprocessableEntityException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopOrderStateListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\Prestashop\PrestashopShippingZoneListDtoNotConstructableException;
@@ -30,8 +29,7 @@ class OrigamiPrestashopDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws PrestashopOrderStateListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiUnprocessableEntityException
+     * @throws OrigamiApiClientErrorException
      */
     public function getOrderStates(GetPrestashopOrderStatesRequestParamBag $paramBag): PrestashopOrderStateListDto
     {
@@ -47,8 +45,7 @@ class OrigamiPrestashopDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws PrestashopShippingZoneListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiUnprocessableEntityException
+     * @throws OrigamiApiClientErrorException
      */
     public function getShippingZones(GetPrestashopShippingZonesRequestParamBag $paramBag): PrestashopShippingZoneListDto
     {
@@ -65,8 +62,7 @@ class OrigamiPrestashopDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws PrestashopTaxListDtoNotConstructableException
-     * @throws OrigamiApiForbiddenException
-     * @throws OrigamiApiUnprocessableEntityException
+     * @throws OrigamiApiClientErrorException
      */
     public function getTaxes(GetPrestashopTaxesRequestParamBag $paramBag): PrestashopTaxListDto
     {

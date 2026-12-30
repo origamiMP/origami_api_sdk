@@ -4,7 +4,6 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Module;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\Module\PaymentMethodRuleListDto;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiMultipleException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Module\PaymentMethodRuleListDtoNotConstructableException;
@@ -37,7 +36,6 @@ class OrigamiPaymentMethodRuleDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws PaymentMethodRuleListDtoNotConstructableException
      * @throws OrigamiApiClientErrorException
-     * @throws OrigamiApiMultipleException
      */
     public function sync(int $moduleId, SyncPaymentMethodRuleRequestParamBag $paramBag): PaymentMethodRuleListDto
     {

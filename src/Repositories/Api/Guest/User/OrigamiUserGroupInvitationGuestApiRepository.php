@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Guest\User;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -19,6 +20,7 @@ class OrigamiUserGroupInvitationGuestApiRepository extends OrigamiGuestApiReposi
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws UserGroupInvitationDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function accept(AcceptUserGroupInvitationRequestParamBag $paramBag): UserGroupInvitationDto
     {

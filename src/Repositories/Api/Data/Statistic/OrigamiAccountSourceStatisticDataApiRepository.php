@@ -5,7 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Statistic;
 use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceEngagementListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceSummaryDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Statistic\AccountSourceTimeseriesDto;
-use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiBadRequestException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Statistic\AccountSourceEngagementListDtoNotConstructableException;
@@ -26,7 +26,7 @@ class OrigamiAccountSourceStatisticDataApiRepository extends OrigamiDataApiRepos
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws AccountSourceSummaryDtoNotConstructableException
-     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiClientErrorException
      */
     public function getSummary(?GetAccountSourceSummaryRequestParamBag $paramBag = null): AccountSourceSummaryDto
     {
@@ -40,7 +40,7 @@ class OrigamiAccountSourceStatisticDataApiRepository extends OrigamiDataApiRepos
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws AccountSourceTimeseriesDtoNotConstructableException
-     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiClientErrorException
      */
     public function getTimeseries(?GetAccountSourceTimeseriesRequestParamBag $paramBag = null): AccountSourceTimeseriesDto
     {
@@ -56,7 +56,7 @@ class OrigamiAccountSourceStatisticDataApiRepository extends OrigamiDataApiRepos
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws AccountSourceEngagementListDtoNotConstructableException
-     * @throws OrigamiApiBadRequestException
+     * @throws OrigamiApiClientErrorException
      */
     public function getEngagement(?GetAccountSourceEngagementRequestParamBag $paramBag = null): AccountSourceEngagementListDto
     {

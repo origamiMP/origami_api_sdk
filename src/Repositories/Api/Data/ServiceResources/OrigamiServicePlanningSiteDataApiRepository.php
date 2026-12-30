@@ -3,6 +3,7 @@
 namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\ServiceResources;
 
 use OrigamiMp\OrigamiApiSdk\Dtos\ServiceResources\ServicePlanningSiteDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -20,6 +21,7 @@ class OrigamiServicePlanningSiteDataApiRepository extends OrigamiDataApiReposito
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServicePlanningSiteDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $servicePlanningId, UpdateServicePlanningSiteRequestParamBag $paramBag): ServicePlanningSiteDto
     {
@@ -34,6 +36,7 @@ class OrigamiServicePlanningSiteDataApiRepository extends OrigamiDataApiReposito
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function delete(int $servicePlanningId): void
     {
@@ -43,6 +46,7 @@ class OrigamiServicePlanningSiteDataApiRepository extends OrigamiDataApiReposito
     /**
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function attachMany(AttachServicePlanningsRequestParamBag $paramBag): void
     {

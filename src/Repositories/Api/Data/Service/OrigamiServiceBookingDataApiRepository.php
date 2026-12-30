@@ -5,6 +5,7 @@ namespace OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Service;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceBookingListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Service\ServiceSlotOptionsListDto;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiClientErrorException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiResponseWithoutDataException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Api\OrigamiApiUnknownException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Client\HttpClientException;
@@ -27,6 +28,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceBookingListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function list(?ListServiceBookingRequestParamBag $paramBag = null): ServiceBookingListDto
     {
@@ -41,6 +43,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceBookingDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function get(int $id, ?GetServiceBookingRequestParamBag $paramBag = null): ServiceBookingDto
     {
@@ -57,6 +60,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function chargeFee(int $id): bool
     {
@@ -73,6 +77,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceBookingDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function create(CreateServiceBookingRequestParamBag $paramBag): ServiceBookingDto
     {
@@ -88,6 +93,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      *
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
+     * @throws OrigamiApiClientErrorException
      */
     public function update(int $id, UpdateServiceBookingRequestParamBag $paramBag): void
     {
@@ -101,6 +107,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceBookingDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function confirm(int $id, ?ConfirmServiceBookingRequestParamBag $paramBag = null): ServiceBookingDto
     {
@@ -117,6 +124,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws OrigamiApiUnknownException
      * @throws OrigamiApiResponseWithoutDataException
      * @throws ServiceBookingDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function reschedule(int $id, RescheduleServiceBookingRequestParamBag $paramBag): ServiceBookingDto
     {
@@ -130,6 +138,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceSlotOptionsListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getRescheduleSlots(int $id, GetRescheduleSlotsRequestParamBag $paramBag): ServiceSlotOptionsListDto
     {
@@ -142,6 +151,7 @@ class OrigamiServiceBookingDataApiRepository extends OrigamiDataApiRepository
      * @throws HttpClientException
      * @throws OrigamiApiUnknownException
      * @throws ServiceSlotOptionsListDtoNotConstructableException
+     * @throws OrigamiApiClientErrorException
      */
     public function getBookableSlots(GetBookableSlotsRequestParamBag $paramBag): ServiceSlotOptionsListDto
     {
