@@ -16,6 +16,7 @@ class ListModuleLogRequestParamBag extends RequestParamBag implements HasFilters
     {
         return [
             'type',
+            'beforeId',
         ];
     }
 
