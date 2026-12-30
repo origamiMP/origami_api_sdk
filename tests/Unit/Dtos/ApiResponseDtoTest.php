@@ -139,6 +139,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Tax\TaxTranslationDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\RoleDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\User\RoleListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\RolePermissionDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupDto;
@@ -151,6 +152,7 @@ use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationRes
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationSendDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDto;
+use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupListDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\User\UserGroupUserDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateDto;
 use OrigamiMp\OrigamiApiSdk\Dtos\Workflow\StateListDto;
@@ -292,6 +294,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Tax\TaxTranslationDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\RoleDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\RoleListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\RolePermissionDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupDtoNotConstructableException;
@@ -304,6 +307,7 @@ use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupIn
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationSendDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationStatsDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupInvitation\UserGroupInvitationValidateDtoNotConstructableException;
+use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupListDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\User\UserGroupUserDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateDtoNotConstructableException;
 use OrigamiMp\OrigamiApiSdk\Exceptions\Dtos\Workflow\StateListDtoNotConstructableException;
@@ -589,9 +593,11 @@ class ApiResponseDtoTest extends TestCase
             'TaxDto'                                          => [TaxDto::class, TaxDtoNotConstructableException::class, (object) []],
             'TaxListDto'                                      => [TaxListDto::class, TaxListDtoNotConstructableException::class, (object) []],
             'TaxTranslationDto'                               => [TaxTranslationDto::class, TaxTranslationDtoNotConstructableException::class, (object) []],
+            'RoleListDto'                                     => [RoleListDto::class, RoleListDtoNotConstructableException::class, (object) []],
             'RoleDto'                                         => [RoleDto::class, RoleDtoNotConstructableException::class, (object) []],
             'RolePermissionDto'                               => [RolePermissionDto::class, RolePermissionDtoNotConstructableException::class, (object) []],
             'UserDto'                                         => [UserDto::class, UserDtoNotConstructableException::class, (object) []],
+            'UserGroupListDto'                                => [UserGroupListDto::class, UserGroupListDtoNotConstructableException::class, (object) []],
             'UserGroupDto'                                    => [UserGroupDto::class, UserGroupDtoNotConstructableException::class, (object) []],
             'UserGroupInvitationCancelDto'                    => [UserGroupInvitationCancelDto::class, UserGroupInvitationCancelDtoNotConstructableException::class, (object) []],
             'UserGroupInvitationCheckPendingDto'              => [UserGroupInvitationCheckPendingDto::class, UserGroupInvitationCheckPendingDtoNotConstructableException::class, (object) []],

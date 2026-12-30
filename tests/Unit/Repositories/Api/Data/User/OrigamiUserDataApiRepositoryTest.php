@@ -65,6 +65,65 @@ class OrigamiUserDataApiRepositoryTest extends TestCase
     }
 
     /**
+     * `PATCH users/{id}` should send the general information and the custom fields of the user, the null values included.
+     */
+    public function test_update_case_2(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdateUserRequestParamBag;
+        $paramBag->firstName = 'Jean';
+        $paramBag->lastName = 'Dupont';
+        $paramBag->email = 'jean@dupont.com';
+        $paramBag->languageId = null;
+        $paramBag->additionalInformation = ['twilio_device_token' => 'abc', 'twilio_device_token_type' => null];
+
+        (new OrigamiUserDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'users/42');
+        // the raw body, assertLastApiRequestJsonWas() reading null and '' alike
+        $this->assertSame(
+            '{"firstname":"Jean","lastname":"Dupont","email":"jean@dupont.com","language_id":null,"additional_information":{"twilio_device_token":"abc","twilio_device_token_type":null}}',
+            (string) $this->lastApiRequest()->getBody(),
+        );
+    }
+
+    /**
+     * `PATCH users/{id}` should send a new password with the current one and its confirmation.
+     */
+    public function test_update_case_3(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdateUserRequestParamBag;
+        $paramBag->oldPassword = 'old-secret';
+        $paramBag->newPassword = 'new-secret';
+        $paramBag->newPasswordConfirmation = 'new-secret-confirmation';
+
+        (new OrigamiUserDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'users/42');
+        $this->assertLastApiRequestJsonWas([
+            'old_password'              => 'old-secret',
+            'new_password'              => 'new-secret',
+            'new_password_confirmation' => 'new-secret-confirmation',
+        ]);
+    }
+
+    /**
+     * `PATCH users/{id}` should send the password alone, for an API without the new password security.
+     */
+    public function test_update_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdateUserRequestParamBag;
+        $paramBag->password = 'new-secret';
+
+        (new OrigamiUserDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'users/42');
+        $this->assertLastApiRequestJsonWas(['password' => 'new-secret']);
+    }
+
+    /**
      * `GET me` should send the includes available on a user as query (the commented ones being dropped), and read the
      * included module.
      */
