@@ -12,6 +12,7 @@ use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\GetAvailableModuleRequestParam
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\GetModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\ListModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\UpdateModuleRequestParamBag;
+use OrigamiMp\OrigamiApiSdk\ParamBags\Data\Module\UpdatePrestashopModuleRequestParamBag;
 use OrigamiMp\OrigamiApiSdk\Repositories\Api\Data\Module\OrigamiModuleDataApiRepository;
 use Tests\TestCase;
 
@@ -249,6 +250,44 @@ class OrigamiModuleDataApiRepositoryTest extends TestCase
 
         $this->assertLastApiRequestWas('PATCH', 'modules/42');
         $this->assertLastApiRequestJsonWas(['configurations' => ['payment_methods' => []]]);
+    }
+
+    /**
+     * `PATCH modules/{id}` should send the id of the PrestaShop shop to update next to its configurations.
+     */
+    public function test_update_case_3(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdatePrestashopModuleRequestParamBag;
+        $paramBag->shopId = 7;
+        $paramBag->configurations = ['api_url' => 'https://example.com/api'];
+
+        (new OrigamiModuleDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'modules/42');
+        $this->assertLastApiRequestJsonWas([
+            'configurations' => ['api_url' => 'https://example.com/api'],
+            'shop_id'        => 7,
+        ]);
+    }
+
+    /**
+     * `PATCH modules/{id}` should tell the API to connect a new PrestaShop shop with the configurations.
+     */
+    public function test_update_case_4(): void
+    {
+        $restClient = $this->mockDataRestClientReturning($this->emptyResponse());
+        $paramBag = new UpdatePrestashopModuleRequestParamBag;
+        $paramBag->newPrestashop = true;
+        $paramBag->configurations = ['api_url' => 'https://example.com/api'];
+
+        (new OrigamiModuleDataApiRepository($restClient))->update(42, $paramBag);
+
+        $this->assertLastApiRequestWas('PATCH', 'modules/42');
+        $this->assertLastApiRequestJsonWas([
+            'configurations' => ['api_url' => 'https://example.com/api'],
+            'new_prestashop' => true,
+        ]);
     }
 
     public function test_delete_case_1(): void
